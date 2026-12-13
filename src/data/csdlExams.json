@@ -1,0 +1,4004 @@
+[
+  {
+    "id": "csdl-uet-de-40-cau",
+    "title": "Cơ sở dữ liệu — Đề 40 câu (Luyện tốc độ & Chống bẫy)",
+    "subject": "Cơ sở dữ liệu (UET)",
+    "description": "Trích xuất từ bộ ngân hàng ôn thi cuối kỳ CSDL UET (40 câu phân bổ đều 9 chuyên đề: Mô hình quan hệ, ER/EER, Đại số quan hệ, SQL/UPSERT, FD/Bao đóng, Khóa/Siêu khóa, Phủ tối thiểu, Chuẩn hóa & Chase — không trùng với Đề 45 và Đề 50 câu).",
+    "createdAt": "2026-12-14T01:30:00.000Z",
+    "updatedAt": "2026-12-14T01:30:00.000Z",
+    "settings": {
+      "durationMinutes": 40,
+      "questionsPerPage": 1,
+      "gradeScale": 10,
+      "passScore": 5,
+      "shuffleQuestions": false,
+      "shuffleChoices": false,
+      "showResultImmediately": true,
+      "allowReviewAfterSubmit": true,
+      "uiLanguage": "moodle_bilingual",
+      "seb": {
+        "mode": "kiosk",
+        "blockCopyPaste": true,
+        "blockContextMenu": true,
+        "detectWindowBlur": true,
+        "requireQuitPassword": false,
+        "quitPassword": "1234"
+      }
+    },
+    "questions": [
+      {
+        "id": "csdl40-q1",
+        "type": "single",
+        "prompt": "Cho `S₁` và `S₂` là hai **siêu khóa (superkey)** bất kỳ của lược đồ quan hệ `R`, và `X ⊆ R` là một tập thuộc tính tùy ý. Khẳng định nào sau đây **LUÔN ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q1-a",
+            "text": "Mọi tập con thực sự khác rỗng của `S₁` đều là siêu khóa của `R`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q1-b",
+            "text": "`S₁ ∪ X` luôn là một siêu khóa của `R`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q1-c",
+            "text": "`S₁ − S₂` luôn là một khóa dự tuyển của `R`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q1-d",
+            "text": "`S₁ ∩ S₂` luôn là một siêu khóa của `R`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Vì `S₁` đã xác định duy nhất mọi bộ (`S₁⁺ = R`), nên việc thêm bất kỳ tập thuộc tính `X` nào vào (`S₁ ∪ X`) vẫn giữ nguyên tính duy nhất ⇒ `S₁ ∪ X` **luôn là siêu khóa**. Ngược lại, giao hai siêu khóa có thể rỗng (VD: `S₁ = {A}, S₂ = {B}` ⇒ `S₁ ∩ S₂ = ∅`, không phải siêu khóa)."
+      },
+      {
+        "id": "csdl40-q2",
+        "type": "single",
+        "prompt": "Theo định nghĩa **ràng buộc toàn vẹn tham chiếu (Referential Integrity)** cho khóa ngoài `FK` của quan hệ `R₁` tham chiếu tới khóa chính `PK` của quan hệ `R₂`, giá trị `t₁[FK]` của mỗi bộ `t₁ ∈ r(R₁)` phải thỏa mãn:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q2-a",
+            "text": "Bắt buộc khác `NULL` và bằng một giá trị `t₂[PK]` đang tồn tại trong `r(R₂)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q2-b",
+            "text": "Hoặc bằng một giá trị `t₂[PK]` đang tồn tại trong `r(R₂)`, hoặc bằng `NULL` (nếu `FK` không thuộc `PK` của `R₁` và cho phép `NULL`)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q2-c",
+            "text": "Bắt buộc là duy nhất (không được lặp lại giữa hai bộ khác nhau của `R₁`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q2-d",
+            "text": "Chỉ được phép tham chiếu sang một bảng khác (`R₁ ≠ R₂`), không thể tự tham chiếu chính `R₁`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ràng buộc toàn vẹn tham chiếu cho phép `t₁[FK]` hoặc khớp với một giá trị `PK` hiện có ở bảng bị tham chiếu `R₂`, hoặc nhận giá trị `NULL`. Ngoài ra `FK` hoàn toàn có thể lặp lại (liên kết `1:N`) và tự tham chiếu (`R₁ = R₂` như `NguoiGS → MaNV`)."
+      },
+      {
+        "id": "csdl40-q3",
+        "type": "single",
+        "prompt": "Xét thao tác `DELETE` một dòng dữ liệu trên một bảng bất kỳ trong CSDL quan hệ. Trong 4 ràng buộc toàn vẹn (Miền, Khóa, Toàn vẹn thực thể, Toàn vẹn tham chiếu), thao tác `DELETE` có thể vi phạm ràng buộc nào?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q3-a",
+            "text": "Chỉ có thể vi phạm ràng buộc toàn vẹn tham chiếu",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q3-b",
+            "text": "Có thể vi phạm cả 4 ràng buộc",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q3-c",
+            "text": "Có thể vi phạm ràng buộc toàn vẹn thực thể và toàn vẹn tham chiếu",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q3-d",
+            "text": "Chỉ có thể vi phạm ràng buộc khóa và toàn vẹn tham chiếu",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Xóa bớt bộ không thể tạo giá trị sai kiểu (Miền), không thể gây trùng khóa (Khóa) và không thể sinh `NULL` trong khóa chính (TV Thực thể). Nó **chỉ có thể vi phạm Toàn vẹn tham chiếu** nếu bộ bị xóa đang có khóa ngoài ở bảng khác (hoặc chính bảng đó) trỏ tới."
+      },
+      {
+        "id": "csdl40-q4",
+        "type": "single",
+        "prompt": "Theo ma trận kiểm tra ràng buộc của phép cập nhật `UPDATE` trong slide `07-relation2`, trường hợp nào sau đây có thể vi phạm **cả 4 ràng buộc** (Miền, Khóa, Toàn vẹn thực thể, Toàn vẹn tham chiếu)?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q4-a",
+            "text": "`UPDATE` một thuộc tính thường (không thuộc khóa chính, không thuộc khóa ngoài)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q4-b",
+            "text": "`UPDATE` một thuộc tính khóa ngoài không thuộc khóa chính",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q4-c",
+            "text": "`UPDATE` thuộc tính thuộc khóa chính (`PK`) của một bảng đang được bảng khác tham chiếu tới",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q4-d",
+            "text": "Không có trường hợp `UPDATE` nào vi phạm được ràng buộc toàn vẹn tham chiếu",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Sửa giá trị khóa chính (`UPDATE PK`) về mặt bản chất tương đương `DELETE bộ cũ + INSERT bộ mới`: kiểm tra **Miền** (kiểu giá trị mới), **Khóa** (trùng PK mới), **TV Thực thể** (`NULL` trong PK mới) và **TV Tham chiếu** (nếu giá trị PK cũ đang có FK bảng con trỏ tới, hoặc bản thân cột PK đó cũng là FK)."
+      },
+      {
+        "id": "csdl40-q5",
+        "type": "single",
+        "prompt": "Khi chuyển đổi một liên kết nhị phân `1:1` giữa thực thể `NHANVIEN` (tham gia **bộ phận**) và thực thể `DONVI` (tham gia **toàn bộ**) có thuộc tính liên kết `NgayBatDau`, phương án đặt khóa ngoài nào là tối ưu nhất theo Bước 3 slide `07-relation3`?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q5-a",
+            "text": "Đặt `MaDV` (FK) và `NgayBatDau` vào bảng `NHANVIEN`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q5-b",
+            "text": "Luôn bắt buộc tách thành bảng thứ 3 `QUANLY(MaNV, MaDV, NgayBatDau)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q5-c",
+            "text": "Đặt `MaNV` (FK) và `NgayBatDau` vào bảng `DONVI`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q5-d",
+            "text": "Đặt khóa ngoài ở cả hai bảng `NHANVIEN` và `DONVI`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Quy tắc Bước 3 (`07-relation3`): Với liên kết `1:1` có một phía tham gia **toàn bộ** (`DONVI`), ta đưa khóa chính của phía kia (`MaNV`) làm khóa ngoài + thuộc tính liên kết (`NgayBatDau`) vào **bảng của phía tham gia toàn bộ (`DONVI`)** để tránh sinh ra hàng loạt giá trị `NULL` (vì đa số nhân viên không làm trưởng đơn vị!)."
+      },
+      {
+        "id": "csdl40-q6",
+        "type": "single",
+        "prompt": "Kiểu thực thể mạnh `CONGTY`(<u>`MaCT`</u>, `TenCT`) có một thuộc tính **đa trị phức hợp** `{ChiNhanh(ThanhPho, Quan, SoNha)}`. Theo chuẩn chuyển đổi ER sang mô hình quan hệ (Bước 1 & Bước 6), bảng phụ tách ra cho thuộc tính này có lược đồ đúng là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q6-a",
+            "text": "`CHINHANH`(<u>`MaCT, ChiNhanh`</u>)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q6-b",
+            "text": "Không cần tách bảng, thêm trực tiếp 3 cột `ThanhPho, Quan, SoNha` vào bảng `CONGTY`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q6-c",
+            "text": "`CHINHANH`(<u>`MaCT`</u>, `ThanhPho, Quan, SoNha`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q6-d",
+            "text": "`CHINHANH`(<u>`MaCT, ThanhPho, Quan, SoNha`</u>)",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Thuộc tính phức hợp phải trải phẳng thành các **thành phần đơn** (`ThanhPho, Quan, SoNha`), và vì nó là thuộc tính **đa trị** nên phải tách ra bảng riêng với khóa chính ghép gồm `PK` của bảng chủ (`MaCT`, đồng thời là FK) kết hợp **tất cả các thành phần đơn** tạo nên giá trị phức hợp đó: `(MaCT, ThanhPho, Quan, SoNha)`."
+      },
+      {
+        "id": "csdl40-q7",
+        "type": "single",
+        "prompt": "Xét chuỗi **thực thể yếu lồng nhau bậc 2**: thực thể mạnh `KHU_NHA`(<u>`MaKhu`</u>, `TenKhu`) xác định thực thể yếu `TOA_NHA` (khóa bộ phận `SoToa`); tiếp đó `TOA_NHA` xác định thực thể yếu `PHONG` (khóa bộ phận `SoPhong`, thuộc tính `DienTich`). Khóa chính và khóa ngoài của bảng `PHONG` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q7-a",
+            "text": "PK: `(MaKhu, SoToa, SoPhong)`; FK ghép: `(MaKhu, SoToa) → TOA_NHA(MaKhu, SoToa)`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q7-b",
+            "text": "PK: `(SoToa, SoPhong)`; FK: `SoToa → TOA_NHA(SoToa)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q7-c",
+            "text": "PK: `(MaKhu, SoPhong)`; FK: `MaKhu → KHU_NHA(MaKhu)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q7-d",
+            "text": "PK: `(SoPhong)`; FK: `(MaKhu, SoToa) → TOA_NHA(MaKhu, SoToa)`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Thực thể yếu bậc 1 có lược đồ `TOA_NHA`(<u>`MaKhu, SoToa`</u>). Khi `PHONG` phụ thuộc vào `TOA_NHA`, nó phải kế thừa **toàn bộ khóa chính ghép `(MaKhu, SoToa)`** của `TOA_NHA` làm khóa ngoài ghép và ghép thêm `SoPhong` tạo thành khóa chính 3 cột `(MaKhu, SoToa, SoPhong)`!"
+      },
+      {
+        "id": "csdl40-q8",
+        "type": "single",
+        "prompt": "Xét liên kết tam phân `R(SL)` nối 3 thực thể mạnh `E₁`(<u>`A1`</u>), `E₂`(<u>`A2`</u>), `E₃`(<u>`A3`</u>). So sánh khóa chính của bảng liên kết `R` trong hai trường hợp: **(I)** tỷ số lực lượng là `M : N : K` (`M, N, K > 1`) và **(II)** tỷ số lực lượng là `M : N : 1` (nhánh `1` ở `E₃`). Kết luận nào là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q8-a",
+            "text": "Cả (I) và (II) đều có khóa chính là `(A1, A2, A3)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q8-b",
+            "text": "Ở (I) khóa chính là `(A1, A2, A3)`; ở (II) khóa chính là `(A3)` và bỏ hai khóa ngoài còn lại",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q8-c",
+            "text": "Ở (I) khóa chính là `(A1, A2, A3)`; ở (II) khóa chính chỉ là `(A1, A2)` (cả 3 cột `A1, A2, A3` đều là khóa ngoài)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q8-d",
+            "text": "Ở (I) tạo bảng mới; ở (II) không tạo bảng mới mà đưa `A1, A2` vào bảng `E₃`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Quy tắc Bước 7 chuẩn slide UET (`07-relation3` s19 & `ex4-1` ER6/ER7): với `M:N:K` thì PK gồm cả 3 khóa `(A1, A2, A3)`; nhưng với `M:N:1` (nhánh `1` ở `E₃`, nghĩa là phụ thuộc hàm `(A1, A2) → A3`), phải **loại khóa của nhánh `1` (`A3`) khỏi PK**, còn lại `PK = (A1, A2)` và vẫn giữ đủ **3 khóa ngoài**!"
+      },
+      {
+        "id": "csdl40-q9",
+        "type": "single",
+        "prompt": "Khi chuyển đổi chuyên biệt hóa EER sang mô hình quan hệ (`07-relation6`), phát biểu nào sau đây là **SAI**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q9-a",
+            "text": "Phương án `8A` áp dụng được cho mọi loại chuyên biệt hóa (cả Total/Partial và Disjoint/Overlapping)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q9-b",
+            "text": "Phương án `8B` chỉ nên áp dụng khi ràng buộc là Đầy đủ (Total) và Rời rạc (Disjoint)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q9-c",
+            "text": "Phương án `8C` áp dụng được cho cả trường hợp Chồng lấn (Overlapping) miễn là thêm giá trị `NULL` vào cột phân loại `t`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q9-d",
+            "text": "Phương án `8D` dùng `m` thuộc tính cờ Boolean nên có thể xử lý được chuyên biệt hóa Chồng lấn trong duy nhất 1 bảng",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "C **SAI**! Cột phân loại đơn trị `t` trong phương án `8C` chỉ chứa được 1 giá trị tại mỗi dòng nên **tuyệt đối không biểu diễn được trường hợp Overlapping (`o`)** (một thực thể thuộc cùng lúc 2 lớp con). Giá trị `NULL` ở cột `t` chỉ giúp `8C` dùng được cho **Partial + Disjoint**!"
+      },
+      {
+        "id": "csdl40-q10",
+        "type": "single",
+        "prompt": "Cho bảng `DANGKY(MaSV, MaMon)` có 5 dòng: `(101, 'IS2099')`, `(102, 'IS2099')`, `(101, 'INT2204')`, `(103, 'IS2099')`, `(104, 'INT2208')`. Số bộ kết quả của biểu thức **Đại số quan hệ** `π_{MaMon}(σ_{MaSV ≤ 103}(DANGKY))` và của truy vấn **SQL** `SELECT MaMon FROM DANGKY WHERE MaSV <= 103;` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q10-a",
+            "text": "`2` bộ và `2` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q10-b",
+            "text": "`4` bộ và `4` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q10-c",
+            "text": "`2` bộ và `4` bộ",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q10-d",
+            "text": "`3` bộ và `4` bộ",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Lọc `MaSV ≤ 103` giữ lại 4 dòng: `'IS2099'` (3 lần) và `'INT2204'` (1 lần). Đại số quan hệ dùng **ngữ nghĩa tập hợp (Set)** nên `π` tự động loại trùng ⇒ **`2` bộ** (`'IS2099', 'INT2204'`). Ngược lại, SQL mặc định dùng **ngữ nghĩa đa tập (Bag)** (không ghi `DISTINCT`) nên giữ đủ **`4` dòng**!"
+      },
+      {
+        "id": "csdl40-q11",
+        "type": "single",
+        "prompt": "Cho hai quan hệ tương thích đồng nhất `R` và `S` có lực lượng lần lượt là `|R| = 12` và `|S| = 7`. Cặp giá trị **(Min, Max)** số bộ có thể của `R ∪ S`, `R ∩ S`, và `R − S` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q11-a",
+            "text": "`(12, 19)`, `(0, 7)` và `(5, 12)`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q11-b",
+            "text": "`(7, 19)`, `(0, 12)` và `(0, 12)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q11-c",
+            "text": "`(12, 19)`, `(5, 7)` và `(5, 7)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q11-d",
+            "text": "`(19, 19)`, `(0, 7)` và `(5, 12)`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Áp dụng công thức chặn tập hợp chuẩn GATE: `|R ∪ S| ∈ [max(12,7), 12+7] = [12, 19]`; `|R ∩ S| ∈ [0, min(12,7)] = [0, 7]`; `|R − S| ∈ [max(0, 12−7), 12] = [5, 12]`."
+      },
+      {
+        "id": "csdl40-q12",
+        "type": "single",
+        "prompt": "Cho 2 bảng `R(A, B, C)` và `S(C, D)` với dữ liệu sau:\n\n| A | B | C |\n| :---: | :---: | :---: |\n| 1 | x | c1 |\n| 2 | y | c1 |\n| 3 | z | c2 |\n| 4 | w | NULL |\n| 5 | v | c9 |\n\n| C | D |\n| :---: | :---: |\n| c1 | 10 |\n| c2 | 20 |\n| c3 | 30 |\n| NULL | 40 |\n\nSố bộ kết quả của 4 phép toán: `R * S` (nối tự nhiên), `R ⟕ S` (nối ngoài trái), `R ⟖ S` (nối ngoài phải), và `R ⟗ S` (nối ngoài đầy đủ) lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q12-a",
+            "text": "`3`, `5`, `5` và `7` bộ",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q12-b",
+            "text": "`4`, `5`, `5` và `6` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q12-c",
+            "text": "`3`, `5`, `4` và `6` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q12-d",
+            "text": "`4`, `6`, `5` và `7` bộ",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bẫy **`NULL = NULL` không khớp**! Chỉ có 3 cặp khớp trên cột `C`: `(1,x,c1,10)`, `(2,y,c1,10)`, `(3,z,c2,20)` ⇒ `R * S` có **3 bộ**. Bên trái dư 2 dòng (`4` có `NULL`, `5` có `c9`) ⇒ `⟕` có `3 + 2 = 5` bộ. Bên phải dư 2 dòng (`c3`, `NULL`) ⇒ `⟖` có `3 + 2 = 5` bộ. Nối ngoài đầy đủ `⟗` giữ cả 2 phía dư ⇒ `3 + 2 + 2 = 7` bộ! (Đã kiểm chứng Python)."
+      },
+      {
+        "id": "csdl40-q13",
+        "type": "single",
+        "prompt": "Cho hai quan hệ `R(X, Y)` và `S(Y)`. Biểu thức nào sau đây biểu diễn **ĐÚNG** phép chia `R ÷ S` chỉ bằng các phép toán cơ bản của Đại số quan hệ?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q13-a",
+            "text": "`π_X(R) − π_X((π_X(R) × S) − R)`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q13-b",
+            "text": "`π_X(R) − π_X(R − (π_X(R) × S))`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q13-c",
+            "text": "`π_X((π_X(R) × S) − R)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q13-d",
+            "text": "`π_X(R) ∩ π_X((π_X(R) × S) − R)`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "`π_X(R) × S` tạo mọi cặp `(x, y)` lý tưởng (mọi ứng viên `x` ghép với mọi `y ∈ S`). Lấy hiệu `− R` thu được các cặp `(x, y)` **bị thiếu** trong `R`. Chiếu `π_X` ra tập các `x` không đạt (thiếu ít nhất 1 `y`). Cuối cùng lấy toàn bộ `π_X(R)` trừ tập không đạt này ⇒ còn đúng `R ÷ S`!"
+      },
+      {
+        "id": "csdl40-q14",
+        "type": "single",
+        "prompt": "Trên bảng `THAMGIA`(<u>`MaNV, MaDA`</u>, `SoGio`), biểu thức Đại số quan hệ nào tìm **ĐÚNG** danh sách `MaNV` tham gia dự án `'P1'` **nhưng KHÔNG tham gia** dự án `'P2'`?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q14-a",
+            "text": "`π_{MaNV}(σ_{MaDA='P1' ∧ MaDA≠'P2'}(THAMGIA))`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q14-b",
+            "text": "`π_{MaNV}(σ_{MaDA='P1'}(THAMGIA)) − π_{MaNV}(σ_{MaDA='P2'}(THAMGIA))`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q14-c",
+            "text": "`π_{MaNV}(σ_{MaDA='P1'}(THAMGIA)) ∩ π_{MaNV}(σ_{MaDA≠'P2'}(THAMGIA))`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q14-d",
+            "text": "`π_{MaNV}(σ_{MaDA='P1' ∨ MaDA≠'P2'}(THAMGIA))`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Cẩn thận bẫy A và C! Nếu `NV1` làm cả `'P1'` và `'P2'` (có 2 dòng riêng biệt), thì dòng `(NV1, 'P1')` vẫn thỏa `MaDA='P1' ∧ MaDA≠'P2'` ⇒ A và C đều giữ nhầm `NV1`! Phải lấy tập `MaNV` làm `'P1'` **trừ (`−`)** tập `MaNV` làm `'P2'`!"
+      },
+      {
+        "id": "csdl40-q15",
+        "type": "single",
+        "prompt": "Cho hai lược đồ quan hệ `R(A, B)` có `5` bộ và `S(C, D)` có `4` bộ (**không có thuộc tính nào trùng tên**). Kết quả của phép **nối tự nhiên `R * S`** tương đương với phép toán nào và có bao nhiêu bộ?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q15-a",
+            "text": "Tương đương tập rỗng `∅` (0 bộ)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q15-b",
+            "text": "Tương đương phép hợp `R ∪ S` (`9` bộ)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q15-c",
+            "text": "Báo lỗi vì không có thuộc tính chung để nối",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q15-d",
+            "text": "Tương đương tích Đề-các `R × S` (`20` bộ)",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Theo định nghĩa toán học chuẩn (Elmasri / Silberschatz / GATE CS): khi tập thuộc tính chung `R ∩ S = ∅`, điều kiện nối tự nhiên đúng tầm thường trên mọi cặp bộ ⇒ **`R * S ≡ R × S`** (`5 × 4 = 20` bộ, `4` cột)."
+      },
+      {
+        "id": "csdl40-q16",
+        "type": "single",
+        "prompt": "Theo chuẩn ANSI SQL (và MySQL / PostgreSQL), xét câu truy vấn sau trên bảng `NHANVIEN(MaNV, Luong)`:\n```sql\nSELECT AVG(Luong) FROM NHANVIEN HAVING COUNT(*) > 5;\n```\nKhẳng định nào sau đây là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q16-a",
+            "text": "Báo lỗi cú pháp vì `HAVING` bắt buộc phải đi kèm mệnh đề `GROUP BY`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q16-b",
+            "text": "Chỉ hợp lệ khi thay `COUNT(*)` bằng `COUNT(MaNV)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q16-c",
+            "text": "Hợp lệ nhưng `HAVING` bị bộ máy SQL bỏ qua hoàn toàn",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q16-d",
+            "text": "Hợp lệ: toàn bộ bảng được coi là 1 nhóm duy nhất; nếu bảng có hơn 5 dòng thì trả về 1 dòng chứa `AVG(Luong)`, ngược lại trả về 0 dòng",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Câu bẫy chuẩn GATE CS! Trong SQL, **`HAVING` hoàn toàn có thể đứng một mình mà không cần `GROUP BY`** — khi đó toàn bảng tạo thành **1 nhóm duy nhất**; nếu thỏa điều kiện `HAVING` thì trả về 1 dòng kết quả gộp, không thỏa thì trả về tập rỗng (0 dòng)."
+      },
+      {
+        "id": "csdl40-q17",
+        "type": "single",
+        "prompt": "Bảng `KH` có 4 khách hàng (`1, 2, 3, 4`). Bảng `DH(MaDH, MaKH, TrangThai)` có 3 đơn: `(10, 1, 'Huy')`, `(11, 1, 'Xong')`, `(12, 2, 'Xong')`. So sánh số dòng kết quả của hai truy vấn:\n```sql\n-- (1)\nSELECT k.MaKH, d.MaDH FROM KH k LEFT JOIN DH d ON k.MaKH = d.MaKH AND d.TrangThai = 'Huy';\n-- (2)\nSELECT k.MaKH, d.MaDH FROM KH k LEFT JOIN DH d ON k.MaKH = d.MaKH WHERE d.TrangThai = 'Huy';\n```\nSố dòng trả về của `(1)` và `(2)` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q17-a",
+            "text": "`4` dòng và `4` dòng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q17-b",
+            "text": "`5` dòng và `1` dòng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q17-c",
+            "text": "`1` dòng và `4` dòng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q17-d",
+            "text": "`4` dòng và `1` dòng",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Ở `(1)`, điều kiện `d.TrangThai = 'Huy'` nằm trong **`ON`** nên lọc trước khi giữ phía trái ⇒ vẫn giữ đủ cả **4 khách hàng** (`1` khớp đơn `10`; `2, 3, 4` hiện `NULL`). Ở `(2)`, `WHERE d.TrangThai = 'Huy'` chạy *sau* `LEFT JOIN` nên loại sạch mọi dòng có `TrangThai` là `NULL` hoặc `'Xong'` ⇒ biến thành `INNER JOIN`, chỉ còn **`1` dòng** (`(1, 10)`)!"
+      },
+      {
+        "id": "csdl40-q18",
+        "type": "single",
+        "prompt": "Bảng `SP(MaSP, Gia)` có **5 dòng** dữ liệu với `Gia > 0`, còn bảng `KHUYENMAI(GiaKM)` hiện đang **RỖNG (0 dòng)**. Số dòng trả về của hai truy vấn:\n```sql\n-- (1)\nSELECT * FROM SP WHERE Gia > ALL (SELECT GiaKM FROM KHUYENMAI);\n-- (2)\nSELECT * FROM SP WHERE Gia > ANY (SELECT GiaKM FROM KHUYENMAI);\n```\nlần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q18-a",
+            "text": "`0` dòng và `0` dòng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q18-b",
+            "text": "`5` dòng và `5` dòng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q18-c",
+            "text": "`5` dòng và `0` dòng",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q18-d",
+            "text": "`0` dòng và `5` dòng",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bẫy logic lượng từ phổ quát kinh điển của GATE CS! `> ALL (∅)` là mệnh đề lượng từ **với mọi** trên tập rỗng nên **luôn đúng rỗng (vacuously `TRUE`)** ⇒ trả về toàn bộ **`5` dòng**. Ngược lại `> ANY (∅)` là mệnh đề **tồn tại** phần tử trong tập rỗng nên **luôn `FALSE`** ⇒ trả về **`0` dòng**!"
+      },
+      {
+        "id": "csdl40-q19",
+        "type": "single",
+        "prompt": "Xét truy vấn lồng tương quan (Correlated Subquery) tương tự `LAB08_MYSQL.pdf`:\n```sql\nSELECT e1.MaNV, e1.MaPB, e1.Luong\nFROM NHANVIEN e1\nWHERE e1.Luong > (SELECT AVG(e2.Luong) FROM NHANVIEN e2 WHERE e2.MaPB = e1.MaPB);\n```\nTruy vấn này trả về danh sách nhân viên nào?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q19-a",
+            "text": "Các nhân viên có lương lớn hơn mức lương trung bình của toàn công ty",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q19-b",
+            "text": "Báo lỗi vì không thể tham chiếu bí danh `e1` ở bảng ngoài vào trong subquery",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q19-c",
+            "text": "Mỗi phòng ban đúng 1 nhân viên có lương cao nhất",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q19-d",
+            "text": "Các nhân viên có lương lớn hơn mức lương trung bình của chính phòng ban mà nhân viên đó đang làm việc",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Nhờ mệnh đề tương quan `WHERE e2.MaPB = e1.MaPB`, với mỗi dòng `e1` ở truy vấn ngoài, subquery tính riêng `AVG(Luong)` của đúng phòng ban `e1.MaPB` để so sánh."
+      },
+      {
+        "id": "csdl40-q20",
+        "type": "single",
+        "prompt": "Trên MySQL, bảng `T(id, x)` có 4 dòng: `(1, 10)`, `(2, 20)`, `(3, 30)`, `(4, NULL)`. Kết quả của câu truy vấn:\n```sql\nSELECT COUNT(*), COUNT(x), AVG(x), CONCAT('UET', NULL) FROM T;\n```\nlần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q20-a",
+            "text": "`4`, `3`, `15.0` và `'UET'`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q20-b",
+            "text": "`4`, `4`, `15.0` và `NULL`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q20-c",
+            "text": "`3`, `3`, `20.0` và `'UETNULL'`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q20-d",
+            "text": "`4`, `3`, `20.0` và `NULL`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "`COUNT(*)` đếm mọi dòng = `4`; `COUNT(x)` bỏ `NULL` = `3`; `AVG(x)` chia cho số giá trị **khác `NULL`** = `(10+20+30)/3 = 20.0` (KHÔNG chia 4!); và `CONCAT` trong MySQL gặp bất kỳ đối số `NULL` nào sẽ trả về **`NULL`**!"
+      },
+      {
+        "id": "csdl40-q21",
+        "type": "single",
+        "prompt": "So sánh 3 cơ chế xử lý xung đột khóa khi chèn dữ liệu trên **MySQL** (`upsert.pdf`): `INSERT IGNORE`, `REPLACE INTO` và `INSERT ... ON DUPLICATE KEY UPDATE`. Phát biểu nào sau đây là **SAI**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q21-a",
+            "text": "`INSERT IGNORE` bỏ qua dòng bị trùng khóa (không thay đổi dữ liệu cũ, trả về 0 rows affected kèm cảnh báo)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q21-b",
+            "text": "`REPLACE INTO` thực chất thực hiện XÓA (DELETE) dòng cũ rồi CHÈN (INSERT) dòng mới, báo `2 rows affected` khi có xung đột",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q21-c",
+            "text": "`INSERT ... ON DUPLICATE KEY UPDATE` cập nhật trực tiếp tại chỗ các cột chỉ định và giữ nguyên các cột khác của dòng cũ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q21-d",
+            "text": "`REPLACE INTO` luôn giữ nguyên giá trị cũ của các cột không được liệt kê trong câu lệnh chèn",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "D **SAI**! Chính vì `REPLACE INTO` xóa hẳn dòng cũ rồi chèn dòng mới nên mọi cột không liệt kê trong lệnh `REPLACE` sẽ bị đặt lại thành `DEFAULT` hoặc `NULL` (và còn làm tăng `AUTO_INCREMENT` hoặc kích hoạt `ON DELETE CASCADE` ngoài ý muốn!)."
+      },
+      {
+        "id": "csdl40-q22",
+        "type": "single",
+        "prompt": "Theo 4 nguyên tắc thiết kế phi hình thức trong slide `08-designguide`, hiện tượng **không thể chèn** thông tin về một phòng ban mới thành lập vào bảng gộp `NHANVIEN_DONVI`(<u>`MaNV`</u>, `HoTen, MaDV, TenDV`) khi phòng ban đó chưa có nhân viên nào là loại dị thường gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q22-a",
+            "text": "Dị thường xóa (Deletion Anomaly)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q22-b",
+            "text": "Dị thường sửa đổi (Modification Anomaly)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q22-c",
+            "text": "Dị thường chèn (Insertion Anomaly)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q22-d",
+            "text": "Hiện tượng bộ giả (Spurious Tuples)",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Vì `MaNV` là khóa chính bắt buộc `NOT NULL`, ta không thể chèn một dòng chỉ có `(NULL, NULL, 'DV9', 'AI Lab')` để lưu đơn vị mới chưa có nhân viên ⇒ đây chính là **Dị thường chèn (Insertion Anomaly)**."
+      },
+      {
+        "id": "csdl40-q23",
+        "type": "single",
+        "prompt": "Xét lược đồ quan hệ `R(A, B, C)` có `n = 3` thuộc tính. Tính trên mọi cặp tập con `X, Y ⊆ R` (kể cả tập rỗng `∅`), tổng số phụ thuộc hàm có thể viết ra (`X → Y`), số phụ thuộc hàm **tầm thường** (`Y ⊆ X`) và số phụ thuộc hàm **không tầm thường** lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q23-a",
+            "text": "`64`, `27` và `37`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q23-b",
+            "text": "`64`, `8` và `56`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q23-c",
+            "text": "`27`, `8` và `19`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q23-d",
+            "text": "`49`, `27` và `22`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Công thức tổ hợp chuẩn GATE/Ullman: có `2^3 = 8` tập con `X` và `2^3 = 8` tập con `Y` ⇒ tổng số cặp `(X, Y)` là `4^n = 4^3 = 64`. Với một FD tầm thường (`Y ⊆ X`), mỗi thuộc tính có đúng 3 trạng thái: *(1) không thuộc `X, Y`*, *(2) chỉ thuộc `X`*, *(3) thuộc cả `X` và `Y`* ⇒ số FD tầm thường = `3^n = 3^3 = 27` ⇒ số FD không tầm thường = `64 − 27 = 37`!"
+      },
+      {
+        "id": "csdl40-q24",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E, F, G)` và tập phụ thuộc hàm `F = {A → B, BC → D, D → E, EA → F, FG → C}`. Bao đóng `{A, C}⁺_F` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q24-a",
+            "text": "`{A, B, C, D}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q24-b",
+            "text": "`{A, B, C, D, E}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q24-c",
+            "text": "`{A, B, C, D, E, F}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q24-d",
+            "text": "`{A, B, C, D, E, F, G}`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "`{A, C}` →(`A→B`) `{A, B, C}` →(`BC→D`) `{A, B, C, D}` →(`D→E`) `{A, B, C, D, E}` →(`EA→F`) `{A, B, C, D, E, F}`. Không có FD nào có `G` ở vế phải ⇒ dừng ở `{A, B, C, D, E, F}`."
+      },
+      {
+        "id": "csdl40-q25",
+        "type": "single",
+        "prompt": "Cho hai tập phụ thuộc hàm trên `R(A, B, C, D)`:\n- `E = {A → B, B → C, A → D, C → D}`\n- `F = {A → B, B → C, A → D}`\n\nKhẳng định nào sau đây là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q25-a",
+            "text": "`E` và `F` tương đương nhau (`E ≡ F`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q25-b",
+            "text": "`E` phủ `F` nhưng `F` không phủ `E`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q25-c",
+            "text": "`F` phủ `E` nhưng `E` không phủ `F`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q25-d",
+            "text": "Không tập nào phủ tập còn lại",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Vì `F ⊂ E` nên đương nhiên `E` phủ `F`. Ngược lại kiểm tra `C → D ∈ E` trên tập `F`: ta tính `C⁺_F = {C}` (không chứa `D`!) ⇒ `F` **không** suy ra được `C → D` ⇒ `E` phủ `F` nhưng `F` không phủ `E`!"
+      },
+      {
+        "id": "csdl40-q26",
+        "type": "single",
+        "prompt": "Giả sử trên lược đồ `R`, hai phụ thuộc hàm `X → Y` và `Z → W` đều đúng. Suy diễn nào sau đây **LUÔN ĐÚNG** theo hệ tiên đề Armstrong?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q26-a",
+            "text": "`XZ → YW`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q26-b",
+            "text": "`X → W`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q26-c",
+            "text": "`XZ → Y − W`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q26-d",
+            "text": "`(X ∩ Z) → (Y ∩ W)`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Đây là **quy tắc tổ hợp (Composition rule)** suy trực tiếp từ Armstrong: `X → Y` ⇒ (QT2 gia tăng `Z`) `XZ → YZ`; `Z → W` ⇒ (QT2 gia tăng `Y`) `YZ → YW`; kết hợp QT3 Bắc cầu ⇒ **`XZ → YW`**! (D sai: VD `A→C, B→C` nhưng `A∩B = ∅` không suy ra `C`!)."
+      },
+      {
+        "id": "csdl40-q27",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {AB → CD, C → E, D → B}`. Tập **TẤT CẢ các khóa dự tuyển** của `R` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q27-a",
+            "text": "`{A, B}` (duy nhất)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q27-b",
+            "text": "`{A, B}`, `{A, D}` và `{B, D}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q27-c",
+            "text": "`{A, B}`, `{A, C}` và `{A, D}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q27-d",
+            "text": "`{A, B}` và `{A, D}`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Phân hoạch: `L = {A}` (không ở VP), `R_only = {E}` (chỉ ở VP), `M = {B, C, D}`. Thử ghép `A` với từng phần tử của `M`: `(AB)⁺ = {A,B,C,D,E} = R`; `(AD)⁺ = {A,D,B,C,E} = R`; `(AC)⁺ = {A,C,E} ≠ R` (và mọi tập cỡ 3 chứa `AB` hoặc `AD` đều không tối thiểu; còn `ACD` không tồn tại vì `AD` đã là khóa!) ⇒ đúng **2 khóa: `{A, B}` và `{A, D}`**."
+      },
+      {
+        "id": "csdl40-q28",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E, G)` với `F = {AB → CDEG, C → A, D → B}`. Tập **TẤT CẢ các khóa dự tuyển** của `R` gồm bao nhiêu khóa và là những khóa nào?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q28-a",
+            "text": "2 khóa: `{A, B}`, `{C, D}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q28-b",
+            "text": "3 khóa: `{A, B}`, `{A, D}`, `{B, C}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q28-c",
+            "text": "4 khóa: `{A, B}`, `{A, D}`, `{B, C}`, `{C, D}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q28-d",
+            "text": "6 khóa gồm mọi cặp từ `{A, B, C, D}`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ta có `L = ∅`, `R_only = {E, G}`, `M = {A, B, C, D}`. Xuất phát từ khóa `{A, B}`: có thể thay `A` bằng `C` (nhờ `C → A`) và thay `B` bằng `D` (nhờ `D → B`) độc lập nhau ⇒ `2 × 2 = 4` khóa dự tuyển: **`{A, B}`, `{A, D}`, `{B, C}`, `{C, D}`**! (`{A,C}` và `{B,D}` chỉ có bao đóng là `{A,C}` và `{B,D}` nên không là khóa)."
+      },
+      {
+        "id": "csdl40-q29",
+        "type": "single",
+        "prompt": "Lược đồ quan hệ `R(A, B, C, D, E)` có **duy nhất một khóa dự tuyển** là `{A, B}` (với `F = {AB → CDE}`). Tổng số **siêu khóa (superkeys)** của `R` là bao nhiêu?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q29-a",
+            "text": "`4`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q29-b",
+            "text": "`8`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q29-c",
+            "text": "`16`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q29-d",
+            "text": "`31`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Mọi siêu khóa của `R` phải chứa `{A, B}`, còn `3` thuộc tính còn lại (`C, D, E`) mỗi thuộc tính có 2 lựa chọn (chọn hoặc không chọn) ⇒ tổng số siêu khóa = `2^(5 − 2) = 2³ = 8`!"
+      },
+      {
+        "id": "csdl40-q30",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {AB → CDE, C → D, D → B}` (có đúng 3 khóa dự tuyển là `{A, B}`, `{A, C}`, `{A, D}`). Tổng số **siêu khóa (superkeys)** của `R` là bao nhiêu?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q30-a",
+            "text": "`24`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q30-b",
+            "text": "`16`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q30-c",
+            "text": "`14`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q30-d",
+            "text": "`12`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Mọi siêu khóa của `R` phải chứa `A` (1 cách), chứa **ít nhất 1** trong 3 thuộc tính `{B, C, D}` (`2³ − 1 = 7` cách), và `E` tùy chọn (`2` cách) ⇒ Tổng số siêu khóa = `1 × 7 × 2 = 14`! (Hoặc dùng Bao hàm – Loại trừ: `8 + 8 + 8 − (4 + 4 + 4) + 2 = 14`)."
+      },
+      {
+        "id": "csdl40-q31",
+        "type": "single",
+        "prompt": "Theo Thuật toán 3 trong slide `08-fd.pdf` của UET, thứ tự bắt buộc giữa **rút gọn vế trái** và **xóa FD dư thừa** (sau khi tách vế phải) là gì, và vì sao?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q31-a",
+            "text": "Phải xóa FD dư thừa trước, rồi mới rút gọn vế trái",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q31-b",
+            "text": "Phải rút gọn vế trái trước, rồi mới xóa FD dư thừa — vì nếu đảo ngược, việc xóa một FD có thể làm mất đường suy diễn để rút gọn thuộc tính thừa ở vế trái của FD khác",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q31-c",
+            "text": "Làm bước nào trước cũng luôn thu được đúng một kết quả duy nhất",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q31-d",
+            "text": "Chỉ cần xóa FD dư thừa, không cần rút gọn vế trái vì vế phải đã tách thành 1 thuộc tính",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ví dụ phản chứng kinh điển: `F = {A → B, AB → C, A → C}`. Nếu xóa FD thừa trước sẽ xóa `A → C` (còn `{A→B, AB→C}` bị kẹt `B` thừa ở vế trái!). Làm đúng thứ tự: **Bước 2 rút `AB → C` thành `A → C` trước**, rồi Bước 3 gộp trùng ra `{A → B, A → C}`!"
+      },
+      {
+        "id": "csdl40-q32",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {A → BC, B → C, AB → D, AD → E}`. Phủ tối thiểu của `F` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q32-a",
+            "text": "`{A → B, B → C, A → D, A → E}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q32-b",
+            "text": "`{A → B, A → C, A → D, A → E}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q32-c",
+            "text": "`{A → B, B → C, AB → D, AD → E}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q32-d",
+            "text": "`{A → B, B → C, A → C, A → D, A → E}`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bước 1: `{A→B, A→C, B→C, AB→D, AD→E}`. Bước 2 (rút VT): `AB→D` bỏ `B` (`A⁺ ∋ B,D`) ⇒ `A→D`; `AD→E` bỏ `D` (`A⁺ ∋ D,E`) ⇒ `A→E`. Bước 3 (xóa thừa): xóa `A→C` (suy từ `A→B→C`). Kết quả: **`{A → B, B → C, A → D, A → E}`**!"
+      },
+      {
+        "id": "csdl40-q33",
+        "type": "single",
+        "prompt": "Cho tập phụ thuộc hàm `F = {A → B, B → C, AC → D}`. Xét phụ thuộc hàm `AC → D`, khẳng định nào sau đây là **ĐÚNG** về thuộc tính thừa ở vế trái?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q33-a",
+            "text": "`A` là thuộc tính thừa ở vế trái của `AC → D`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q33-b",
+            "text": "Cả `A` và `C` đều là thuộc tính thừa ở vế trái",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q33-c",
+            "text": "`C` là thuộc tính thừa ở vế trái của `AC → D` (có thể rút thành `A → D`)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q33-d",
+            "text": "Không có thuộc tính nào thừa ở vế trái của `AC → D`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Kiểm tra bỏ `C`: tính `(AC − {C})⁺_F = A⁺_F`. Từ `A → B → C` ta có `{A, B, C}`, kết hợp `AC → D` thu được `D ∈ A⁺_F` ⇒ **`C` là thuộc tính thừa** ở vế trái! (Ngược lại kiểm tra bỏ `A`: `C⁺_F = {C} ∌ D` nên `A` không thừa)."
+      },
+      {
+        "id": "csdl40-q34",
+        "type": "single",
+        "prompt": "Cho lược đồ `R(A, B, C, D, E)` (đã đạt `1NF`) với `F = {AB → CD, B → E, C → D}`. **Dạng chuẩn cao nhất** của `R` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q34-a",
+            "text": "**1NF** (chưa đạt 2NF)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q34-b",
+            "text": "**2NF** (chưa đạt 3NF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q34-c",
+            "text": "**3NF** (chưa đạt BCNF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q34-d",
+            "text": "**BCNF**",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khóa dự tuyển duy nhất là `{A, B}` (`L = {A, B}`, `(AB)⁺ = R`). Thuộc tính không khóa là `{C, D, E}`. Vì `B ⊂ {A, B}` mà `B → E` ⇒ tồn tại **phụ thuộc bộ phận** ⇒ vi phạm 2NF ⇒ cao nhất là **1NF**!"
+      },
+      {
+        "id": "csdl40-q35",
+        "type": "single",
+        "prompt": "Cho lược đồ `R(A, B, C, D, E)` (đã đạt `1NF`) với `F = {AB → C, C → D, D → B, D → E}`. Áp dụng **định nghĩa tổng quát** (xét tất cả khóa dự tuyển), **dạng chuẩn cao nhất** của `R` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q35-a",
+            "text": "**1NF** (chưa đạt 2NF)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q35-b",
+            "text": "**2NF** (chưa đạt 3NF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q35-c",
+            "text": "**3NF** (chưa đạt BCNF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q35-d",
+            "text": "**BCNF**",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "**Siêu bẫy định nghĩa tổng quát 2NF!** Nếu chỉ nhìn khóa `{A, B}` sẽ tưởng nhầm `D → E` là bắc cầu (2NF)! Nhưng `R` có tới **3 khóa dự tuyển: `{A, B}`, `{A, C}`, `{A, D}`** và thuộc tính không khóa là `{E}`. Xét trên khóa `{A, D}`: `D` là tập con thực sự của `{A, D}` mà `D → E` ⇒ **phụ thuộc bộ phận** ⇒ vi phạm 2NF ⇒ cao nhất là **1NF**!"
+      },
+      {
+        "id": "csdl40-q36",
+        "type": "single",
+        "prompt": "Trong 4 phát biểu sau đây về chuẩn hóa và phân rã CSDL, phát biểu nào là **SAI**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q36-a",
+            "text": "Quan hệ bao hàm nghiêm ngặt giữa 4 dạng chuẩn là `BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q36-b",
+            "text": "Mọi lược đồ quan hệ luôn tồn tại ít nhất một phép phân rã về 3NF vừa nối không mất mát vừa bảo toàn phụ thuộc hàm",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q36-c",
+            "text": "Mọi lược đồ quan hệ luôn tồn tại ít nhất một phép phân rã về BCNF vừa nối không mất mát vừa bảo toàn phụ thuộc hàm",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q36-d",
+            "text": "Mọi lược đồ quan hệ luôn tồn tại ít nhất một phép phân rã về BCNF có tính nối không mất mát",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "C **SAI**! Định lý kinh điển (trang cuối `09-designalg.pdf` & GATE CS): Tách BCNF luôn đảm bảo **nối không mất mát**, nhưng **KHÔNG luôn tồn tại phép tách BCNF bảo toàn phụ thuộc hàm** (ví dụ `R(A,B,C)` với `AB → C, C → B`)."
+      },
+      {
+        "id": "csdl40-q37",
+        "type": "single",
+        "prompt": "Cho lược đồ `X(P, Q, R, S)` với `F = {QR → S, R → P, S → Q}`. Phân rã `X` thành hai lược đồ con `Y(P, R)` và `Z(Q, R, S)`. Xét hai nhận định sau:\n- **(I)** Cả `Y` và `Z` đều đạt **BCNF**.\n- **(II)** Phép phân rã `X` thành `{Y, Z}` vừa **nối không mất mát** vừa **bảo toàn phụ thuộc hàm**.\n\nNhận định nào là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q37-a",
+            "text": "Chỉ (I) đúng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q37-b",
+            "text": "Chỉ (II) đúng",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q37-c",
+            "text": "Cả (I) và (II) đều đúng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q37-d",
+            "text": "Cả (I) và (II) đều sai",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "**Bài thi thật GATE CS 2019 (đã kiểm chứng Python 100%)!**\n- Kiểm tra **(I)**: Trên `Y(P, R)` có `R → P` (`R` là khóa) ⇒ `Y` đạt BCNF. Trên `Z(Q, R, S)` có `QR → S` và `S → Q`: vì `S⁺ = {S, Q}` không chứa `R` nên `S` không phải siêu khóa của `Z` ⇒ `Z` chỉ đạt **3NF**, **KHÔNG đạt BCNF** ⇒ **(I) SAI**!\n- Kiểm tra **(II)**: Giao `Y ∩ Z = {R}` và `R → P = Y − Z` ⇒ **nối không mất mát**. Chiếu FD: `F_Y = {R → P}`, `F_Z = {QR → S, S → Q}` giữ trọn 100% `F` ⇒ **bảo toàn phụ thuộc hàm** ⇒ **(II) ĐÚNG**!"
+      },
+      {
+        "id": "csdl40-q38",
+        "type": "single",
+        "prompt": "Áp dụng **Thuật toán 3 (Tách BCNF)** cho `R(A, B, C, D)` với `F = {AB → C, C → D, D → A}` (bắt đầu tách theo `C → D`, sau đó tách tiếp lược đồ còn lại theo phụ thuộc vi phạm suy ra được `C → A`). Bộ lược đồ BCNF cuối cùng và tính chất của nó là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q38-a",
+            "text": "`R₁`(<u>`C`</u>, `D`), `R₂`(<u>`C`</u>, `A`), `R₃`(<u>`B, C`</u>) — nối không mất mát nhưng mất cả `AB → C` lẫn `D → A`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q38-b",
+            "text": "`R₁`(<u>`C`</u>, `D`), `R₂`(<u>`C`</u>, `A`), `R₃`(<u>`B, C`</u>) — vừa nối không mất mát vừa bảo toàn mọi phụ thuộc hàm",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q38-c",
+            "text": "`R₁`(<u>`C`</u>, `D`), `R₂`(<u>`A, B`</u>, `C`) — đã đạt BCNF ngay sau bước tách thứ nhất",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q38-d",
+            "text": "`R₁`(<u>`C`</u>, `D`), `R₂`(<u>`D`</u>, `A`), `R₃`(<u>`A, B`</u>) — bị mất mát thông tin",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bước 1 tách `C → D`: được `R₁(C, D)` (BCNF) và `Q = (A, B, C)`. Trên `Q`, chiếu `F⁺` có `AB → C` và `C → A` (do `C → D → A`!), mà `C` không là siêu khóa của `Q` ⇒ vi phạm BCNF! Bước 2 tách `Q` theo `C → A`: được `R₂(C, A)` và `R₃(B, C)`. Cả 3 bảng đạt BCNF và nối không mất mát, nhưng `F₁ ∪ F₂ ∪ F₃ = {C → D, C → A}` nên **mất cả hai phụ thuộc `AB → C` lẫn `D → A`**! (Lưu ý: nếu tách theo `D → A` trước thì sẽ giữ lại được `D → A`, chỉ mất `AB → C`)."
+      },
+      {
+        "id": "csdl40-q39",
+        "type": "single",
+        "prompt": "Áp dụng **Thuật toán 4 (Tổng hợp 3NF)** cho `R(A, B, C)` với `F = {AB → C, C → B}`. Sau Bước 2 gom theo vế trái thu được `S₁(A, B, C)` và `S₂(C, B)`. Khi thực hiện **Bước 3 và Bước 4**, kết quả cuối cùng của thuật toán là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q39-a",
+            "text": "Giữ nguyên 2 bảng `S₁(A, B, C)` và `S₂(C, B)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q39-b",
+            "text": "Loại bỏ `S₂(C, B)` ở Bước 4 vì `{C, B} ⊂ {A, B, C}`, còn lại đúng 1 bảng `S₁(A, B, C)` (đã đạt 3NF và đã chứa khóa `{A, B}`)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q39-c",
+            "text": "Loại bỏ `S₁(A, B, C)` và thêm bảng khóa `T(A, C)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q39-d",
+            "text": "Phải tách tiếp `S₁` thành `(C, B)` và `(A, C)` để đạt 3NF",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Minh họa rõ vai trò của **Bước 4** trong Thuật toán 4 (`09-designalg.pdf`): `F` đã là phủ tối thiểu; Bước 2 sinh `S₁(A,B,C)` và `S₂(C,B)`; Bước 3 thấy `S₁` đã chứa khóa `{A,B}` (không cần thêm bảng); Bước 4 phát hiện `S₂ ⊂ S₁` nên xóa `S₂` ⇒ còn đúng 1 bảng `S₁(A, B, C)` (vốn đã ở 3NF!)."
+      },
+      {
+        "id": "csdl40-q40",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {A → C, B → D, D → E}` và phép phân rã `ρ = {R₁(A, B), R₂(B, C), R₃(C, D, E)}`. Bảng **Ma trận Chase khởi tạo** như sau:\n\n| Lược đồ | A | B | C | D | E |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| `R₁(A,B)` | `a₁` | `a₂` | `b₁₃` | `b₁₄` | `b₁₅` |\n| `R₂(B,C)` | `b₂₁` | `a₂` | `a₃` | `b₂₄` | `b₂₅` |\n| `R₃(C,D,E)` | `b₃₁` | `b₃₂` | `a₃` | `a₄` | `a₅` |\n\nSau khi chạy thuật toán Chase đến khi dừng, kết luận nào sau đây là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl40-q40-a",
+            "text": "Hàng `R₁` trở thành hàng toàn `a` ⇒ Nối không mất mát",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q40-b",
+            "text": "Hàng `R₂` trở thành hàng toàn `a` ⇒ Nối không mất mát",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl40-q40-c",
+            "text": "Áp dụng `B → D` đồng nhất `b₂₄ → b₁₄`, rồi `D → E` đồng nhất `b₂₅ → b₁₅` rồi dừng mà không có hàng toàn `a` ⇒ Mất mát thông tin",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl40-q40-d",
+            "text": "Không có bất kỳ ô nào trong ma trận thay đổi ⇒ Mất mát thông tin",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chạy Chase cẩn thận:\n1. `A → C`: cột `A` có `a₁, b₂₁, b₃₁` đôi một khác nhau ⇒ không đổi.\n2. `B → D`: hàng `R₁, R₂` cùng có `a₂` ở cột `B` ⇒ đồng nhất cột `D` thành ký hiệu `b` chỉ số nhỏ hơn: **`b₂₄ → b₁₄`**.\n3. `D → E`: hàng `R₁, R₂` lúc này cùng có `b₁₄` ở cột `D` ⇒ đồng nhất cột `E`: **`b₂₅ → b₁₅`**.\n4. Quét lại không còn thay đổi và **không có hàng nào toàn `a`** ⇒ **Mất mát thông tin (Lossy)**!"
+      }
+    ]
+  },
+  {
+    "id": "csdl-uet-de-45-cau",
+    "title": "Cơ sở dữ liệu — Đề 45 câu (Tổng ôn 9 chuyên đề)",
+    "subject": "Cơ sở dữ liệu (UET)",
+    "description": "Trích xuất từ bộ ngân hàng tổng ôn cuối kỳ CSDL UET (45 câu phủ đủ 9 chuyên đề từ Cơ bản đến 10/10, có giải thích chi tiết từng câu — không trùng với Đề 40 và Đề 50 câu).",
+    "createdAt": "2026-12-14T01:30:00.000Z",
+    "updatedAt": "2026-12-14T01:30:00.000Z",
+    "settings": {
+      "durationMinutes": 45,
+      "questionsPerPage": 1,
+      "gradeScale": 10,
+      "passScore": 5,
+      "shuffleQuestions": false,
+      "shuffleChoices": false,
+      "showResultImmediately": true,
+      "allowReviewAfterSubmit": true,
+      "uiLanguage": "moodle_bilingual",
+      "seb": {
+        "mode": "kiosk",
+        "blockCopyPaste": true,
+        "blockContextMenu": true,
+        "detectWindowBlur": true,
+        "requireQuitPassword": false,
+        "quitPassword": "1234"
+      }
+    },
+    "questions": [
+      {
+        "id": "csdl45-q1",
+        "type": "single",
+        "prompt": "Trong mô hình quan hệ chuẩn (Codd / slide `07-relation0`), phát biểu nào sau đây **SAI** về một trạng thái quan hệ `r(R)`?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q1-a",
+            "text": "Mỗi bộ (tuple) trong `r(R)` là duy nhất, không tồn tại hai bộ giống hệt nhau trên mọi thuộc tính",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q1-b",
+            "text": "Một cột khóa ngoài bắt buộc phải có cùng tên với cột khóa chính mà nó tham chiếu tới",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q1-c",
+            "text": "Mỗi giá trị tại giao điểm của một hàng và một cột phải là giá trị nguyên tố (hoặc `NULL`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q1-d",
+            "text": "Thứ tự sắp xếp các bộ (hàng) trong bảng quan hệ không mang ý nghĩa về mặt toán học",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khóa ngoài (`FK`) chỉ bắt buộc có **cùng miền giá trị (domain)** với khóa chính (`PK`) mà nó tham chiếu tới, **không bắt buộc cùng tên** (ví dụ `NHANVIEN.NguoiGS` tham chiếu `NHANVIEN.MaNV`). Ba phát biểu còn lại đều là định nghĩa chuẩn của quan hệ."
+      },
+      {
+        "id": "csdl45-q2",
+        "type": "single",
+        "prompt": "Một lược đồ quan hệ `R(A, B, C, D)` có khóa chính là `(A, B)`. Miền giá trị của `A, B, C, D` lần lượt có kích thước hữu hạn là `3, 4, 5, 6` (không cho phép `NULL`). **Số lượng bộ tối đa** có thể tồn tại trong một trạng thái hợp lệ `r(R)` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q2-a",
+            "text": "`360` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q2-b",
+            "text": "`30` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q2-c",
+            "text": "`12` bộ",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q2-d",
+            "text": "`18` bộ",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ràng buộc khóa cấm tồn tại 2 bộ trùng giá trị trên khóa chính `(A, B)`. Số cặp `(A, B)` phân biệt tối đa có thể tạo ra là `|dom(A)| × |dom(B)| = 3 × 4 = 12` cặp ⇒ `r(R)` chỉ có thể chứa **tối đa 12 bộ** (dù tích Đề-các cả 4 miền là `3 × 4 × 5 × 6 = 360`)."
+      },
+      {
+        "id": "csdl45-q3",
+        "type": "single",
+        "prompt": "Cho bảng `LOP`(<u>`MaLop`</u>, `TenLop`) có 2 dòng `('L1', 'K70A')`, `('L2', 'K70B')` và bảng `SV`(<u>`MaSV`</u>, `HoTen, MaLop`) có khóa ngoài `MaLop → LOP(MaLop)` với dòng `('SV1', 'An', 'L1')`. Lệnh `INSERT INTO SV VALUES (NULL, 'Binh', 'L9')` vi phạm những ràng buộc nào?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q3-a",
+            "text": "Chỉ vi phạm ràng buộc toàn vẹn thực thể",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q3-b",
+            "text": "Vi phạm đồng thời ràng buộc toàn vẹn thực thể và ràng buộc toàn vẹn tham chiếu",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q3-c",
+            "text": "Chỉ vi phạm ràng buộc toàn vẹn tham chiếu",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q3-d",
+            "text": "Vi phạm đồng thời ràng buộc khóa và ràng buộc miền giá trị",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "`MaSV = NULL` nằm trong khóa chính ⇒ vi phạm **Toàn vẹn thực thể (Entity Integrity)**. Đồng thời `MaLop = 'L9'` không tồn tại trong `LOP(MaLop)` ⇒ vi phạm **Toàn vẹn tham chiếu (Referential Integrity)**."
+      },
+      {
+        "id": "csdl45-q4",
+        "type": "single",
+        "prompt": "Bảng `DANGKY`(<u>`MaSV, MaMon`</u>, `Diem`) có hai khóa ngoài `MaSV → SINHVIEN(MaSV)` và `MaMon → MONHOC(MaMon)`. Vì sao hành động `ON DELETE SET NULL` **KHÔNG THỂ** áp dụng cho khóa ngoài `MaSV`?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q4-a",
+            "text": "Vì SQL chỉ cho phép `ON DELETE SET NULL` khi bảng có duy nhất 1 khóa ngoài",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q4-b",
+            "text": "Vì `MaSV` là thành phần của khóa chính ghép `(MaSV, MaMon)` nên gán `NULL` sẽ vi phạm toàn vẹn thực thể",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q4-c",
+            "text": "Vì `ON DELETE SET NULL` chỉ áp dụng cho câu lệnh `UPDATE`, không áp dụng cho `DELETE`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q4-d",
+            "text": "Vì kiểu dữ liệu chuỗi không nhận giá trị `NULL`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Theo ràng buộc toàn vẹn thực thể, **mọi thuộc tính nằm trong khóa chính đều bắt buộc `NOT NULL`**. Nếu xóa một sinh viên mà hệ thống gán `DANGKY.MaSV = NULL` thì lập tức vi phạm khóa chính ⇒ phải dùng `RESTRICT` hoặc `CASCADE`."
+      },
+      {
+        "id": "csdl45-q5",
+        "type": "single",
+        "prompt": "Trong SQL chuẩn (và MySQL / PostgreSQL), sự khác biệt quan trọng giữa ràng buộc `PRIMARY KEY` và ràng buộc `UNIQUE` trên một cột `Email` là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q5-a",
+            "text": "Một bảng có thể có nhiều ràng buộc `UNIQUE`, và cột `UNIQUE` cho phép chứa giá trị `NULL`; trong khi mỗi bảng chỉ có 1 `PRIMARY KEY` và mọi cột trong `PRIMARY KEY` đều `NOT NULL`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q5-b",
+            "text": "Cột `UNIQUE` không cho phép `NULL`, còn `PRIMARY KEY` cho phép tối đa 1 giá trị `NULL`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q5-c",
+            "text": "Một bảng có thể khai báo đồng thời nhiều `PRIMARY KEY` độc lập nhưng chỉ được có 1 `UNIQUE`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q5-d",
+            "text": "`PRIMARY KEY` chỉ áp dụng cho cột số nguyên, còn `UNIQUE` chỉ áp dụng cho cột chuỗi",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Mỗi bảng chỉ có đúng **1 `PRIMARY KEY`** (bắt buộc `NOT NULL` trên mọi cột thành phần), nhưng có thể có **nhiều khóa phụ `UNIQUE`** (mặc định cho phép `NULL` — thậm chí nhiều dòng `NULL` vì trong SQL `NULL ≠ NULL`)."
+      },
+      {
+        "id": "csdl45-q6",
+        "type": "single",
+        "prompt": "Một sơ đồ ER gồm: **2 kiểu thực thể mạnh** `E₁` và `E₂` (trong đó `E₁` có **1 thuộc tính đa trị** `M`), **1 kiểu thực thể yếu** `W` phụ thuộc vào `E₂` qua liên kết xác định `ID_W`, và **1 liên kết nhị phân `1:N`** giữa `E₁` (phía `1`) và `E₂` (phía `N`). **Số bảng tối thiểu** cần thiết để chuyển sơ đồ ER này sang mô hình quan hệ (không làm mất thông tin, đảm bảo 1NF) là bao nhiêu?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q6-a",
+            "text": "3 bảng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q6-b",
+            "text": "6 bảng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q6-c",
+            "text": "5 bảng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q6-d",
+            "text": "4 bảng",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Áp dụng 7 bước chuyển đổi chuẩn: `E₁` (1 bảng) + thuộc tính đa trị `M` (1 bảng riêng để đạt 1NF) + `E₂` gộp luôn liên kết `1:N` bằng cách nhận khóa chính của `E₁` làm FK (1 bảng) + thực thể yếu `W` gộp liên kết xác định `ID_W` (1 bảng) ⇒ tổng tối thiểu = **4 bảng**!"
+      },
+      {
+        "id": "csdl45-q7",
+        "type": "single",
+        "prompt": "Xét hai kiểu thực thể mạnh `E₁` và `E₂` liên kết với nhau qua liên kết nhị phân `1:1` mà **cả `E₁` và `E₂` đều tham gia toàn bộ** (nét đôi ở cả hai nhánh, không có thuộc tính đa trị). **Số bảng tối thiểu** có thể chuyển đổi thành là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q7-a",
+            "text": "1 bảng duy nhất (gộp `E₁`, `E₂` và thuộc tính liên kết vào chung một quan hệ)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q7-b",
+            "text": "2 bảng (bắt buộc tách riêng `E₁` và `E₂`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q7-c",
+            "text": "3 bảng (thêm bảng trung gian cho liên kết)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q7-d",
+            "text": "Không thể chuyển đổi vì hai phía đều tham gia toàn bộ",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Theo Bước 3 (phương án gộp quan hệ — *Merged relationship approach* trong Elmasri & `07-relation3`): khi liên kết `1:1` có **cả hai phía đều tham gia toàn bộ**, tồn tại song ánh `1–1` giữa các thể hiện của `E₁` và `E₂` nên có thể gộp gọn thành **1 bảng duy nhất** (chọn khóa của 1 bên làm PK, bên kia làm `UNIQUE NOT NULL`)."
+      },
+      {
+        "id": "csdl45-q8",
+        "type": "single",
+        "prompt": "Trong bài tập `shiptracking.png`, thực thể yếu `SHIP_MOVEMENT` có thực thể chủ là `SHIP`(<u>`Sname`</u>, `Owner`) và khóa bộ phận phức hợp là `Time_stamp(Date, Time)` (cùng 2 thuộc tính đơn `Longitude, Latitude`). Lược đồ quan hệ chuẩn của `SHIP_MOVEMENT` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q8-a",
+            "text": "`SHIP_MOVEMENT`(<u>`Sname, Time_stamp`</u>, `Longitude, Latitude`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q8-b",
+            "text": "`SHIP_MOVEMENT`(<u>`Date, Time`</u>, `Sname, Longitude, Latitude`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q8-c",
+            "text": "`SHIP_MOVEMENT`(<u>`Sname, Date, Time`</u>, `Longitude, Latitude`)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q8-d",
+            "text": "`SHIP_MOVEMENT`(<u>`Sname`</u>, `Date, Time, Longitude, Latitude`)",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Mô hình quan hệ chỉ lưu các thuộc tính đơn (`Date, Time`) thay cho thuộc tính phức hợp `Time_stamp`, và khóa chính của thực thể yếu bằng `PK(thực thể chủ) + Khóa bộ phận` ⇒ `PK = (Sname, Date, Time)` với `Sname` là FK trỏ tới `SHIP(Sname)`."
+      },
+      {
+        "id": "csdl45-q9",
+        "type": "single",
+        "prompt": "Trong lược đồ `CONGTY` của slide UET (`07-relation3`), thực thể yếu `CON` (khóa bộ phận `Ten, Ngaysinh, GioiTinh`) có ràng buộc `(1, 2)` với thực thể chủ `NHANVIEN`(<u>`MaNV`</u>, `...`) (mỗi người con có tối thiểu 1 và tối đa 2 phụ huynh cùng làm trong công ty). Vì sao trong bảng `CON`(<u>`Ten, Ngaysinh, GioiTinh, MaNV`</u>, `MaNV2`), cột `MaNV2` **KHÔNG được đưa vào khóa chính**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q9-a",
+            "text": "Vì một bảng trong mô hình quan hệ chỉ được phép có tối đa 1 khóa ngoài tham chiếu đến cùng 1 bảng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q9-b",
+            "text": "Vì `MaNV2` là thuộc tính suy diễn nên không cần lưu trữ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q9-c",
+            "text": "Vì khóa chính của một bảng chỉ được chứa tối đa 4 thuộc tính",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q9-d",
+            "text": "Vì khi chỉ có 1 phụ huynh làm trong công ty thì `MaNV2` nhận giá trị `NULL`, nếu đưa vào khóa chính sẽ vi phạm toàn vẹn thực thể",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Đây là điểm đặc thù cực hay thi của slide thầy Châu (`07-relation3`): cả `MaNV` lẫn `MaNV2` đều là FK trỏ tới `NHANVIEN(MaNV)`, nhưng vì số phụ huynh tối thiểu là `1` nên `MaNV2` có thể mang giá trị `NULL` ⇒ bắt buộc để `MaNV2` **ngoài khóa chính**."
+      },
+      {
+        "id": "csdl45-q10",
+        "type": "single",
+        "prompt": "Trong CSDL đào tạo, mỗi `MONHOC`(<u>`MaMH`</u>, `TenMH, SoTC`) có thể yêu cầu **nhiều** môn học tiên quyết, và một môn học có thể là môn tiên quyết của **nhiều** môn học khác (liên kết đệ quy `M:N`). Chuyển đổi nào sau đây là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q10-a",
+            "text": "Tạo bảng `MONHOC`(<u>`MaMH`</u>, `TenMH, SoTC`) và bảng `TIENQUYET`(<u>`MaMH, MaMHTienQuyet`</u>) với cả hai cột đều là khóa ngoài trỏ về `MONHOC(MaMH)`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q10-b",
+            "text": "Thêm 1 cột khóa ngoài tự tham chiếu `MaMHTienQuyet` vào bảng `MONHOC`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q10-c",
+            "text": "Tạo bảng `TIENQUYET`(<u>`MaMH`</u>, `MaMHTienQuyet`) với `MaMH` làm khóa chính đơn",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q10-d",
+            "text": "Gộp thành 1 bảng `MONHOC`(<u>`MaMH, MaMHTienQuyet`</u>, `TenMH, SoTC`)",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khác với đệ quy `1:N` (chỉ cần thêm 1 cột FK tự tham chiếu như `NguoiGS`), liên kết đệ quy **`M:N`** bắt buộc áp dụng Bước 5: tách bảng liên kết riêng chứa cặp khóa chính `(MaMH, MaMHTienQuyet)`, trong đó **cả hai cột đều là FK** trỏ về `MONHOC(MaMH)`."
+      },
+      {
+        "id": "csdl45-q11",
+        "type": "single",
+        "prompt": "Theo slide `07-relation2`, tập đầy đủ tối thiểu của Đại số quan hệ gồm 5 phép toán `P = {σ, π, ∪, −, ×}`. Nếu **loại bỏ phép hiệu (`−`)** khỏi tập `P`, cặp phép toán nào sau đây **KHÔNG THỂ** biểu diễn được chỉ bằng 4 phép `{σ, π, ∪, ×}`?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q11-a",
+            "text": "Phép giao `∩` và phép chia `÷`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q11-b",
+            "text": "Phép nối điều kiện `⋈_θ` và phép nối tự nhiên `*`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q11-c",
+            "text": "Phép chọn kết hợp `σ_{c1 ∧ c2}` và phép chọn rời `σ_{c1 ∨ c2}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q11-d",
+            "text": "Phép nối bằng `⋈_=` và phép đổi tên tạm",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bốn phép `{σ, π, ∪, ×}` đều là các phép toán **đơn điệu** (thêm dòng vào đầu vào không bao giờ làm giảm dòng ở đầu ra). Phép giao (`R ∩ S = R − (R − S)`) và phép chia (`T₁ − π_X((T₁ × S) − R)`) đều bắt buộc dùng đến phép hiệu **`−`**."
+      },
+      {
+        "id": "csdl45-q12",
+        "type": "single",
+        "prompt": "Trong các phép toán Đại số quan hệ sau đây, nhóm nào gồm **toàn các phép toán KHÔNG giao hoán** (hoán đổi vị trí hai toán hạng sẽ làm thay đổi kết quả)?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q12-a",
+            "text": "Phép hợp `∪`, phép giao `∩`, phép nối tự nhiên `*`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q12-b",
+            "text": "Phép hiệu `−`, phép hợp `∪`, phép nối ngoài đầy đủ `⟗`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q12-c",
+            "text": "Phép tích Đề-các `×`, phép nối điều kiện `⋈_θ`, phép giao `∩`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q12-d",
+            "text": "Phép hiệu `−`, phép nối ngoài trái `⟕`, phép chia `÷`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "`R − S ≠ S − R`; `R ⟕ S ≠ S ⟕ R` (giữ bảng trái khác bảng phải); `R ÷ S` không thể đảo thành `S ÷ R` vì khác cả lược đồ. (Còn `∪, ∩, *, ⋈, ⟗` đều giao hoán — bỏ qua thứ tự cột)."
+      },
+      {
+        "id": "csdl45-q13",
+        "type": "single",
+        "prompt": "Cho `R(A, B)` có `|R| = 50` bộ và `S(B, C)` có `|S| = 20` bộ, trong đó `B` là khóa chính của `S` và `R.B` là khóa ngoài tham chiếu tới `S.B`. Nếu `R.B` **cho phép `NULL`**, số bộ kết quả của phép nối tự nhiên `R * S` nằm trong khoảng nào?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q13-a",
+            "text": "Luôn bằng đúng `50` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q13-b",
+            "text": "Từ `0` đến `1000` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q13-c",
+            "text": "Từ `20` đến `50` bộ",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q13-d",
+            "text": "Từ `0` đến `50` bộ",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Mỗi bộ của `R` khớp tối đa **1** bộ của `S` (vì `S.B` là PK duy nhất) ⇒ tối đa `50` bộ (không thể lên `50 × 20 = 1000`). Tuy nhiên vì `R.B` **cho phép `NULL`**, trong trường hợp xấu nhất cả 50 bộ của `R` đều có `B = NULL` ⇒ bị loại sạch khi nối tự nhiên ⇒ tối thiểu `0` bộ! (Chỉ khi `R.B` là `NOT NULL` thì mới luôn bằng đúng `50`)."
+      },
+      {
+        "id": "csdl45-q14",
+        "type": "single",
+        "prompt": "Cho bảng `HOC(MaSV, MaMon)` gồm 11 bộ: `(SV1,M1)`, `(SV1,M2)`, `(SV1,M3)`, `(SV2,M1)`, `(SV2,M2)`, `(SV3,M1)`, `(SV3,M3)`, `(SV4,M1)`, `(SV4,M2)`, `(SV4,M3)`, `(SV4,M4)` và bảng `MON_CHINH(MaMon)` gồm 3 bộ: `(M1)`, `(M2)`, `(M3)`. Kết quả của phép chia `HOC ÷ MON_CHINH` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q14-a",
+            "text": "`{('SV1')}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q14-b",
+            "text": "`{('SV1'), ('SV2'), ('SV3'), ('SV4')}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q14-c",
+            "text": "`{('SV4')}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q14-d",
+            "text": "`{('SV1'), ('SV4')}`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Phép chia tìm các `MaSV` có mặt cùng **tất cả** `{M1, M2, M3}` (có thêm môn khác như `M4` của `SV4` vẫn thỏa mãn!). `SV1` có `{M1,M2,M3}` (đạt); `SV2` thiếu `M3`; `SV3` thiếu `M2`; `SV4` có `{M1,M2,M3,M4}` (đạt) ⇒ **`{('SV1'), ('SV4')}`**."
+      },
+      {
+        "id": "csdl45-q15",
+        "type": "single",
+        "prompt": "Cho bảng `DONHANG(MaHD, KhuVuc, GiaTri)` gồm 6 dòng: `(HD1,'HN',120)`, `(HD2,'HN',180)`, `(HD3,'HN',90)`, `(HD4,'HCM',250)`, `(HD5,'HCM',150)`, `(HD6,'DN',200)`. Thực hiện phép toán nhóm chuẩn slide UET: `_{KhuVuc} 𝒥 _{COUNT(MaHD), AVERAGE(GiaTri)}(DONHANG)`. Kết quả có bao nhiêu bộ và bộ ứng với `'HN'` có giá trị gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q15-a",
+            "text": "6 bộ; bộ `'HN'` là `('HN', 3, 130)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q15-b",
+            "text": "3 bộ; bộ `'HN'` là `('HN', 2, 150)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q15-c",
+            "text": "3 bộ; bộ `'HN'` là `('HN', 3, 390)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q15-d",
+            "text": "3 bộ; bộ `'HN'` là `('HN', 3, 130)`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Có 3 giá trị `KhuVuc` phân biệt (`'HN', 'HCM', 'DN'`) ⇒ **3 bộ** kết quả. Nhóm `'HN'` có 3 hóa đơn (`120, 180, 90`) ⇒ `COUNT = 3`, `AVERAGE = (120 + 180 + 90) / 3 = 130` ⇒ `('HN', 3, 130)`."
+      },
+      {
+        "id": "csdl45-q16",
+        "type": "single",
+        "prompt": "Cho 2 bảng `KH`(<u>`MaKH`</u>, `TenKH`) và `DH`(<u>`MaDH`</u>, `MaKH`). Xét hai biểu thức nhằm tìm **tên khách hàng chưa từng đặt đơn hàng nào**:\n- **(1)** `π_{TenKH}(KH) − π_{TenKH}(KH * DH)`\n- **(2)** `π_{TenKH}((π_{MaKH}(KH) − π_{MaKH}(DH)) * KH)`\n\nNhận xét nào sau đây là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q16-a",
+            "text": "Cả (1) và (2) luôn cho kết quả giống hệt nhau trên mọi trạng thái CSDL",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q16-b",
+            "text": "Chỉ (1) đúng vì (2) thực hiện nối dư thừa",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q16-c",
+            "text": "Chỉ (2) đúng; (1) sai nếu có hai khách hàng khác mã nhưng trùng họ tên (một người đã đặt hàng, một người chưa)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q16-d",
+            "text": "Cả (1) và (2) đều sai cú pháp vì không tương thích đồng nhất",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bẫy kinh điển khi viết ĐSQH! Nếu có `(KH1, 'An')` đã đặt đơn và `(KH2, 'An')` chưa đặt đơn, biểu thức (1) trừ trên cột `TenKH` sẽ xóa mất `'An'` khỏi kết quả! Biểu thức (2) trừ trên **khóa chính `MaKH`** trước rồi mới nối lại lấy `TenKH` nên đúng 100%."
+      },
+      {
+        "id": "csdl45-q17",
+        "type": "single",
+        "prompt": "Xét truy vấn SQL:\n```sql\nSELECT MaPB, AVG(Luong) AS LuongTB\nFROM NHANVIEN\nWHERE LuongTB > 15\nGROUP BY MaPB\nORDER BY LuongTB DESC;\n```\nCâu lệnh trên báo lỗi ở mệnh đề nào và vì sao?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q17-a",
+            "text": "Lỗi ở `WHERE LuongTB > 15` vì `WHERE` thực thi trước `GROUP BY` và `SELECT`, nên không nhận hàm gộp hay bí danh khai báo ở `SELECT`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q17-b",
+            "text": "Lỗi ở `ORDER BY LuongTB DESC` vì không được dùng bí danh cột trong `ORDER BY`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q17-c",
+            "text": "Lỗi ở `GROUP BY MaPB` vì phải đặt `GROUP BY` trước `WHERE`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q17-d",
+            "text": "Câu lệnh hoàn toàn hợp lệ theo chuẩn ANSI SQL",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Thứ tự thực thi logic 7 bước: `FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT`. Vì `WHERE` chạy **trước** `GROUP BY` và `SELECT`, muốn lọc theo `AVG(Luong)` phải dùng **`HAVING AVG(Luong) > 15`** (còn `ORDER BY` chạy *sau* `SELECT` nên dùng được bí danh `LuongTB`)."
+      },
+      {
+        "id": "csdl45-q18",
+        "type": "single",
+        "prompt": "Cho bảng `SV` có 4 sinh viên `S1, S2, S3, S4` và bảng `DIEM(MaSV, Mon, Diem)` chỉ có 3 dòng: `('S1','CSDL',9)`, `('S1','CTDL',8)`, `('S2','CSDL',7)` (`S3, S4` chưa có điểm nào). Xét hai truy vấn:\n```sql\n-- (1)\nSELECT s.MaSV, COUNT(*)      FROM SV s LEFT JOIN DIEM d ON s.MaSV = d.MaSV GROUP BY s.MaSV;\n-- (2)\nSELECT s.MaSV, COUNT(d.Diem) FROM SV s LEFT JOIN DIEM d ON s.MaSV = d.MaSV GROUP BY s.MaSV;\n```\nGiá trị đếm trả về cho sinh viên `S3` ở truy vấn `(1)` và `(2)` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q18-a",
+            "text": "`1` và `0`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q18-b",
+            "text": "`0` và `0`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q18-c",
+            "text": "`1` và `1`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q18-d",
+            "text": "`S3` không xuất hiện ở cả hai truy vấn",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "**Siêu bẫy GATE/Berkeley!** `LEFT JOIN` giữ lại dòng `('S3', NULL, NULL, NULL)`. Ở `(1)`, `COUNT(*)` đếm **mọi dòng kể cả dòng chứa `NULL`** nên trả về **`1`** (sai ý muốn đếm số môn đã thi!). Ở `(2)`, `COUNT(d.Diem)` bỏ qua `NULL` nên trả về chính xác **`0`**! (Đã kiểm chứng SQLite)."
+      },
+      {
+        "id": "csdl45-q19",
+        "type": "single",
+        "prompt": "Cho bảng `A(x)` có 4 dòng `{1, 2, 3, 4}` và bảng `B(y)` có 2 dòng `{2, NULL}`. Số dòng kết quả của hai truy vấn:\n```sql\n-- (1)\nSELECT x FROM A WHERE x NOT IN (SELECT y FROM B);\n-- (2)\nSELECT x FROM A WHERE NOT EXISTS (SELECT 1 FROM B WHERE B.y = A.x);\n```\nlần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q19-a",
+            "text": "`0` dòng và `3` dòng",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q19-b",
+            "text": "`3` dòng và `3` dòng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q19-c",
+            "text": "`0` dòng và `0` dòng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q19-d",
+            "text": "`3` dòng và `0` dòng",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Ở `(1)`, `x NOT IN (2, NULL)` tương đương `x <> 2 AND x <> NULL` ⇒ trong logic 3 giá trị luôn cho `UNKNOWN` (hoặc `FALSE`) ⇒ trả về **`0` dòng**! Ở `(2)`, với `x ∈ {1, 3, 4}`, điều kiện `B.y = A.x` không khớp dòng nào (kể cả dòng `NULL`) ⇒ `NOT EXISTS` là `TRUE` ⇒ trả về đủ **`3` dòng** `{1, 3, 4}`!"
+      },
+      {
+        "id": "csdl45-q20",
+        "type": "single",
+        "prompt": "Cho `SV`(<u>`MaSV`</u>, `Ten`), `MON`(<u>`MaM`</u>) và `DK`(<u>`MaSV, MaM`</u>). Truy vấn SQL nào sau đây biểu diễn **ĐÚNG** phép chia quan hệ (tìm `MaSV` đã đăng ký **TẤT CẢ** các môn trong bảng `MON`)?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q20-a",
+            "text": "`SELECT s.MaSV FROM SV s WHERE NOT EXISTS (SELECT * FROM MON m WHERE NOT EXISTS (SELECT * FROM DK d WHERE d.MaSV = s.MaSV AND d.MaM = m.MaM));`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q20-b",
+            "text": "`SELECT s.MaSV FROM SV s WHERE EXISTS (SELECT * FROM MON m WHERE EXISTS (SELECT * FROM DK d WHERE d.MaSV = s.MaSV AND d.MaM = m.MaM));`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q20-c",
+            "text": "`SELECT s.MaSV FROM SV s WHERE NOT EXISTS (SELECT * FROM MON m WHERE EXISTS (SELECT * FROM DK d WHERE d.MaSV = s.MaSV AND d.MaM = m.MaM));`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q20-d",
+            "text": "`SELECT DISTINCT d.MaSV FROM DK d WHERE d.MaM IN (SELECT m.MaM FROM MON m);`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Mẫu phủ định kép kinh điển (`∀m ∈ MON, P(s,m) ⇔ ¬∃m ∈ MON, ¬P(s,m)`): *Tìm sinh viên sao cho KHÔNG tồn tại môn học nào mà sinh viên đó CHƯA đăng ký*. (B và D chỉ tìm SV đăng ký *ít nhất 1* môn; C tìm SV *không đăng ký môn nào*)."
+      },
+      {
+        "id": "csdl45-q21",
+        "type": "single",
+        "prompt": "Trong MySQL (slide `07-relation5` trang 34), sự khác biệt giữa `UNION` và `UNION ALL`, đồng thời cách mô phỏng `A FULL OUTER JOIN B ON A.id = B.id` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q21-a",
+            "text": "`UNION` tự động loại dòng trùng còn `UNION ALL` giữ cả dòng trùng; mô phỏng `FULL JOIN` bằng `(A LEFT JOIN B ON A.id = B.id) UNION (A RIGHT JOIN B ON A.id = B.id)`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q21-b",
+            "text": "`UNION` giữ nguyên các dòng trùng còn `UNION ALL` loại trùng; mô phỏng `FULL JOIN` bằng `A INNER JOIN B`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q21-c",
+            "text": "`UNION` chỉ dùng cho 2 bảng có cùng tên cột; mô phỏng `FULL JOIN` bằng `A CROSS JOIN B`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q21-d",
+            "text": "MySQL hỗ trợ trực tiếp cú pháp `FULL OUTER JOIN` nên không cần dùng `UNION`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "MySQL không hỗ trợ `FULL OUTER JOIN`; dùng `(LEFT JOIN) UNION (RIGHT JOIN)` vừa giữ phần dư cả hai bên, vừa tự động gộp phần giao (khớp ở cả hai phía) không bị lặp đôi nhờ `UNION` loại trùng!"
+      },
+      {
+        "id": "csdl45-q22",
+        "type": "single",
+        "prompt": "Trên MySQL (`LAB05` & `LAB08`), xét hai phát biểu sau:\n- **(I)** `DATEDIFF('2026-12-01', '2026-12-10')` trả về `-9`, và `LAST_INSERT_ID()` sau một câu `INSERT` chèn cùng lúc 4 dòng `AUTO_INCREMENT` (ID `21, 22, 23, 24`) trả về `21`.\n- **(II)** Trên bảng `orders` có dữ liệu nhiều năm (2003–2005), lọc `WHERE MONTH(orderDate) = (SELECT MONTH(MAX(orderDate)) FROM orders)` luôn chỉ trả về các đơn hàng trong tháng gần nhất.\n\nKết luận nào là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q22-a",
+            "text": "Cả (I) và (II) đều đúng",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q22-b",
+            "text": "Chỉ (I) đúng, (II) sai",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q22-c",
+            "text": "Chỉ (II) đúng, (I) sai",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q22-d",
+            "text": "Cả (I) và (II) đều sai",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "**(I) ĐÚNG:** `DATEDIFF(d1, d2) = d1 − d2 = 01 − 10 = -9`; và với multi-row `INSERT`, `LAST_INSERT_ID()` của MySQL trả về ID tự tăng của **dòng ĐẦU TIÊN (`21`)**. **(II) SAI:** Chỉ so `MONTH` mà bỏ quên `YEAR` sẽ kéo nhầm cả tháng đó của các năm 2003 và 2004 (phải so cả `YEAR_MONTH`!)."
+      },
+      {
+        "id": "csdl45-q23",
+        "type": "single",
+        "prompt": "Theo slide `upsert.pdf`, câu lệnh thực hiện **Upsert** theo **chuẩn ANSI SQL (`SQL:2003 / SQL:2008`)** (được Oracle và Microsoft SQL Server hỗ trợ trực tiếp) là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q23-a",
+            "text": "`UPSERT INTO target VALUES (...)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q23-b",
+            "text": "`INSERT INTO target VALUES (...) ON CONFLICT (...) DO UPDATE SET ...`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q23-c",
+            "text": "`INSERT INTO target VALUES (...) ON DUPLICATE KEY UPDATE ...`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q23-d",
+            "text": "`MERGE INTO target USING source ON (...) WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Chuẩn ANSI SQL:2003/2008 quy định lệnh **`MERGE`** (Oracle, SQL Server). Trong khi `ON DUPLICATE KEY UPDATE` là cú pháp riêng của MySQL/MariaDB, còn `ON CONFLICT` là cú pháp của PostgreSQL / SQLite 3."
+      },
+      {
+        "id": "csdl45-q24",
+        "type": "single",
+        "prompt": "Quan sát trạng thái quan hệ `r(R)` gồm 4 bộ sau đây:\n\n| A | B | C | D |\n| :---: | :---: | :---: | :---: |\n| 1 | x | 10 | p |\n| 1 | x | 20 | p |\n| 2 | y | 10 | q |\n| 3 | x | 20 | q |\n\nKhẳng định nào sau đây là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q24-a",
+            "text": "Phụ thuộc hàm `A → B` và `A → D` chắc chắn luôn đúng trên lược đồ `R`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q24-b",
+            "text": "Cả ba phụ thuộc hàm `A → C`, `B → D` và `C → B` đều chắc chắn bị vi phạm trên lược đồ `R`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q24-c",
+            "text": "Chỉ có `A → C` bị vi phạm; còn `B → D` và `C → B` không bị vi phạm trên bảng trên",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q24-d",
+            "text": "Phụ thuộc hàm `A → B` bị vi phạm vì có 2 dòng cùng `A = 1`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Kiểm tra phản ví dụ trên `r(R)`: dòng 1 & 2 cùng `A=1` nhưng `C` khác (`10 ≠ 20`) ⇒ `A → C` vi phạm; dòng 1 & 4 cùng `B='x'` nhưng `D` khác (`'p' ≠ 'q'`) ⇒ `B → D` vi phạm; dòng 1 & 3 cùng `C=10` nhưng `B` khác (`'x' ≠ 'y'`) ⇒ `C → B` vi phạm! (Lưu ý A sai vì 1 trạng thái bảng không bao giờ chứng minh được FD luôn đúng trên lược đồ `R`!)."
+      },
+      {
+        "id": "csdl45-q25",
+        "type": "single",
+        "prompt": "Theo hệ tiên đề Armstrong (`08-fd.pdf`), trong 4 quy tắc suy diễn sau đây, quy tắc nào là **SAI**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q25-a",
+            "text": "Nếu `X → Y` thì `XZ → YZ` (Gia tăng — QT2)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q25-b",
+            "text": "Nếu `X → YZ` thì `X → Y` và `X → Z` (Tách vế phải — QT4)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q25-c",
+            "text": "Nếu `XY → Z` thì `X → Z` và `Y → Z` (Tách vế trái)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q25-d",
+            "text": "Nếu `X → Y` và `WY → Z` thì `WX → Z` (Tựa bắc cầu — QT6)",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "**CẤM tách vế trái!** Ví dụ `(MaSV, MaMon) → Diem`, nhưng biết riêng `MaSV` hoặc riêng `MaMon` hoàn toàn không xác định được `Diem`!"
+      },
+      {
+        "id": "csdl45-q26",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E, G)` và `F = {AB → C, C → DE, D → G, E → B}`. Bao đóng `{C}⁺_F` bằng tập nào sau đây?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q26-a",
+            "text": "`{C, D, E}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q26-b",
+            "text": "`{B, C, D, E}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q26-c",
+            "text": "`{B, C, D, E, G}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q26-d",
+            "text": "`{A, B, C, D, E, G}`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tính từng bước: `{C}` →(`C→DE`) `{C, D, E}` →(`D→G`) `{C, D, E, G}` →(`E→B`) `{B, C, D, E, G}`. Không có FD nào sinh ra `A` nên dừng!"
+      },
+      {
+        "id": "csdl45-q27",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` và `F = {A → BC, B → D, CD → E, E → A}`. Phụ thuộc hàm nào sau đây **KHÔNG** suy diễn được từ `F` (tức không thuộc `F⁺`)?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q27-a",
+            "text": "`A → E`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q27-b",
+            "text": "`E → D`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q27-c",
+            "text": "`E → C`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q27-d",
+            "text": "`B → E`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Kiểm tra bao đóng vế trái: `A⁺ = {A, B, C, D, E}` (chứa `E`), `E⁺ = {E, A, B, C, D}` (chứa cả `C` và `D`), nhưng `B⁺ = {B, D}` (thiếu `C` nên không kích hoạt được `CD → E`) ⇒ **`B → E ∉ F⁺`**!"
+      },
+      {
+        "id": "csdl45-q28",
+        "type": "single",
+        "prompt": "Xét hai tập phụ thuộc hàm trên `R(A, B, C, D, E)`:\n- `E = {A → BC, B → D, CD → E}`\n- `F = {A → B, AB → C, A → D, B → D, CD → E}`\n\nKhẳng định nào sau đây là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q28-a",
+            "text": "`E` phủ `F` nhưng `F` không phủ `E`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q28-b",
+            "text": "`F` phủ `E` nhưng `E` không phủ `F`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q28-c",
+            "text": "`E` và `F` tương đương nhau (`E ≡ F`)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q28-d",
+            "text": "Cả hai tập không tương đương vì `|E| ≠ |F|`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Kiểm tra 2 chiều: (1) Từ `E`, `A⁺_E = {A,B,C,D,E}` nên suy ra `A→B, AB→C, A→D`, còn `B→D, CD→E` có sẵn ⇒ `E` phủ `F`. (2) Từ `F`, `A⁺_F = {A,B,C,D,E} ⊇ BC`, còn `B→D, CD→E` có sẵn ⇒ `F` phủ `E`. Vậy **`E ≡ F`**!"
+      },
+      {
+        "id": "csdl45-q29",
+        "type": "single",
+        "prompt": "Khi phân hoạch tập thuộc tính của lược đồ `R` để tìm tất cả khóa dự tuyển, giả sử thuộc tính `K` **không xuất hiện ở cả vế trái lẫn vế phải** của bất kỳ phụ thuộc hàm không tầm thường nào trong `F` (thuộc tính cô lập `N`). Khẳng định nào sau đây là **ĐÚNG** về `K`?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q29-a",
+            "text": "`K` không bao giờ xuất hiện trong bất kỳ khóa dự tuyển nào",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q29-b",
+            "text": "`K` bắt buộc phải xuất hiện trong MỌI khóa dự tuyển của `R`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q29-c",
+            "text": "`K` một mình luôn là một khóa dự tuyển của `R`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q29-d",
+            "text": "`K` chỉ xuất hiện trong khóa dự tuyển nếu `R` đạt BCNF",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Vì `K` không xuất hiện ở vế phải của bất kỳ FD không tầm thường nào nên không có tập thuộc tính nào (không chứa `K`) có thể suy diễn ra `K` ⇒ **`K` bắt buộc nằm trong MỌI siêu khóa và MỌI khóa dự tuyển** (tức `N ⊂ L`)."
+      },
+      {
+        "id": "csdl45-q30",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E, G)` với `F = {AB → C, C → DE, D → B, E → G}`. Số lượng và danh sách **TẤT CẢ các khóa dự tuyển** của `R` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q30-a",
+            "text": "2 khóa: `{A, B}`, `{A, C}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q30-b",
+            "text": "3 khóa: `{A, B}`, `{A, C}`, `{A, D}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q30-c",
+            "text": "4 khóa: `{A, B}`, `{A, C}`, `{A, D}`, `{A, E}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q30-d",
+            "text": "1 khóa duy nhất: `{A, B}`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phân hoạch: `L = {A}`, `R_only = {G}`, `M = {B, C, D, E}`. Thử ghép `A` với 1 phần tử của `M`: `(AB)⁺ = R`, `(AC)⁺ = R`, `(AD)⁺ = R`, còn `(AE)⁺ = {A,E,G} ≠ R` ⇒ đúng **3 khóa: `{A, B}`, `{A, C}`, `{A, D}`**."
+      },
+      {
+        "id": "csdl45-q31",
+        "type": "single",
+        "prompt": "Cho `R(V, W, X, Y, Z)` với `F = {X → Y, Y → Z, Z → X}` (`V, W` không xuất hiện trong FD nào). Tập **TẤT CẢ các khóa dự tuyển** của `R` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q31-a",
+            "text": "`{X}`, `{Y}`, `{Z}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q31-b",
+            "text": "`{V, W}` (duy nhất)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q31-c",
+            "text": "`{V, W, X}`, `{V, W, Y}`, `{V, W, Z}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q31-d",
+            "text": "`{V, W, X, Y, Z}` (duy nhất)",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "`V, W` là thuộc tính cô lập (`N ⊂ L`) nên bắt buộc nằm trong **mọi khóa**. Ghép `{V, W}` với từng phần tử của chu trình `X → Y → Z → X` ta thu được chính xác **3 khóa dự tuyển: `{V,W,X}`, `{V,W,Y}`, `{V,W,Z}`**!"
+      },
+      {
+        "id": "csdl45-q32",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {A → BCDE, BC → ADE}` (có đúng 2 khóa dự tuyển là `{A}` và `{B, C}`). Tổng số **siêu khóa (superkeys)** của `R` là bao nhiêu?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q32-a",
+            "text": "`24`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q32-b",
+            "text": "`20`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q32-c",
+            "text": "`16`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q32-d",
+            "text": "`22`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Áp dụng **Nguyên lý Bao hàm – Loại trừ (Inclusion–Exclusion)** kinh điển của GATE CS:\n- Số siêu khóa chứa `{A}`: `2^(5−1) = 16`\n- Số siêu khóa chứa `{B, C}`: `2^(5−2) = 8`\n- Số siêu khóa chứa CẢ `{A}` và `{B, C}` (tức chứa `{A, B, C}`): `2^(5−3) = 4`\n⇒ Tổng số siêu khóa = `16 + 8 − 4 = 20`! (Đã kiểm chứng bằng duyệt vét cạn `2⁵` tập con trong Python)."
+      },
+      {
+        "id": "csdl45-q33",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E, G)` với `F = {AB → C, C → D, D → B, AC → EG}`. Tập **thuộc tính khóa (Prime)** và **thuộc tính không khóa (Non-prime)** của `R` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q33-a",
+            "text": "Prime: `{A, B}`; Non-prime: `{C, D, E, G}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q33-b",
+            "text": "Prime: `{A, B, C, D}`; Non-prime: `{E, G}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q33-c",
+            "text": "Prime: `{A, B, C}`; Non-prime: `{D, E, G}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q33-d",
+            "text": "Prime: `{A, B, C, D, E, G}`; Non-prime: `∅`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tìm đủ tất cả khóa dự tuyển: `L = {A}`, `R_only = {E, G}`, `M = {B, C, D}` ⇒ 3 khóa `{A, B}`, `{A, C}`, `{A, D}`. Hợp của tất cả các khóa dự tuyển cho tập Prime = **`{A, B, C, D}`**, phần còn lại Non-prime = **`{E, G}`**."
+      },
+      {
+        "id": "csdl45-q34",
+        "type": "single",
+        "prompt": "Tập phụ thuộc hàm `G` được gọi là **phủ tối thiểu (minimal cover)** của `F` khi và chỉ khi `G ≡ F` và thỏa mãn đủ 3 điều kiện nào sau đây?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q34-a",
+            "text": "Mọi FD có vế trái chỉ 1 thuộc tính; mọi FD có vế phải khác rỗng; không có FD tầm thường",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q34-b",
+            "text": "Mọi FD có vế phải chỉ gồm 1 thuộc tính đơn; không thể bỏ bất kỳ thuộc tính nào ở vế trái mà vẫn giữ tương đương; không thể bỏ bất kỳ FD nào mà vẫn giữ tương đương",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q34-c",
+            "text": "Mọi FD có vế trái là siêu khóa; vế phải là thuộc tính khóa; và `|G|` là nhỏ nhất duy nhất",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q34-d",
+            "text": "Mọi FD trong `G` đều nằm trong `F`; không có hai FD nào chung vế trái; không có FD bắc cầu",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Định nghĩa chính xác chuẩn `08-fd.pdf` & Stanford CS145: (1) Vế phải đơn (`X → A`); (2) Không dư thừa thuộc tính vế trái (*left-reduced*); (3) Không dư thừa FD (*non-redundant*). (Lưu ý C và D sai: vế trái vẫn có thể nhiều thuộc tính, và hai FD trong phủ tối thiểu có thể chung vế trái như `A → B, A → C`)."
+      },
+      {
+        "id": "csdl45-q35",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D)` với `F = {A → B, AB → C, B → D, AC → D}`. Áp dụng đúng 3 bước Thuật toán 3, phủ tối thiểu của `F` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q35-a",
+            "text": "`{A → B, AB → C, B → D}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q35-b",
+            "text": "`{A → B, A → C, AC → D}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q35-c",
+            "text": "`{A → B, A → C, B → D, A → D}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q35-d",
+            "text": "`{A → B, A → C, B → D}`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Bước 1: VP đã đơn. Bước 2 (rút VT): ở `AB → C`, bỏ `B` vì `A⁺ ∋ B, C` ⇒ `A → C`; ở `AC → D`, bỏ `C` vì `A⁺ = {A,B,C,D} ∋ D` ⇒ `A → D`. Tập có `{A→B, A→C, B→D, A→D}`. Bước 3 (xóa FD thừa): bỏ `A → D` vì suy từ `A → B → D` ⇒ **`{A → B, A → C, B → D}`**!"
+      },
+      {
+        "id": "csdl45-q36",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {A → BC, B → C, A → B, AB → C, CD → E, AD → E}`. Phủ tối thiểu của `F` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q36-a",
+            "text": "`{A → B, B → C, CD → E, AD → E}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q36-b",
+            "text": "`{A → B, B → C, CD → E}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q36-c",
+            "text": "`{A → B, A → C, CD → E}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q36-d",
+            "text": "`{A → B, B → C, AD → E}`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "B1: `{A→B, A→C, B→C, AB→C, CD→E, AD→E}`. B2: `AB→C` rút thành `A→C`; `CD→E` và `AD→E` không rút được VT (`C⁺={C}, D⁺={D}, A⁺={A,B,C}`). B3: xóa `A→C` (suy từ `A→B→C`); xóa `AD→E` (vì từ `{A→B, B→C, CD→E}` có `(AD)⁺ = {A,B,C,D,E} ∋ E`!). Còn đúng **`{A → B, B → C, CD → E}`**!"
+      },
+      {
+        "id": "csdl45-q37",
+        "type": "single",
+        "prompt": "Trong 4 định lý chuẩn hóa sau đây (giả sử mọi lược đồ đều đã đạt `1NF`), định lý nào là **SAI**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q37-a",
+            "text": "Mọi lược đồ quan hệ chỉ có **2 thuộc tính** luôn đạt **BCNF**",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q37-b",
+            "text": "Mọi lược đồ mà mọi khóa dự tuyển đều chỉ gồm **1 thuộc tính** luôn đạt ít nhất **2NF**",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q37-c",
+            "text": "Mọi lược đồ mà **mọi thuộc tính đều là thuộc tính khóa (Prime)** luôn đạt ít nhất **3NF**",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q37-d",
+            "text": "Mọi lược đồ mà **mọi thuộc tính đều là thuộc tính khóa (Prime)** luôn đạt **BCNF**",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "D **SAI**! Phản ví dụ kinh điển: `R(A, B, C)` với `F = {AB → C, C → B}` có 2 khóa `{A,B}` và `{A,C}` ⇒ **cả 3 thuộc tính `A, B, C` đều là Prime** ⇒ chắc chắn đạt **3NF**, nhưng `C → B` có `C` không là siêu khóa ⇒ **vi phạm BCNF**!"
+      },
+      {
+        "id": "csdl45-q38",
+        "type": "single",
+        "prompt": "Cho lược đồ `R(A, B, C, D, E)` (đã đạt `1NF`) với `F = {A → BC, B → D, D → E}`. **Dạng chuẩn cao nhất** của `R` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q38-a",
+            "text": "**1NF** (chưa đạt 2NF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q38-b",
+            "text": "**2NF** (chưa đạt 3NF)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q38-c",
+            "text": "**3NF** (chưa đạt BCNF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q38-d",
+            "text": "**BCNF**",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khóa dự tuyển duy nhất là `{A}` (1 thuộc tính ⇒ không thể có tập con thực sự khác rỗng ⇒ tự động đạt **2NF**). Tuy nhiên có `B → D` và `D → E` với vế trái không là siêu khóa và vế phải không phải thuộc tính khóa ⇒ vi phạm 3NF ⇒ cao nhất là **2NF**!"
+      },
+      {
+        "id": "csdl45-q39",
+        "type": "single",
+        "prompt": "Cho lược đồ `R(A, B, C, D)` (đã đạt `1NF`) với `F = {AB → CD, C → B}`. **Dạng chuẩn cao nhất** của `R` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q39-a",
+            "text": "**1NF** (chưa đạt 2NF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q39-b",
+            "text": "**2NF** (chưa đạt 3NF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q39-c",
+            "text": "**3NF** (chưa đạt BCNF)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q39-d",
+            "text": "**BCNF**",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "2 khóa dự tuyển là `{A, B}` và `{A, C}` ⇒ Prime = `{A, B, C}`, Non-prime = `{D}`. Xét mọi FD: `AB → CD` có `AB` là siêu khóa; `C → B` có `C` không là siêu khóa (rớt BCNF) nhưng vế phải `B` là **thuộc tính khóa (Prime)** ⇒ thỏa mãn **3NF**!"
+      },
+      {
+        "id": "csdl45-q40",
+        "type": "single",
+        "prompt": "Cho lược đồ `R(A, B, C, D, E, G)` (đã đạt `1NF`) với `F = {AB → CDEG, C → A, D → B}`. **Dạng chuẩn cao nhất** của `R` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q40-a",
+            "text": "**1NF** (chưa đạt 2NF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q40-b",
+            "text": "**2NF** (chưa đạt 3NF)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q40-c",
+            "text": "**3NF** (chưa đạt BCNF)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q40-d",
+            "text": "**BCNF**",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Có 4 khóa dự tuyển `{AB}`, `{AD}`, `{BC}`, `{CD}` ⇒ Prime = `{A, B, C, D}`, Non-prime = `{E, G}`. Xét từng FD: `AB → CDEG` có `AB` là siêu khóa; `C → A` và `D → B` có vế trái không phải siêu khóa (rớt BCNF) nhưng cả `A` và `B` đều là **thuộc tính khóa (Prime)** ⇒ đạt **3NF**!"
+      },
+      {
+        "id": "csdl45-q41",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {A → BC, CD → E, B → D, E → A}`. Phép phân rã nhị phân nào sau đây có tính **nối không mất mát (Lossless-Join)**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q41-a",
+            "text": "`R₁(A, B, C)` và `R₂(C, D, E)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q41-b",
+            "text": "`R₁(A, B, C)` và `R₂(A, D, E)`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q41-c",
+            "text": "`R₁(A, B, D)` và `R₂(B, C, E)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q41-d",
+            "text": "`R₁(A, C, D)` và `R₂(B, D, E)`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Kiểm tra điều kiện nhị phân `(R₁ ∩ R₂)⁺ ⊇ R₁` hoặc `R₂`:\n- Với B: giao `R₁ ∩ R₂ = {A}`; có `A⁺ = {A,B,C,D,E} = R ⊇ R₁, R₂` ⇒ **Nối không mất mát!**\n- Các đáp án còn lại có giao lần lượt là `{C}` (`C⁺={C}`), `{B}` (`B⁺={B,D}`), `{D}` (`D⁺={D}`) đều không bao trùm vế nào ⇒ mất mát!"
+      },
+      {
+        "id": "csdl45-q42",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D)` với chu trình `F = {A → B, B → C, C → D, D → A}`. Xét phép phân rã thành 3 bảng: `ρ = {R₁(A, B), R₂(B, C), R₃(C, D)}`. Nhận xét nào sau đây là **ĐÚNG** về phép phân rã `ρ`?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q42-a",
+            "text": "Nối không mất mát nhưng không bảo toàn phụ thuộc `D → A` (vì không có bảng nào chứa cả `D` và `A`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q42-b",
+            "text": "Vừa mất mát thông tin vừa không bảo toàn phụ thuộc hàm",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q42-c",
+            "text": "Mất mát thông tin nhưng bảo toàn phụ thuộc hàm",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q42-d",
+            "text": "Vừa nối không mất mát vừa bảo toàn toàn bộ phụ thuộc hàm (kể cả `D → A`!)",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "**Siêu bẫy 10 điểm Stanford/GATE!** Chiếu **`F⁺`** (KHÔNG phải chỉ nhìn `F`!) lên từng bảng con:\n- Trên `R₁(A, B)`: vì `B → C → D → A ∈ F⁺` nên `F₁ = {A → B, B → A}`!\n- Trên `R₂(B, C)`: `F₂ = {B → C, C → B}`!\n- Trên `R₃(C, D)`: `F₃ = {C → D, D → C}`!"
+      },
+      {
+        "id": "csdl45-q43",
+        "type": "single",
+        "prompt": "Áp dụng **Thuật toán 4 (Tổng hợp 3NF)** cho `R(A, B, C, D, E)` với `F = {A → B, C → D}`. Kết quả đầy đủ sau cả 4 bước của thuật toán là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q43-a",
+            "text": "`R₁`(<u>`A`</u>, `B`) và `R₂`(<u>`C`</u>, `D`)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q43-b",
+            "text": "`R₁`(<u>`A`</u>, `B`), `R₂`(<u>`C`</u>, `D`) và `R₃`(<u>`A, C`</u>)",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q43-c",
+            "text": "`R₁`(<u>`A`</u>, `B`), `R₂`(<u>`C`</u>, `D`) và `R₃`(<u>`A, C, E`</u>)",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q43-d",
+            "text": "`R₁`(<u>`A`</u>, `B, E`) và `R₂`(<u>`C`</u>, `D, E`)",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bước 1: `F` đã tối thiểu. Bước 2: tạo `R₁(A, B)` và `R₂(C, D)`. Bước 3: khóa dự tuyển duy nhất của `R` là `{A, C, E}` (nhớ thuộc tính cô lập `E`!); vì chưa bảng nào chứa `{A, C, E}` nên **bắt buộc bổ sung bảng khóa `R₃`(<u>`A, C, E`</u>)**! Bước 4: không bảng nào là tập con của bảng khác."
+      },
+      {
+        "id": "csdl45-q44",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {A → B, B → C, CD → E}` và phép phân rã `ρ = {R₁(A, B, D), R₂(B, C), R₃(C, D, E)}`. Bảng **Ma trận Chase khởi tạo** như sau:\n\n| Lược đồ | A | B | C | D | E |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| `R₁(A,B,D)` | `a₁` | `a₂` | `b₁₃` | `a₄` | `b₁₅` |\n| `R₂(B,C)` | `b₂₁` | `a₂` | `a₃` | `b₂₄` | `b₂₅` |\n| `R₃(C,D,E)` | `b₃₁` | `b₃₂` | `a₃` | `a₄` | `a₅` |\n\nSau khi chạy thuật toán Chase đến khi dừng, kết luận nào sau đây là **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q44-a",
+            "text": "Hàng `R₁` đổi `b₁₃ → a₃` (nhờ `B → C`), rồi đổi `b₁₅ → a₅` (nhờ `CD → E`) ⇒ hàng `R₁` toàn `a` ⇒ Nối không mất mát",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q44-b",
+            "text": "Hàng `R₂` trở thành hàng toàn `a` ⇒ Nối không mất mát",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q44-c",
+            "text": "Hàng `R₃` trở thành hàng toàn `a` ⇒ Nối không mất mát",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q44-d",
+            "text": "Chỉ đổi được `b₁₃ → a₃` rồi dừng, không có hàng nào toàn `a` ⇒ Mất mát thông tin",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chạy tay Ma trận Chase từng bước:\n1. Xét `B → C`: hàng `R₁` và `R₂` cùng có `a₂` ở cột `B` ⇒ đồng nhất cột `C`: đổi `b₁₃ → a₃`.\n2. Xét `CD → E`: lúc này hàng `R₁` và `R₃` cùng có `(a₃, a₄)` ở 2 cột `(C, D)` ⇒ đồng nhất cột `E`: đổi `b₁₅ → a₅`.\n⇒ Hàng `R₁` trở thành **`(a₁, a₂, a₃, a₄, a₅)` toàn `a`** ⇒ **Nối không mất mát!**"
+      },
+      {
+        "id": "csdl45-q45",
+        "type": "single",
+        "prompt": "Cho `R(A, B, C, D, E)` với `F = {A → B, BC → E, ED → A}` và phép phân rã **4 bảng** `ρ = {R₁(A, B), R₂(B, C, E), R₃(E, D, A), R₄(B, C, D)}`. Bảng **Ma trận Chase khởi tạo** như sau:\n\n| Lược đồ | A | B | C | D | E |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| `R₁(A,B)` | `a₁` | `a₂` | `b₁₃` | `b₁₄` | `b₁₅` |\n| `R₂(B,C,E)` | `b₂₁` | `a₂` | `a₃` | `b₂₄` | `a₅` |\n| `R₃(E,D,A)` | `a₁` | `b₃₂` | `b₃₃` | `a₄` | `a₅` |\n| `R₄(B,C,D)` | `b₄₁` | `a₂` | `a₃` | `a₄` | `b₄₅` |\n\nKhi chạy thuật toán Chase đến khi dừng, **hàng nào trở thành hàng toàn `a`** và kết luận là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl45-q45-a",
+            "text": "Hàng `R₄` trở thành toàn `a` (sau chuỗi `BC → E` đổi `b₄₅ → a₅` và `ED → A` đổi `b₄₁ → a₁`) ⇒ Nối không mất mát",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl45-q45-b",
+            "text": "Hàng `R₃` trở thành toàn `a` (sau chuỗi `A → B` và `BC → E`) ⇒ Nối không mất mát",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q45-c",
+            "text": "Hàng `R₂` trở thành toàn `a` ⇒ Nối không mất mát",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl45-q45-d",
+            "text": "Không có hàng nào trở thành toàn `a` ⇒ Mất mát thông tin",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chuỗi kích hoạt Chase 4 bảng cực đẹp:\n1. `A → B` trên `R₁, R₃` (chung `a₁`): đổi `R₃.B` từ `b₃₂ → a₂`.\n2. `BC → E` trên `R₂, R₄` (chung `a₂, a₃`): đổi `R₄.E` từ `b₄₅ → a₅`.\n3. `ED → A` trên `R₃, R₄` (lúc này chung `a₅, a₄`!): đổi `R₄.A` từ `b₄₁ → a₁` ⇒ **hàng `R₄` trở thành `(a₁, a₂, a₃, a₄, a₅)` toàn `a`** ⇒ **Nối không mất mát!** (Đã kiểm chứng bằng Chase engine Python)."
+      }
+    ]
+  },
+  {
+    "id": "csdl-uet-de-50-cau",
+    "title": "Cơ sở dữ liệu — Đề 50 câu (Chuẩn Form OTS)",
+    "subject": "Cơ sở dữ liệu (UET)",
+    "description": "Trọn bộ 50 câu chuẩn form OTS từ Dễ đến Vận dụng cao (12 câu Dễ · 14 Trung bình · 14 Khá · 10 Vận dụng cao) kiểm chứng toán học & SQLite 100%, kèm lời giải chống bẫy.",
+    "createdAt": "2026-12-14T01:30:00.000Z",
+    "updatedAt": "2026-12-14T01:30:00.000Z",
+    "settings": {
+      "durationMinutes": 50,
+      "questionsPerPage": 1,
+      "gradeScale": 10,
+      "passScore": 5,
+      "shuffleQuestions": false,
+      "shuffleChoices": false,
+      "showResultImmediately": true,
+      "allowReviewAfterSubmit": true,
+      "uiLanguage": "moodle_bilingual",
+      "seb": {
+        "mode": "kiosk",
+        "blockCopyPaste": true,
+        "blockContextMenu": true,
+        "detectWindowBlur": true,
+        "requireQuitPassword": false,
+        "quitPassword": "1234"
+      }
+    },
+    "questions": [
+      {
+        "id": "csdl50-q1",
+        "type": "single",
+        "prompt": "Bệnh viện quản lý hai kiểu thực thể `BacSi` và `BenhNhan`.\n\n1. Một bệnh nhân có thể khám nhiều lần với nhiều bác sĩ khác nhau.\n2. Một bác sĩ có thể khám cho nhiều bệnh nhân.\n3. Mỗi lần khám cần lưu riêng mã phiếu khám, ngày khám và chẩn đoán.\n\nCách mô hình hóa đúng là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q1-a",
+            "text": "Liên kết 1:n `BacSi–BenhNhan`; đặt `NgayKham` và `ChanDoan` trong `BenhNhan`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q1-b",
+            "text": "Thực thể `PhieuKham(MaPK, NgayKham, ChanDoan)`; `BacSi–PhieuKham` là 1:n; `BenhNhan–PhieuKham` là 1:n.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q1-c",
+            "text": "Thực thể `PhieuKham` là thực thể mạnh độc lập không liên kết với `BacSi`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q1-d",
+            "text": "Liên kết m:n trực tiếp `BacSi–BenhNhan` không cần thực thể trung gian và bỏ mã phiếu khám.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Mỗi lần khám có mã định danh riêng (`MaPK`) và thuộc tính riêng (`NgayKham, ChanDoan`), hơn nữa một cặp (bác sĩ, bệnh nhân) có thể khám nhiều lần khác ngày → phải mô hình hóa thành thực thể `PhieuKham`, liên kết `1:n` với `BacSi` và `1:n` với `BenhNhan`."
+      },
+      {
+        "id": "csdl50-q2",
+        "type": "single",
+        "prompt": "Hệ thống đào tạo có hai kiểu thực thể `LopHocPhan` và `GiangVien`.\n\n1. Mỗi lớp học phần bắt buộc phải có đúng một giảng viên phụ trách.\n2. Một giảng viên có thể phụ trách nhiều lớp học phần.\n3. Giảng viên mới tuyển có thể chưa phụ trách lớp học phần nào.\n\nMô tả nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q2-a",
+            "text": "1:n (phía 1 là `GiangVien`, phía n là `LopHocPhan`); `LopHocPhan` bắt buộc tham gia, `GiangVien` tùy chọn tham gia.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q2-b",
+            "text": "1:n (phía 1 là `LopHocPhan`, phía n là `GiangVien`); cả hai phía đều bắt buộc tham gia.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q2-c",
+            "text": "m:n; `LopHocPhan` bắt buộc tham gia, `GiangVien` tùy chọn tham gia.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q2-d",
+            "text": "1:n (phía 1 là `GiangVien`, phía n là `LopHocPhan`); `GiangVien` bắt buộc tham gia, `LopHocPhan` tùy chọn tham gia.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "1 giảng viên – nhiều lớp học phần → `1:n` với phía `1` ở `GiangVien`, phía `n` ở `LopHocPhan`. Mỗi lớp bắt buộc có 1 GV → `LopHocPhan` tham gia bắt buộc (toàn bộ); GV có thể chưa dạy lớp nào → `GiangVien` tham gia tùy chọn (bộ phận)."
+      },
+      {
+        "id": "csdl50-q3",
+        "type": "single",
+        "prompt": "Mỗi `SinhVien` có thuộc tính `SoDienThoai`, trong đó một sinh viên có thể đăng ký từ 1 đến 3 số điện thoại khác nhau. `SoDienThoai` nên được mô hình hóa là loại thuộc tính nào trong sơ đồ ER?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q3-a",
+            "text": "Thuộc tính phức hợp.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q3-b",
+            "text": "Thuộc tính khóa bộ phận.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q3-c",
+            "text": "Thuộc tính suy diễn.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q3-d",
+            "text": "Thuộc tính đa trị.",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Một thực thể sinh viên có thể mang nhiều giá trị cùng kiểu cho cùng một thuộc tính → thuộc tính đa trị (vẽ hình bầu dục nét đôi trong Peter Chen)."
+      },
+      {
+        "id": "csdl50-q4",
+        "type": "single",
+        "prompt": "Trong hồ sơ nhân sự, bảng `NhanVien` đã lưu sẵn `NgaySinh` và `LuongCoBan`. Thuộc tính `Tuoi` (tính từ ngày hiện tại trừ `NgaySinh`) thuộc loại thuộc tính nào trong mô hình ER?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q4-a",
+            "text": "Thuộc tính đơn lưu trữ.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q4-b",
+            "text": "Thuộc tính phức hợp.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q4-c",
+            "text": "Thuộc tính đa trị.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q4-d",
+            "text": "Thuộc tính suy diễn (dẫn xuất).",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "`Tuoi` có thể tính toán trực tiếp từ `NgaySinh` và ngày hiện tại, không cần lưu cứng → thuộc tính suy diễn / dẫn xuất (vẽ hình bầu dục nét đứt)."
+      },
+      {
+        "id": "csdl50-q5",
+        "type": "single",
+        "prompt": "Cho bốn kiểu thực thể sau trong hệ thống quản lý trường đại học:\n\n1. `MonHoc`: `MaMH` duy nhất trong toàn trường.\n2. `CauHoiThi`: `STT` chỉ duy nhất trong cùng một đề thi.\n3. `ChiTietPhieuNhap`: `SoDong` chỉ duy nhất trong cùng một phiếu nhập.\n4. `GiuongBenh`: `SoGiuong` chỉ duy nhất trong cùng một phòng bệnh.\n\nThực thể nào là **kiểu thực thể mạnh**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q5-a",
+            "text": "`MonHoc`.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q5-b",
+            "text": "`ChiTietPhieuNhap`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q5-c",
+            "text": "`CauHoiThi`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q5-d",
+            "text": "`GiuongBenh`.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "`MonHoc` có thuộc tính khóa riêng `MaMH` xác định duy nhất trên toàn hệ thống nên là thực thể mạnh. Ba thực thể còn lại chỉ có khóa riêng phần (`STT`, `SoDong`, `SoGiuong`) phụ thuộc thực thể chủ nên đều là thực thể yếu."
+      },
+      {
+        "id": "csdl50-q6",
+        "type": "single",
+        "prompt": "Trong hệ thống quản lý học tập, mỗi `MonHoc` có thể yêu cầu nhiều `MonHoc` khác làm môn tiên quyết, và một `MonHoc` có thể là môn tiên quyết của nhiều `MonHoc` khác. Cách mô hình hóa đúng là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q6-a",
+            "text": "Liên kết đệ quy trên `MonHoc`, kiểu 1:1.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q6-b",
+            "text": "Liên kết đệ quy trên `MonHoc`, kiểu 1:n.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q6-c",
+            "text": "Không cần liên kết; thêm một cột `TenMonTienQuyet` kiểu chuỗi vào `MonHoc`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q6-d",
+            "text": "Liên kết đệ quy trên `MonHoc`, kiểu m:n.",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Hai đầu liên kết đều là `MonHoc` → liên kết đệ quy; một môn có nhiều môn tiên quyết và cũng là tiên quyết của nhiều môn khác → kiểu `m:n`."
+      },
+      {
+        "id": "csdl50-q7",
+        "type": "single",
+        "prompt": "Cho lược đồ `HoaDon(MaHD, MaKH, NgayLap, TongTien)`; PK: `MaHD`; FK: `MaKH → KhachHang(MaKH)`.\n\n**Yêu cầu:** Lấy danh sách mã khách hàng đã có ít nhất một hóa đơn, không lặp lại mã khách hàng. Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q7-a",
+            "text": "`SELECT MaKH FROM HoaDon;`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q7-b",
+            "text": "`SELECT DISTINCT MaKH FROM HoaDon;`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q7-c",
+            "text": "`SELECT DISTINCT MaHD FROM HoaDon;`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q7-d",
+            "text": "`SELECT MaKH, MaHD FROM HoaDon;`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Một khách hàng có thể xuất hiện ở nhiều hóa đơn → cần `SELECT DISTINCT MaKH FROM HoaDon;` để loại mã trùng. Phương án `a` giữ trùng, `c` lấy mã hóa đơn."
+      },
+      {
+        "id": "csdl50-q8",
+        "type": "single",
+        "prompt": "Cho bảng `NhanVien(MaNV, HoTen, Email)`. Để lấy các nhân viên **chưa có địa chỉ email** (cột `Email` nhận giá trị `NULL`), câu lệnh SQL nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q8-a",
+            "text": "`SELECT MaNV, HoTen FROM NhanVien WHERE Email = NULL;`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q8-b",
+            "text": "`SELECT MaNV, HoTen FROM NhanVien WHERE Email = 'NULL';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q8-c",
+            "text": "`SELECT MaNV, HoTen FROM NhanVien WHERE Email <> '';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q8-d",
+            "text": "`SELECT MaNV, HoTen FROM NhanVien WHERE Email IS NULL;`",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Trong SQL, mọi phép so sánh `= NULL` đều trả về `UNKNOWN` (không bao giờ chọn dòng nào). Kiểm tra giá trị rỗng bắt buộc dùng toán tử `IS NULL`."
+      },
+      {
+        "id": "csdl50-q9",
+        "type": "single",
+        "prompt": "Cho lược đồ `Muon(MaDG, MaSach)`; PK: `(MaDG, MaSach)`.\n\n**Yêu cầu:** Lấy danh sách mã sách được mượn bởi độc giả `'DG1'` **hoặc** độc giả `'DG2'` (không trùng mã sách). Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q9-a",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' UNION SELECT MaSach FROM Muon WHERE MaDG = 'DG2';`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q9-b",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' INTERSECT SELECT MaSach FROM Muon WHERE MaDG = 'DG2';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q9-c",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' EXCEPT SELECT MaSach FROM Muon WHERE MaDG = 'DG2';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q9-d",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' AND MaDG = 'DG2';`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Lấy hợp hai tập sách không trùng lặp dùng `UNION` (phương án `b` là giao — cả hai cùng mượn; `c` là hiệu; `d` luôn rỗng vì một dòng không thể có `MaDG` vừa là `'DG1'` vừa là `'DG2'`)."
+      },
+      {
+        "id": "csdl50-q10",
+        "type": "single",
+        "prompt": "Trong mô hình quan hệ, một bảng `R` có `6` thuộc tính và hiện đang chứa `15` bộ dữ liệu. Cấp (degree) và lực lượng (cardinality) của trạng thái quan hệ `r(R)` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q10-a",
+            "text": "Cấp = 15, lực lượng = 6.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q10-b",
+            "text": "Cấp = 90, lực lượng = 15.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q10-c",
+            "text": "Cấp = 6, lực lượng = 90.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q10-d",
+            "text": "Cấp = 6, lực lượng = 15.",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Cấp (degree) là số thuộc tính (số cột = `6`); lực lượng (cardinality) là số bộ hiện có (số dòng = `15`)."
+      },
+      {
+        "id": "csdl50-q11",
+        "type": "single",
+        "prompt": "Theo hệ tiên đề Armstrong, quy tắc suy diễn nào sau đây **SAI**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q11-a",
+            "text": "Nếu $Y \\subseteq X$ thì $X \\to Y$.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q11-b",
+            "text": "Nếu $X \\to Y$ và $Y \\to Z$ thì $X \\to Z$.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q11-c",
+            "text": "Nếu $X \\to YZ$ thì $X \\to Y$ và $X \\to Z$.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q11-d",
+            "text": "Nếu $XY \\to Z$ thì $X \\to Z$ và $Y \\to Z$.",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Quy tắc tách chỉ áp dụng cho **vế phải** ($X \\to YZ \\Rightarrow X \\to Y, X \\to Z$), tuyệt đối không được tách vế trái ($XY \\to Z \\not\\Rightarrow X \\to Z$)."
+      },
+      {
+        "id": "csdl50-q12",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C)$ đã đạt 1NF và $F = \\{A \\to B;\\ B \\to C\\}$. Dạng chuẩn cao nhất của $R$ là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q12-a",
+            "text": "1NF",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q12-b",
+            "text": "2NF",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q12-c",
+            "text": "3NF",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q12-d",
+            "text": "BCNF",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Khóa ứng viên duy nhất là $A$ (khóa đơn 1 thuộc tính → tự động đạt 2NF). Tuy nhiên có phụ thuộc bắc cầu $A \\to B \\to C$ (với $B$ không là siêu khóa và $C$ không phải thuộc tính khóa) → vi phạm 3NF → cao nhất là 2NF."
+      },
+      {
+        "id": "csdl50-q13",
+        "type": "single",
+        "prompt": "Hệ thống bán hàng có `DonHang` và `MonAn`.\n\n1. Trong cùng một đơn hàng, khách có thể gọi nhiều món ăn khác nhau.\n2. **Cùng một món ăn có thể được gọi lặp lại nhiều lần ở các thời điểm khác nhau trong cùng một đơn hàng.**\n3. Mỗi lần gọi món cần lưu `SoLuong` và `ThoiGianGoi`.\n\nNếu chuyển sang mô hình quan hệ, khóa chính nào cho bảng `ChiTietGoiMon` là **đúng**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q13-a",
+            "text": "`(MaDH, MaMon)`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q13-b",
+            "text": "`(MaMon, SoLuong)`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q13-c",
+            "text": "`(MaDH)`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q13-d",
+            "text": "`(MaDH, MaMon, ThoiGianGoi)` (hoặc dùng một mã dòng riêng `MaChiTiet`).",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Nếu chỉ dùng `(MaDH, MaMon)` làm khóa chính thì không thể chèn lần gọi thứ 2 của cùng món đó trong cùng đơn hàng vì trùng khóa chính → bắt buộc bổ sung `ThoiGianGoi` (hoặc tạo mã định danh riêng `MaChiTiet`)."
+      },
+      {
+        "id": "csdl50-q14",
+        "type": "single",
+        "prompt": "Hệ thống cảng biển có `QuocGia`, `CangBien`, `LuotCapCang`.\n\n1. `TenQG` duy nhất trên toàn thế giới.\n2. Mỗi quốc gia có nhiều cảng biển; `TenCang` chỉ duy nhất trong phạm vi một quốc gia.\n3. `LuotCapCang` của một con tàu `Tau(TenTau)` tại một cảng biển chỉ phân biệt bởi `NgayCap` trong phạm vi cặp `(Tau, CangBien)`.\n\nKhóa đầy đủ của `LuotCapCang` gồm mấy thuộc tính và là những thuộc tính nào?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q14-a",
+            "text": "2 thuộc tính: `(TenCang, NgayCap)`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q14-b",
+            "text": "3 thuộc tính: `(TenTau, TenCang, NgayCap)`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q14-c",
+            "text": "4 thuộc tính: `(TenTau, TenQG, TenCang, NgayCap)`.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q14-d",
+            "text": "3 thuộc tính: `(TenQG, TenCang, NgayCap)`.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "`CangBien` là thực thể yếu của `QuocGia` nên khóa chính của nó là `(TenQG, TenCang)`. `LuotCapCang` là thực thể yếu phụ thuộc đồng thời vào `Tau` và `CangBien` nên thừa kế đầy đủ cả 2 khóa chính + khóa bộ phận `NgayCap` → 4 thuộc tính `(TenTau, TenQG, TenCang, NgayCap)`."
+      },
+      {
+        "id": "csdl50-q15",
+        "type": "single",
+        "prompt": "Trong sơ đồ EER của trường đại học, lớp cha `ConNguoi` có hai lớp con `GiangVien` và `HocVien` với ràng buộc **bộ phận (nét đơn)** và **chồng lấn (chữ `o`)**. Phát biểu nào diễn giải đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q15-a",
+            "text": "Mỗi `ConNguoi` bắt buộc phải thuộc đúng 1 trong 2 lớp con.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q15-b",
+            "text": "Mỗi `ConNguoi` bắt buộc phải thuộc ít nhất 1 lớp con, và có thể thuộc cả 2.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q15-c",
+            "text": "Mỗi `ConNguoi` có thể không thuộc lớp con nào, hoặc thuộc 1 lớp con, hoặc thuộc đồng thời cả 2 lớp con.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q15-d",
+            "text": "Mỗi `ConNguoi` chỉ có thể thuộc tối đa 1 lớp con.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tham gia bộ phận (nét đơn) cho phép một cá thể không thuộc lớp con nào; chồng lấn (`o`) cho phép thuộc đồng thời nhiều lớp con → 0, 1 hoặc cả 2 lớp con."
+      },
+      {
+        "id": "csdl50-q16",
+        "type": "single",
+        "prompt": "Khi chuyển đổi chuyên biệt hóa EER có ràng buộc **Đầy đủ (Total — nét đôi)** và **Chồng lấn (Overlapping — `o`)** sang mô hình quan hệ (Bước 8 slide `07-relation6`), phương án nào **KHÔNG THỂ** áp dụng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q16-a",
+            "text": "Phương án 8A (bảng lớp cha + các bảng lớp con).",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q16-b",
+            "text": "Phương án 8C (gom thành 1 bảng duy nhất với 1 cột phân loại đơn trị `t`).",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q16-c",
+            "text": "Phương án 8D (gom thành 1 bảng duy nhất với các cột cờ Boolean `t1, t2, ...`).",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q16-d",
+            "text": "Cả 8A và 8D đều không áp dụng được.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phương án 8C chỉ có 1 cột phân loại đơn trị `t` nên mỗi dòng chỉ ghi được đúng 1 lớp con → chỉ dùng được cho ràng buộc rời rạc (`d`), không thể dùng cho chồng lấn (`o`)."
+      },
+      {
+        "id": "csdl50-q17",
+        "type": "single",
+        "prompt": "Xét kiểu hợp `u` (Union/Category) trong EER: `ChuSoHuu` là kiểu hợp của `CongDan(CCCD, HoTen)` và `CongTy(MaCT, DiaChi)`. Áp dụng Bước 9 chuyển sang mô hình quan hệ với khóa đại diện `MaSH`, thiết kế nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q17-a",
+            "text": "Tạo bảng `ChuSoHuu(MaSH, CCCD, MaCT)` chứa 2 khóa ngoài về `CongDan` và `CongTy`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q17-b",
+            "text": "Dùng phương án 8B bỏ luôn bảng `ChuSoHuu`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q17-c",
+            "text": "Gộp `CongDan` và `CongTy` thành 1 bảng duy nhất có khóa `(CCCD, MaCT)`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q17-d",
+            "text": "Tạo bảng `ChuSoHuu(MaSH)`, và thêm `MaSH` làm khóa ngoài (cho phép `NULL`) vào từng bảng `CongDan` và `CongTy` trỏ tới `ChuSoHuu(MaSH)`.",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Theo Bước 9 (`07-relation6`), khóa đại diện `MaSH` là PK của bảng kiểu hợp `ChuSoHuu(MaSH)` và được đưa làm FK (cho phép `NULL`) vào từng bảng thành phần `CongDan`, `CongTy` trỏ về `ChuSoHuu`."
+      },
+      {
+        "id": "csdl50-q18",
+        "type": "single",
+        "prompt": "Xét liên kết tam phân `CungCap(SoLuong)` nối `DuAn(MaDA)`, `VatTu(MaVT)` và `NhaCC(MaNCC)` với quy tắc nghiệp vụ: *mỗi cặp `(DuAn, VatTu)` chỉ do duy nhất 1 nhà cung cấp đảm nhận* (tỷ số `m:n:1`, nhánh `1` ở `NhaCC`). Khóa chính và khóa ngoài của bảng `CungCap` là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q18-a",
+            "text": "PK: `(MaDA, MaVT)`; 3 FK: `MaDA → DuAn`, `MaVT → VatTu`, `MaNCC → NhaCC`.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q18-b",
+            "text": "PK: `(MaDA, MaVT, MaNCC)`; 3 FK tương ứng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q18-c",
+            "text": "PK: `(MaNCC)`; 2 FK: `MaDA → DuAn`, `MaVT → VatTu`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q18-d",
+            "text": "Không tạo bảng `CungCap`, chỉ đưa `MaNCC` vào bảng `DuAn`.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Quy tắc ngoại lệ Bước 7 (`07-relation3` / `ex4-1` ER7): nhánh có lực lượng `1` (`NhaCC`) bị loại khỏi khóa chính (vì `(MaDA, MaVT) → MaNCC`) nhưng vẫn phải giữ làm khóa ngoài trong bảng liên kết."
+      },
+      {
+        "id": "csdl50-q19",
+        "type": "single",
+        "prompt": "Cho bảng `PhongBan(MaPB, TenPB)` (PK: `MaPB`) và `NhanVien(MaNV, HoTen, MaPB)` (PK: `MaNV`, FK: `MaPB → PhongBan(MaPB)` mặc định `RESTRICT`). Khi bảng `NhanVien` đang có nhân viên thuộc phòng `'PB1'`, thao tác nào sau đây **BỊ TỪ CHỐI**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q19-a",
+            "text": "`DELETE FROM NhanVien WHERE MaPB = 'PB1';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q19-b",
+            "text": "`UPDATE NhanVien SET MaPB = NULL WHERE MaPB = 'PB1';` (giả sử `MaPB` cho phép `NULL`).",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q19-c",
+            "text": "`UPDATE PhongBan SET MaPB = 'PB10' WHERE MaPB = 'PB1';`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q19-d",
+            "text": "`INSERT INTO PhongBan VALUES ('PB9', 'AI');`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Sửa giá trị khóa chính `'PB1' → 'PB10'` ở bảng cha khi bảng con `NhanVien` đang tham chiếu `'PB1'` (mặc định `RESTRICT`) tương đương xóa `'PB1'` + thêm `'PB10'` → vi phạm toàn vẹn tham chiếu và bị từ chối."
+      },
+      {
+        "id": "csdl50-q20",
+        "type": "single",
+        "prompt": "Cho lược đồ `Muon(MaDG, MaSach)`; PK: `(MaDG, MaSach)`.\n\n**Yêu cầu:** Lấy mã sách được **cả hai** độc giả `'DG1'` và `'DG2'` cùng mượn. Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q20-a",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' UNION SELECT MaSach FROM Muon WHERE MaDG = 'DG2';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q20-b",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' INTERSECT SELECT MaSach FROM Muon WHERE MaDG = 'DG2';`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q20-c",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' EXCEPT SELECT MaSach FROM Muon WHERE MaDG = 'DG2';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q20-d",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' AND MaDG = 'DG2';`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tìm phần tử chung thuộc cả tập sách của `'DG1'` và tập sách của `'DG2'` dùng phép giao `INTERSECT`. Phương án `d` luôn rỗng vì một hàng không thể có `MaDG` nhận đồng thời 2 giá trị."
+      },
+      {
+        "id": "csdl50-q21",
+        "type": "single",
+        "prompt": "Cho lược đồ `Muon(MaDG, MaSach)`; PK: `(MaDG, MaSach)`.\n\n**Yêu cầu:** Lấy mã sách mà độc giả `'DG1'` đã mượn **nhưng `'DG2'` chưa mượn**. Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q21-a",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG2' EXCEPT SELECT MaSach FROM Muon WHERE MaDG = 'DG1';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q21-b",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' EXCEPT SELECT MaSach FROM Muon WHERE MaDG = 'DG2';`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q21-c",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' AND MaDG <> 'DG2';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q21-d",
+            "text": "`SELECT MaSach FROM Muon WHERE MaDG = 'DG1' INTERSECT SELECT MaSach FROM Muon WHERE MaDG <> 'DG2';`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tập sách của `'DG1'` trừ tập sách của `'DG2'` là `... WHERE MaDG='DG1' EXCEPT ... WHERE MaDG='DG2'`. Lưu ý `c` và `d` sai vì nếu một cuốn sách được cả `'DG1'` và `'DG2'` mượn, dòng `('DG1', MaSach)` vẫn thỏa `MaDG='DG1' AND MaDG<>'DG2'`!"
+      },
+      {
+        "id": "csdl50-q22",
+        "type": "single",
+        "prompt": "Trong MySQL (slide `upsert.pdf`), bảng `KhoHang(MaSP, TenSP, Gia)` đang có dòng `(10, 'Chuot', 250)`. Khác biệt cốt lõi giữa `REPLACE INTO KhoHang(MaSP, Gia) VALUES (10, 300);` và `INSERT INTO KhoHang(MaSP, Gia) VALUES (10, 300) ON DUPLICATE KEY UPDATE Gia = 300;` là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q22-a",
+            "text": "Hai lệnh cho kết quả giống hệt nhau trên mọi cột.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q22-b",
+            "text": "`REPLACE INTO` báo lỗi trùng khóa chính `1062` còn `ON DUPLICATE KEY UPDATE` thì không.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q22-c",
+            "text": "`ON DUPLICATE KEY UPDATE` xóa dòng cũ rồi chèn dòng mới; còn `REPLACE INTO` cập nhật tại chỗ.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q22-d",
+            "text": "`REPLACE INTO` xóa dòng cũ rồi chèn dòng mới (làm mất `TenSP` về `NULL`/mặc định); còn `ON DUPLICATE KEY UPDATE` cập nhật tại chỗ nên vẫn giữ `TenSP = 'Chuot'`.",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Trong MySQL, `REPLACE INTO` thực thi `DELETE + INSERT` (báo `2 rows affected`) nên các cột không liệt kê sẽ mất giá trị cũ; ngược lại `ON DUPLICATE KEY UPDATE` sửa trực tiếp tại chỗ cột `Gia` và giữ nguyên `TenSP`."
+      },
+      {
+        "id": "csdl50-q23",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ và $F = \\{A \\to BC;\\ BD \\to E;\\ C \\to D\\}$. Bao đóng $A^+_F$ là tập nào?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q23-a",
+            "text": "$\\{A, B, C\\}$",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q23-b",
+            "text": "$\\{A, B, C, D\\}$",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q23-c",
+            "text": "$\\{A, B, C, D, E\\}$",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q23-d",
+            "text": "$\\{A, C, D\\}$",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tính lần lượt: $\\{A\\} \\xrightarrow{A\\to BC} \\{A,B,C\\} \\xrightarrow{C\\to D} \\{A,B,C,D\\} \\xrightarrow{BD\\to E} \\{A,B,C,D,E\\}$."
+      },
+      {
+        "id": "csdl50-q24",
+        "type": "single",
+        "prompt": "Cho $F = \\{A \\to B;\\ B \\to C;\\ C \\to D;\\ A \\to D\\}$. Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q24-a",
+            "text": "$F$ đã là phủ tối thiểu.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q24-b",
+            "text": "$A \\to D$ là phụ thuộc hàm dư thừa (suy ra được từ 3 phụ thuộc còn lại).",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q24-c",
+            "text": "$B \\to C$ là phụ thuộc hàm dư thừa.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q24-d",
+            "text": "Cả 4 phụ thuộc hàm trong $F$ đều là phụ thuộc tầm thường.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Từ $A \\to B$, $B \\to C$, $C \\to D$ suy ra $A \\to D$ theo quy tắc bắc cầu → bỏ $A \\to D$ vẫn giữ nguyên bao đóng $F^+$ → $A \\to D$ dư thừa."
+      },
+      {
+        "id": "csdl50-q25",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C)$ đã đạt 1NF và $F = \\{AB \\to C;\\ C \\to B\\}$. Dạng chuẩn cao nhất của $R$ là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q25-a",
+            "text": "1NF",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q25-b",
+            "text": "2NF",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q25-c",
+            "text": "3NF",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q25-d",
+            "text": "BCNF",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "$R$ có 2 khóa ứng viên là $AB$ và $AC$, nên mọi thuộc tính $\\{A, B, C\\}$ đều là thuộc tính khóa → thỏa 3NF. Tuy nhiên với $C \\to B$, vế trái $C$ không phải siêu khóa → không đạt BCNF."
+      },
+      {
+        "id": "csdl50-q26",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D)$ và $F = \\{AB \\to CD;\\ C \\to B\\}$. Tập **tất cả** các khóa ứng viên của $R$ là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q26-a",
+            "text": "$\\{AB\\}$ và $\\{AC\\}$",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q26-b",
+            "text": "$\\{AB\\}$",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q26-c",
+            "text": "$\\{AB\\}$, $\\{AC\\}$ và $\\{AD\\}$",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q26-d",
+            "text": "$\\{AC\\}$ và $\\{BC\\}$",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phân hoạch: $L = \\{A\\}$ (chỉ ở vế trái), $R_{\\text{only}} = \\{D\\}$ (chỉ ở vế phải), $M = \\{B, C\\}$. Thử ghép $A$ với từng phần tử của $M$: $(AB)^+ = ABCD = R$ và $(AC)^+ = ACBD = R$ → có đúng 2 khóa ứng viên là $AB$ và $AC$."
+      },
+      {
+        "id": "csdl50-q27",
+        "type": "single",
+        "prompt": "Cho lược đồ `KyNang(MaUV, TenKN)`; PK: `(MaUV, TenKN)`; `TenKN` nhận các giá trị `'SQL'`, `'Python'`, `'Java'`.\n\n**Yêu cầu:** Lấy mã ứng viên có **ít nhất một trong hai** kỹ năng `'SQL'` hoặc `'Python'`, **nhưng không có** kỹ năng `'Java'`. Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q27-a",
+            "text": "`(SELECT MaUV FROM KyNang WHERE TenKN = 'SQL' INTERSECT SELECT MaUV FROM KyNang WHERE TenKN = 'Python') EXCEPT SELECT MaUV FROM KyNang WHERE TenKN = 'Java';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q27-b",
+            "text": "`(SELECT MaUV FROM KyNang WHERE TenKN = 'SQL' UNION SELECT MaUV FROM KyNang WHERE TenKN = 'Python') EXCEPT SELECT MaUV FROM KyNang WHERE TenKN = 'Java';`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q27-c",
+            "text": "`SELECT DISTINCT MaUV FROM KyNang WHERE (TenKN = 'SQL' OR TenKN = 'Python') AND TenKN <> 'Java';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q27-d",
+            "text": "`SELECT MaUV FROM KyNang WHERE TenKN = 'SQL' EXCEPT SELECT MaUV FROM KyNang WHERE TenKN = 'Java';`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "\"Ít nhất 1 trong 2 ('SQL' hoặc 'Python')\" dùng `UNION`; loại ứng viên có `'Java'` dùng `EXCEPT`. Phương án `a` đòi cả hai (`INTERSECT`); phương án `c` giữ nhầm ứng viên vừa có `'SQL'` vừa có `'Java'` vì dòng `('U1', 'SQL')` thỏa `TenKN <> 'Java'`!"
+      },
+      {
+        "id": "csdl50-q28",
+        "type": "single",
+        "prompt": "Cùng lược đồ `KyNang(MaUV, TenKN)` như Câu 27.\n\n**Yêu cầu:** Lấy mã ứng viên có **đồng thời cả hai** kỹ năng `'SQL'` và `'Python'`, **nhưng không có** kỹ năng `'Java'`. Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q28-a",
+            "text": "`(SELECT MaUV FROM KyNang WHERE TenKN = 'SQL' INTERSECT SELECT MaUV FROM KyNang WHERE TenKN = 'Python') EXCEPT SELECT MaUV FROM KyNang WHERE TenKN = 'Java';`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q28-b",
+            "text": "`(SELECT MaUV FROM KyNang WHERE TenKN = 'SQL' UNION SELECT MaUV FROM KyNang WHERE TenKN = 'Python') EXCEPT SELECT MaUV FROM KyNang WHERE TenKN = 'Java';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q28-c",
+            "text": "`SELECT MaUV FROM KyNang WHERE TenKN = 'SQL' AND TenKN = 'Python' AND TenKN <> 'Java';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q28-d",
+            "text": "`SELECT MaUV FROM KyNang WHERE TenKN IN ('SQL', 'Python') EXCEPT SELECT MaUV FROM KyNang WHERE TenKN = 'Java';`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "\"Đồng thời cả hai\" → `INTERSECT`; \"nhưng không có `'Java'`\" → `EXCEPT`. Phương án `b` và `d` đều tương đương phép `OR` (chỉ cần 1 trong 2 kỹ năng); `c` luôn rỗng."
+      },
+      {
+        "id": "csdl50-q29",
+        "type": "single",
+        "prompt": "Cho bảng `Lop(MaLop)` có 3 lớp `L1, L2, L3` và bảng `SinhVien(MaSV, MaLop)` có 3 sinh viên: `('S1','L1')`, `('S2','L1')`, `('S3','L2')` (lớp `L3` chưa có sinh viên nào).\n\nXét yêu cầu: **Liệt kê tất cả các lớp kèm số lượng sinh viên (lớp trống phải hiện `0`).** Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q29-a",
+            "text": "`SELECT l.MaLop, COUNT(*) AS SoSV FROM Lop l INNER JOIN SinhVien s ON l.MaLop = s.MaLop GROUP BY l.MaLop;`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q29-b",
+            "text": "`SELECT l.MaLop, COUNT(*) AS SoSV FROM Lop l LEFT JOIN SinhVien s ON l.MaLop = s.MaLop GROUP BY l.MaLop;`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q29-c",
+            "text": "`SELECT l.MaLop, COUNT(s.MaSV) AS SoSV FROM Lop l LEFT JOIN SinhVien s ON l.MaLop = s.MaLop GROUP BY l.MaLop;`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q29-d",
+            "text": "`SELECT l.MaLop, COUNT(s.MaSV) AS SoSV FROM Lop l RIGHT JOIN SinhVien s ON l.MaLop = s.MaLop GROUP BY l.MaLop;`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "`INNER JOIN` (a) và `RIGHT JOIN` (d) làm mất lớp `L3`. Với `LEFT JOIN`, dòng của `L3` là `('L3', NULL)` nên `COUNT(*)` (b) đếm nhầm thành `1`, chỉ `COUNT(s.MaSV)` (c) bỏ qua `NULL` và trả về chính xác `0`!"
+      },
+      {
+        "id": "csdl50-q30",
+        "type": "single",
+        "prompt": "Cho bảng `NhanVien(MaNV, MaQL)` có 4 dòng: `('N1', NULL)`, `('N2', 'N1')`, `('N3', 'N1')`, `('N4', 'N2')`. Xét hai câu lệnh SQL nhằm tìm **nhân viên không quản lý ai**:\n\n- (1) `SELECT MaNV FROM NhanVien WHERE MaNV NOT IN (SELECT MaQL FROM NhanVien);`\n- (2) `SELECT MaNV FROM NhanVien WHERE MaNV NOT IN (SELECT MaQL FROM NhanVien WHERE MaQL IS NOT NULL);`\n\nKết quả số dòng trả về của (1) và (2) lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q30-a",
+            "text": "`2` dòng và `2` dòng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q30-b",
+            "text": "`3` dòng và `2` dòng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q30-c",
+            "text": "`0` dòng và `0` dòng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q30-d",
+            "text": "`0` dòng và `2` dòng (`'N3'`, `'N4'`).",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Ở (1), truy vấn con trả về `{'N1', 'N2', NULL}`. Trong logic 3 giá trị SQL, `MaNV NOT IN (..., NULL)` luôn cho `UNKNOWN` hoặc `FALSE` → trả về **0 dòng**! Ở (2), đã loại `NULL` khỏi truy vấn con nên trả về đúng 2 nhân viên `'N3'`, `'N4'`."
+      },
+      {
+        "id": "csdl50-q31",
+        "type": "single",
+        "prompt": "Cho 3 bảng:\n- `Khoa(MaKhoa)` — PK: `MaKhoa`\n- `GV(MaGV, MaKhoa)` — PK: `MaGV`; FK: `MaKhoa → Khoa(MaKhoa)` **`ON DELETE CASCADE`**\n- `Lop(MaLop, MaGVCN)` — PK: `MaLop`; FK: `MaGVCN → GV(MaGV)` **`ON DELETE SET NULL`**\n\nDữ liệu hiện có: `Khoa`: `K1, K2`; `GV`: `(G1, K1)`, `(G2, K1)`, `(G3, K2)`; `Lop`: `(L1, G1)`, `(L2, G2)`, `(L3, G3)`.\n\nSau khi chạy `DELETE FROM Khoa WHERE MaKhoa = 'K1';`, số dòng còn lại trong `GV` và `Lop` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q31-a",
+            "text": "`GV` còn 1 dòng (`G3`); `Lop` còn 3 dòng (với `L1, L2` có `MaGVCN = NULL`).",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q31-b",
+            "text": "`GV` còn 1 dòng (`G3`); `Lop` còn 1 dòng (`L3`).",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q31-c",
+            "text": "`GV` còn 3 dòng; `Lop` còn 3 dòng (lệnh bị từ chối).",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q31-d",
+            "text": "`GV` còn 0 dòng; `Lop` còn 3 dòng.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Xóa `'K1'` kéo theo `ON DELETE CASCADE` xóa `G1, G2` (còn lại `G3`). Khi `G1, G2` bị xóa, ràng buộc `ON DELETE SET NULL` trên `Lop.MaGVCN` không xóa `L1, L2` mà đặt `MaGVCN = NULL` → `Lop` vẫn đủ 3 dòng!"
+      },
+      {
+        "id": "csdl50-q32",
+        "type": "single",
+        "prompt": "Cho sơ đồ ER gồm: 3 kiểu thực thể mạnh `E1, E2, E3`, 1 kiểu thực thể yếu `W` phụ thuộc vào `E3`, 1 liên kết `1:n` giữa `E1` và `E2`, 1 liên kết `m:n` giữa `E2` và `E3`, và 1 thuộc tính đa trị trên `E1`. **Số bảng tối thiểu** sau khi chuyển đổi chuẩn sang mô hình quan hệ là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q32-a",
+            "text": "4 bảng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q32-b",
+            "text": "5 bảng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q32-c",
+            "text": "6 bảng.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q32-d",
+            "text": "7 bảng.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Tính từng phần: 3 thực thể mạnh (`3`) + 1 thực thể yếu `W` (`+1`, gộp liên kết xác định) + liên kết `1:n` (`+0`, gộp FK vào phía `n`) + liên kết `m:n` (`+1` bảng liên kết) + 1 thuộc tính đa trị (`+1` bảng riêng) = **6 bảng**."
+      },
+      {
+        "id": "csdl50-q33",
+        "type": "single",
+        "prompt": "Cho 2 bảng `R(A, B)` có 4 dòng `(1, 'x')`, `(2, 'x')`, `(3, 'y')`, `(4, NULL)` và `S(B, C)` có 3 dòng `('x', 10)`, `('z', 20)`, `(NULL, 30)`. Số dòng kết quả của phép nối tự nhiên `R * S` và nối ngoài trái `R ⟕ S` lần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q33-a",
+            "text": "2 dòng và 4 dòng.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q33-b",
+            "text": "3 dòng và 4 dòng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q33-c",
+            "text": "2 dòng và 5 dòng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q33-d",
+            "text": "3 dòng và 5 dòng.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Giá trị `NULL` không khớp với `NULL`! Chỉ có 2 dòng của `R` mang `B = 'x'` khớp với `('x', 10)` của `S` → `R * S` có **2 dòng**. Phép nối ngoài trái `R ⟕ S` giữ thêm 2 dòng không khớp bên trái (`(3, 'y')` và `(4, NULL)`) → `2 + 2 = 4` dòng."
+      },
+      {
+        "id": "csdl50-q34",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ và $F = \\{A \\to B;\\ C \\to D\\}$. Áp dụng **thuật toán tổng hợp 3NF**: dùng chính $F$ (đã là phủ tối thiểu), gộp các phụ thuộc có cùng vế trái, bỏ lược đồ nằm trong lược đồ khác và thêm lược đồ chứa khóa ứng viên nếu cần. Sau khi hoàn tất, kết quả có **bao nhiêu lược đồ**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q34-a",
+            "text": "2 lược đồ.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q34-b",
+            "text": "5 lược đồ.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q34-c",
+            "text": "4 lược đồ.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q34-d",
+            "text": "3 lược đồ.",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Bước 2 tạo `R1(A, B)` và `R2(C, D)`. Khóa ứng viên duy nhất của $R$ là $ACE$ (thuộc tính cô lập $E$ không nằm trong FD nào nên bắt buộc nằm trong khóa!). Vì chưa lược đồ nào chứa $ACE$, Bước 3 bắt buộc thêm `R3(A, C, E)` → tổng cộng **3 lược đồ**."
+      },
+      {
+        "id": "csdl50-q35",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ và $F = \\{A \\to B;\\ A \\to C;\\ BC \\to D;\\ D \\to E\\}$. Áp dụng **thuật toán tổng hợp 3NF**: dùng chính $F$ (đã là phủ tối thiểu), gộp các phụ thuộc có cùng vế trái, bỏ lược đồ nằm trong lược đồ khác và thêm lược đồ chứa khóa ứng viên nếu cần. Lược đồ nào sau đây **CÓ** trong kết quả cuối cùng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q35-a",
+            "text": "`R(A, B, C)`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q35-b",
+            "text": "`R(A, B)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q35-c",
+            "text": "`R(A, B, C, D)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q35-d",
+            "text": "`R(B, C, D, E)`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Gộp các phụ thuộc cùng vế trái $A$ (`A → B` và `A → C`) thành `R1(A, B, C)`; hai phụ thuộc còn lại tạo `R2(B, C, D)` và `R3(D, E)`. Khóa ứng viên $A$ đã nằm trong `R1`, không có lược đồ con dư → kết quả là `{R1(A, B, C), R2(B, C, D), R3(D, E)}`."
+      },
+      {
+        "id": "csdl50-q36",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D)$ và $F = \\{AB \\to C;\\ AB \\to D;\\ C \\to B\\}$. Áp dụng **thuật toán tổng hợp 3NF**: dùng chính $F$ (đã là phủ tối thiểu), gộp các phụ thuộc có cùng vế trái, bỏ lược đồ nằm trong lược đồ khác và thêm lược đồ chứa khóa ứng viên nếu cần. Sau khi hoàn tất, kết quả còn lại **bao nhiêu lược đồ**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q36-a",
+            "text": "1 lược đồ.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q36-b",
+            "text": "2 lược đồ.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q36-c",
+            "text": "3 lược đồ.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q36-d",
+            "text": "4 lược đồ.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Gộp theo vế trái tạo `R1(A, B, C, D)` (từ `AB → C, AB → D`) và `R2(C, B)` (từ `C → B`). Vì `R2(B, C) ⊂ R1(A, B, C, D)` nên Bước 4 loại bỏ `R2`! Khóa $AB$ đã nằm trong `R1` → kết quả cuối cùng chỉ còn **1 lược đồ** `R1(A, B, C, D)` (vốn đã ở 3NF)."
+      },
+      {
+        "id": "csdl50-q37",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D)$ và $F = \\{A \\to B;\\ AB \\to C;\\ C \\to D;\\ AC \\to D\\}$. Phủ tối thiểu của $F$ (áp dụng đúng 3 bước: tách vế phải → rút gọn vế trái → xóa FD dư thừa) là tập nào?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q37-a",
+            "text": "$\\{A \\to B;\\ AB \\to C;\\ C \\to D\\}$",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q37-b",
+            "text": "$\\{A \\to B;\\ A \\to C;\\ C \\to D\\}$",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q37-c",
+            "text": "$\\{A \\to B;\\ A \\to C;\\ C \\to D;\\ A \\to D\\}$",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q37-d",
+            "text": "$\\{A \\to B;\\ A \\to C;\\ AC \\to D\\}$",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bước 2 (rút vế trái): ở `AB → C` bỏ `B` (vì $A^+ \\ni B, C$) → `A → C`; ở `AC → D` bỏ `C` (vì $A^+ \\ni C, D$) → `A → D`. Bước 3 (xóa FD thừa): bỏ `A → D` vì suy từ `A → C → D`. Còn lại $\\{A \\to B;\\ A \\to C;\\ C \\to D\\}$."
+      },
+      {
+        "id": "csdl50-q38",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ và $F = \\{AB \\to C;\\ C \\to D;\\ D \\to B;\\ C \\to E\\}$. Số lượng khóa ứng viên của $R$ là bao nhiêu?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q38-a",
+            "text": "1 khóa (`AB`).",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q38-b",
+            "text": "2 khóa (`AB`, `AC`).",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q38-c",
+            "text": "3 khóa (`AB`, `AC`, `AD`).",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q38-d",
+            "text": "4 khóa (`AB`, `AC`, `AD`, `AE`).",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phân hoạch: $L = \\{A\\}$, $R_{\\text{only}} = \\{E\\}$ (không thuộc khóa nào), $M = \\{B, C, D\\}$. Tính bao đóng: $(AB)^+ = R$, $(AC)^+ = R$, $(AD)^+ = R$ → có đúng **3 khóa ứng viên**: `AB`, `AC`, `AD`."
+      },
+      {
+        "id": "csdl50-q39",
+        "type": "single",
+        "prompt": "Trên $R(A, B, C, D, E)$, xét hai tập phụ thuộc hàm:\n- $E = \\{A \\to BC;\\ B \\to D;\\ C \\to E\\}$\n- $F = \\{A \\to B;\\ AB \\to C;\\ B \\to D;\\ A \\to D;\\ C \\to E\\}$\n\nKhẳng định nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q39-a",
+            "text": "$E$ và $F$ tương đương nhau ($E \\equiv F$).",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q39-b",
+            "text": "$E$ phủ $F$ nhưng $F$ không phủ $E$.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q39-c",
+            "text": "$F$ phủ $E$ nhưng $E$ không phủ $F$.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q39-d",
+            "text": "Hai tập không tương đương vì số lượng phụ thuộc hàm khác nhau.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Từ $E$: $A^+_E = \\{A,B,C,D,E\\}$ nên suy được $A\\to B, AB\\to C, A\\to D$ (còn $B\\to D, C\\to E$ có sẵn) → $E$ phủ $F$. Từ $F$: $A^+_F = \\{A,B,C,D,E\\} \\supseteq BC$, còn $B\\to D, C\\to E$ có sẵn → $F$ phủ $E$. Vậy $E \\equiv F$."
+      },
+      {
+        "id": "csdl50-q40",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ với $F = \\{A \\to B;\\ B \\to CD;\\ D \\to E\\}$. Phép phân rã nhị phân nào sau đây có tính **nối không mất mát**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q40-a",
+            "text": "`R1(A, C)` và `R2(B, C, D, E)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q40-b",
+            "text": "`R1(A, E)` và `R2(B, C, D, E)`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q40-c",
+            "text": "`R1(A, B)` và `R2(B, C, D, E)`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q40-d",
+            "text": "`R1(A, C, E)` và `R2(B, C, D)`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Điều kiện nối không mất mát nhị phân: $(R_1 \\cap R_2)^+$ phải chứa $R_1$ hoặc $R_2$. Với `R1(A, B)` và `R2(B, C, D, E)`, giao là $\\{B\\}$ và $B^+ = \\{B, C, D, E\\} = R_2$ → nối không mất mát! Ba phương án còn lại đều có giao là $\\{C\\}$ hoặc $\\{E\\}$ với bao đóng chỉ bằng chính nó."
+      },
+      {
+        "id": "csdl50-q41",
+        "type": "single",
+        "prompt": "Cho lược đồ:\n\n```\nKhachHang(MaKH, TenKH)     PK: MaKH\nSanPham(MaSP, DanhMuc)     PK: MaSP\nMuaHang(MaKH, MaSP)        PK: (MaKH, MaSP)\n                           FK: MaKH -> KhachHang(MaKH);  FK: MaSP -> SanPham(MaSP)\n```\n\n**Yêu cầu:** Lấy mã khách hàng đã mua **TẤT CẢ** các sản phẩm thuộc danh mục `'DienTu'`; nếu không có sản phẩm `'DienTu'` nào, mọi khách hàng đều thỏa mãn. Phương án nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q41-a",
+            "text": "`SELECT DISTINCT m.MaKH FROM MuaHang m JOIN SanPham s ON m.MaSP = s.MaSP WHERE s.DanhMuc = 'DienTu';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q41-b",
+            "text": "`SELECT MaKH FROM KhachHang EXCEPT SELECT MaKH FROM (SELECT k.MaKH, s.MaSP FROM KhachHang k CROSS JOIN (SELECT MaSP FROM SanPham WHERE DanhMuc = 'DienTu') s EXCEPT SELECT MaKH, MaSP FROM MuaHang) AS Thieu;`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q41-c",
+            "text": "`SELECT MaKH FROM KhachHang INTERSECT SELECT m.MaKH FROM MuaHang m JOIN SanPham s ON m.MaSP = s.MaSP WHERE s.DanhMuc = 'DienTu';`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q41-d",
+            "text": "`SELECT MaKH FROM MuaHang EXCEPT SELECT MaKH FROM KhachHang;`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Phép chia có lọc điều kiện trên bảng chia: tạo mọi cặp `(MaKH, MaSP)` bắt buộc bằng `KhachHang CROSS JOIN (sản phẩm 'DienTu')`, trừ `MuaHang` ra các cặp còn thiếu (`Thieu`), rồi lấy `KhachHang EXCEPT Thieu`. Khi không có sản phẩm `'DienTu'`, `CROSS JOIN` rỗng → `Thieu` rỗng → trả về toàn bộ khách hàng, khớp 100% yêu cầu!"
+      },
+      {
+        "id": "csdl50-q42",
+        "type": "single",
+        "prompt": "Cùng lược đồ và yêu cầu ở Câu 41 (*lấy mã khách hàng đã mua TẤT CẢ sản phẩm danh mục `'DienTu'`; nếu không có sản phẩm `'DienTu'` nào, mọi khách hàng đều thỏa mãn*). Xét truy vấn dùng `GROUP BY / HAVING`:\n\n```sql\nSELECT m.MaKH\nFROM MuaHang m JOIN SanPham s ON m.MaSP = s.MaSP\nWHERE s.DanhMuc = 'DienTu'\nGROUP BY m.MaKH\nHAVING COUNT(DISTINCT m.MaSP) = (SELECT COUNT(*) FROM SanPham WHERE DanhMuc = 'DienTu');\n```\n\nSo với lời giải phép chia ở Câu 41, nhận xét nào sau đây **ĐÚNG**?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q42-a",
+            "text": "Luôn trả về kết quả giống hệt Câu 41 trong mọi trường hợp kể cả khi bảng `SanPham` không có dòng `'DienTu'` nào.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q42-b",
+            "text": "Đúng khi có ít nhất 1 sản phẩm `'DienTu'`, nhưng sai khi không có sản phẩm `'DienTu'` nào (vì `WHERE` lọc ra 0 dòng nên trả về rỗng thay vì mọi khách hàng).",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q42-c",
+            "text": "Báo lỗi cú pháp vì không thể viết subquery bên trong mệnh đề `HAVING`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q42-d",
+            "text": "Luôn trả về danh sách rỗng ngay cả khi có sản phẩm `'DienTu'`.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bẫy kinh điển giữa 2 cách viết phép chia SQL! Khi không có sản phẩm `'DienTu'` nào, phép `JOIN ... WHERE s.DanhMuc = 'DienTu'` cho ra 0 dòng đầu vào nên `GROUP BY` trả về **tập rỗng**, không thỏa yêu cầu biên \"mọi khách hàng đều thỏa mãn\" (khác với `CROSS JOIN + EXCEPT` hay `NOT EXISTS ... NOT EXISTS`)."
+      },
+      {
+        "id": "csdl50-q43",
+        "type": "single",
+        "prompt": "Trong PostgreSQL / ANSI SQL, bảng `HangHoa(MaHH, Gia)` có **6 dòng** với `Gia > 0`, còn bảng `GiamGia(MucGia)` hiện đang **rỗng (0 dòng)**. Số dòng trả về của hai truy vấn:\n\n- (1) `SELECT MaHH FROM HangHoa WHERE Gia > ALL (SELECT MucGia FROM GiamGia);`\n- (2) `SELECT MaHH FROM HangHoa WHERE Gia > ANY (SELECT MucGia FROM GiamGia);`\n\nlần lượt là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q43-a",
+            "text": "`0` dòng và `0` dòng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q43-b",
+            "text": "`6` dòng và `6` dòng.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q43-c",
+            "text": "`6` dòng và `0` dòng.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q43-d",
+            "text": "`0` dòng và `6` dòng.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Lượng từ phổ quát `> ALL (tập rỗng)` luôn đúng rỗng (*vacuously true*) nên giữ đủ **6 dòng**; lượng từ tồn tại `> ANY (tập rỗng)` không tìm thấy phần tử nào để nhỏ hơn nên luôn `FALSE` → **0 dòng**."
+      },
+      {
+        "id": "csdl50-q44",
+        "type": "single",
+        "prompt": "Trong PostgreSQL (slide `upsert.pdf`), bảng `TaiKhoan(MaTK, SoDu)` (PK: `MaTK`) có sẵn dòng `('TK1', 100)`. Sau khi chạy lệnh:\n\n```sql\nINSERT INTO TaiKhoan(MaTK, SoDu) VALUES ('TK1', 50)\nON CONFLICT (MaTK) DO UPDATE SET SoDu = TaiKhoan.SoDu + EXCLUDED.SoDu;\n```\n\nGiá trị `SoDu` mới của `'TK1'` là bao nhiêu?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q44-a",
+            "text": "`50`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q44-b",
+            "text": "`100`.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q44-c",
+            "text": "`150`.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q44-d",
+            "text": "Báo lỗi trùng khóa chính.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Trong cú pháp Upsert của PostgreSQL, `EXCLUDED` đại diện cho dòng mới định chèn vào (`50`), còn `TaiKhoan.SoDu` là giá trị đang lưu sẵn (`100`) → khi xung đột `MaTK = 'TK1'`, `SoDu` được cập nhật thành `100 + 50 = 150`."
+      },
+      {
+        "id": "csdl50-q45",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ đã đạt 1NF và $F = \\{AB \\to C;\\ C \\to D;\\ D \\to B;\\ C \\to E\\}$. Áp dụng **định nghĩa tổng quát** (xét tất cả các khóa ứng viên), dạng chuẩn cao nhất của $R$ là gì?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q45-a",
+            "text": "1NF",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q45-b",
+            "text": "2NF",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q45-c",
+            "text": "3NF",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q45-d",
+            "text": "BCNF",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Siêu bẫy 2NF nhiều khóa! $R$ có 3 khóa ứng viên là $AB$, $AC$, $AD$; thuộc tính không khóa là $E$. Nếu chỉ nhìn khóa $AB$ sẽ nhầm $C \\to E$ là bắc cầu (2NF), nhưng xét khóa $AC$ thì $C \\subset AC$ và $C \\to E$ là **phụ thuộc bộ phận** → vi phạm 2NF → cao nhất là **1NF**!"
+      },
+      {
+        "id": "csdl50-q46",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ và $F = \\{AB \\to CDE;\\ BC \\to ADE\\}$ (có đúng 2 khóa ứng viên là $AB$ và $BC$). Tổng số **siêu khóa (superkey)** của $R$ là bao nhiêu?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q46-a",
+            "text": "8",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q46-b",
+            "text": "12",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q46-c",
+            "text": "14",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q46-d",
+            "text": "16",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Dùng nguyên lý bao hàm – loại trừ: số siêu khóa chứa $AB$ là $2^{5-2} = 8$; số siêu khóa chứa $BC$ là $2^{5-2} = 8$; số siêu khóa chứa cả $AB$ và $BC$ (tức chứa $ABC$) là $2^{5-3} = 4$ → tổng = $8 + 8 - 4 = 12$."
+      },
+      {
+        "id": "csdl50-q47",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ và $F = \\{A \\to B;\\ B \\to C;\\ A \\to C;\\ AB \\to D\\}$. Áp dụng **đầy đủ thuật toán tổng hợp 3NF** (Bước 1 tìm phủ tối thiểu $G$, Bước 2 gộp cùng vế trái, Bước 3 thêm khóa ứng viên nếu cần, Bước 4 bỏ lược đồ nằm trong lược đồ khác). Tập lược đồ kết quả đúng là:",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q47-a",
+            "text": "`{R1(A, B, D), R2(B, C)}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q47-b",
+            "text": "`{R1(A, B, D), R2(B, C), R3(A, E)}`",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q47-c",
+            "text": "`{R1(A, B, C, D), R2(A, E)}`",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q47-d",
+            "text": "`{R1(A, B), R2(B, C), R3(A, B, D), R4(A, E)}`",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Bước 1 (phủ tối thiểu): rút `AB → D` thành `A → D`, xóa `A → C` thừa → $G = \\{A \\to B, A \\to D, B \\to C\\}$. Bước 2 (gộp cùng vế trái): `R1(A, B, D)` và `R2(B, C)`. Bước 3: khóa ứng viên là `AE` (do `E` cô lập!) chưa nằm trong bảng nào → thêm `R3(A, E)`! Kết quả: `{R1(A, B, D), R2(B, C), R3(A, E)}`."
+      },
+      {
+        "id": "csdl50-q48",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D)$ với $F = \\{AB \\to C;\\ C \\to B;\\ A \\to D\\}$. Áp dụng **thuật toán tách BCNF**: trước hết tách theo $A \\to D$ được `R1(A, D)` và `Q(A, B, C)`, sau đó tách tiếp `Q(A, B, C)` theo $C \\to B$ được `R2(C, B)` và `R3(A, C)`. Nhận xét nào sau đây **ĐÚNG** về phép phân rã `{R1(A, D), R2(C, B), R3(A, C)}`?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q48-a",
+            "text": "Cả 3 bảng đạt BCNF, nối không mất mát và bảo toàn 100% phụ thuộc hàm.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q48-b",
+            "text": "Bảng `R3(A, C)` vẫn chưa đạt BCNF.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q48-c",
+            "text": "Phép phân rã bị mất mát thông tin vì không có bảng nào chứa khóa $AB$.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q48-d",
+            "text": "Cả 3 bảng đạt BCNF và nối không mất mát, nhưng không bảo toàn phụ thuộc $AB \\to C$.",
+            "isCorrect": true
+          }
+        ],
+        "explanation": "Cả `R1(A,D)`, `R2(C,B)`, `R3(A,C)` đều chỉ có 2 thuộc tính nên chắc chắn đạt **BCNF**, và `R3(A,C)` chứa khóa ứng viên $AC$ nên **nối không mất mát**. Tuy nhiên hợp các FD chiếu là $\\{A \\to D, C \\to B\\}$ không thể suy ra $AB \\to C$ → mất phụ thuộc $AB \\to C$!"
+      },
+      {
+        "id": "csdl50-q49",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ với $F = \\{B \\to C;\\ C \\to D;\\ CD \\to E\\}$ và phép phân rã `ρ = {R1(A, B), R2(B, C), R3(C, D, E)}`. Bảng **Ma trận Chase khởi tạo**:\n\n| Lược đồ | A | B | C | D | E |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| `R1(A, B)` | `a1` | `a2` | `b13` | `b14` | `b15` |\n| `R2(B, C)` | `b21` | `a2` | `a3` | `b24` | `b25` |\n| `R3(C, D, E)` | `b31` | `b32` | `a3` | `a4` | `a5` |\n\nSau khi chạy thuật toán Chase, kết luận nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q49-a",
+            "text": "Hàng `R1` trở thành hàng toàn `a` → Phép phân rã nối không mất mát.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q49-b",
+            "text": "Hàng `R2` trở thành hàng toàn `a` → Phép phân rã nối không mất mát.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q49-c",
+            "text": "Hàng `R3` trở thành hàng toàn `a` → Phép phân rã nối không mất mát.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q49-d",
+            "text": "Không có hàng nào toàn `a` → Phép phân rã mất mát thông tin.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chạy Chase từng bước: (1) $B \\to C$ trên `R1, R2` (chung `a2`) → `b13` đổi thành `a3`; (2) $C \\to D$ trên `R1, R2, R3` (chung `a3`) → `b14` đổi thành `a4`; (3) $CD \\to E$ trên `R1, R3` (chung `a3, a4`) → `b15` đổi thành `a5` → hàng `R1` trở thành `(a1, a2, a3, a4, a5)` toàn `a` → **nối không mất mát**!"
+      },
+      {
+        "id": "csdl50-q50",
+        "type": "single",
+        "prompt": "Cho $R(A, B, C, D, E)$ với $F = \\{A \\to D;\\ B \\to C;\\ C \\to E\\}$ và phép phân rã `ρ = {R1(A, B), R2(B, C), R3(C, D, E)}`. Bảng **Ma trận Chase khởi tạo**:\n\n| Lược đồ | A | B | C | D | E |\n| :--- | :---: | :---: | :---: | :---: | :---: |\n| `R1(A, B)` | `a1` | `a2` | `b13` | `b14` | `b15` |\n| `R2(B, C)` | `b21` | `a2` | `a3` | `b24` | `b25` |\n| `R3(C, D, E)` | `b31` | `b32` | `a3` | `a4` | `a5` |\n\nSau khi chạy thuật toán Chase đến khi dừng, kết luận nào đúng?",
+        "points": 1,
+        "choices": [
+          {
+            "id": "csdl50-q50-a",
+            "text": "Hàng `R1` trở thành hàng toàn `a` → Phép phân rã nối không mất mát.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q50-b",
+            "text": "Hàng `R3` trở thành hàng toàn `a` → Phép phân rã nối không mất mát.",
+            "isCorrect": false
+          },
+          {
+            "id": "csdl50-q50-c",
+            "text": "Hàng `R1` đổi được `b13 → a3` và `b15 → a5` nhưng cột `D` vẫn là `b14` → không có hàng toàn `a` → mất mát thông tin.",
+            "isCorrect": true
+          },
+          {
+            "id": "csdl50-q50-d",
+            "text": "Không có bất kỳ ô nào thay đổi → mất mát thông tin.",
+            "isCorrect": false
+          }
+        ],
+        "explanation": "Chạy Chase: (1) $A \\to D$: cột `A` có `a1, b21, b31` đôi một khác nhau nên không đổi; (2) $B \\to C$ trên `R1, R2` → đổi `b13 → a3`; (3) $C \\to E$ trên `R1, R2, R3` → đổi `b15 → a5`, `b25 → a5`. Dừng lại mà không hàng nào có đủ cả 5 chữ `a` (`R1` thiếu `a4`, `R2` thiếu `a1, a4`, `R3` thiếu `a1, a2`) → **mất mát thông tin**!"
+      }
+    ]
+  }
+]
