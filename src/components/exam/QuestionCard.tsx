@@ -40,7 +40,7 @@ export function QuestionCard({
   const selectedIds = new Set(answer?.selectedChoiceIds ?? []);
 
   return (
-    <div className="flex flex-col sm:flex-row gap-4 items-start">
+    <div className="flex flex-col sm:flex-row gap-5 items-start">
       <QuestionMetaBox
         questionNumber={questionNumber}
         points={question.points}
@@ -51,29 +51,29 @@ export function QuestionCard({
         reviewGrade={reviewGrade}
       />
 
-      <div className="flex-1 min-w-0 w-full space-y-2.5">
-        <div className="bg-[#e7f3f5] border border-[#cfe3e8] rounded-[2px] px-5 py-4 min-h-[215px]">
+      <div className="flex-1 min-w-0 w-full space-y-3">
+        <div className="bg-[#e7f3f5] border border-[#cfe3e8] rounded-[2px] px-6 py-5 min-h-[268px]">
           <RichContent
             text={question.prompt}
             imageAsset={question.imageAsset}
-            className="text-[14.5px] leading-[1.6] text-[#212529]"
+            className="text-[16.5px] leading-[1.68] text-[#212529]"
           />
 
           {question.type === 'multiple' && !readOnly && (
-            <p className="mt-2.5 text-[12.5px] text-[#495057] italic">
+            <p className="mt-3 text-[13.5px] text-[#495057] italic">
               {labels.selectMultiple}
             </p>
           )}
 
           {question.type === 'short_answer' ? (
-            <div className="mt-4 max-w-md">
+            <div className="mt-5 max-w-lg">
               <input
                 type="text"
                 disabled={readOnly}
                 value={answer?.textAnswer ?? ''}
                 onChange={(e) => onChangeText?.(e.target.value)}
                 placeholder={labels.shortAnswerPlaceholder}
-                className={`classic-input w-full py-1.5 text-[14px] ${
+                className={`classic-input w-full py-2 text-[15.5px] ${
                   readOnly
                     ? reviewGrade?.status === 'correct'
                       ? '!border-[#198754] !bg-[#e8f7ee]'
@@ -82,13 +82,13 @@ export function QuestionCard({
                 }`}
               />
               {readOnly && question.acceptedAnswers && question.acceptedAnswers.length > 0 && (
-                <p className="mt-2 text-[13px] text-[#146c43] font-bold">
+                <p className="mt-2 text-[14px] text-[#146c43] font-bold">
                   Đáp án đúng: {question.acceptedAnswers.join(' / ')}
                 </p>
               )}
             </div>
           ) : (
-            <div className="mt-4 pl-2 space-y-1.5">
+            <div className="mt-5 pl-2 space-y-2.5">
               {orderedChoices.map((choice, idx) => {
                 const checked = selectedIds.has(choice.id);
                 const letter = letterFromIndex(idx);
@@ -106,7 +106,7 @@ export function QuestionCard({
                 return (
                   <label
                     key={choice.id}
-                    className={`flex items-start gap-2 px-2 py-1 rounded-[2px] ${
+                    className={`flex items-start gap-2.5 px-2.5 py-1.5 rounded-[2px] ${
                       readOnly ? 'cursor-default' : 'cursor-pointer hover:bg-[#d9ebf0]/70'
                     } ${reviewRowStyle}`}
                   >
@@ -116,7 +116,7 @@ export function QuestionCard({
                         disabled={readOnly}
                         checked={checked}
                         onChange={() => !readOnly && onSelectChoice?.(choice.id, 'multiple')}
-                        className="mt-[3px] w-[14px] h-[14px] accent-[#212529] cursor-pointer shrink-0"
+                        className="mt-[4px] w-[15px] h-[15px] accent-[#212529] cursor-pointer shrink-0"
                       />
                     ) : (
                       <input
@@ -125,11 +125,11 @@ export function QuestionCard({
                         disabled={readOnly}
                         checked={checked}
                         onChange={() => !readOnly && onSelectChoice?.(choice.id, 'single')}
-                        className="moodle-radio mt-[3px]"
+                        className="moodle-radio mt-[4px]"
                       />
                     )}
 
-                    <div className="flex-1 flex items-start gap-1.5 text-[14px] leading-[1.5] text-[#212529]">
+                    <div className="flex-1 flex items-start gap-1.5 text-[15.5px] leading-[1.55] text-[#212529]">
                       <span className="shrink-0">{letter}.</span>
                       <RichContent text={choice.text} className="flex-1 min-w-0" />
                     </div>

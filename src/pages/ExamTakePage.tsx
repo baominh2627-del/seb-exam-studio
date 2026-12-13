@@ -95,9 +95,9 @@ export function ExamTakePage() {
   };
 
   return (
-    <div className="max-w-[1340px] mx-auto w-full px-5 py-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_268px] gap-4 items-start">
-      <section className="classic-panel p-4">
-        <div className="space-y-5">
+    <div className="max-w-[1540px] mx-auto w-full px-6 py-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_286px] gap-5 items-start">
+      <section className="classic-panel p-5">
+        <div className="space-y-6">
           {pageQuestions.map((q, offset) => (
             <QuestionCard
               key={q.id}
@@ -114,13 +114,13 @@ export function ExamTakePage() {
           ))}
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[#e5e7eb] flex items-center justify-between gap-3">
+        <div className="mt-6 pt-4 border-t border-[#e5e7eb] flex items-center justify-between gap-3">
           <div>
             {currentPage > 1 && (
               <button
                 type="button"
                 onClick={() => setPage(currentPage - 1)}
-                className="classic-btn"
+                className="classic-btn px-4 py-2 text-[14.5px]"
               >
                 {labels.previousPage}
               </button>
@@ -130,14 +130,14 @@ export function ExamTakePage() {
           <button
             type="button"
             onClick={handleNextOrFinish}
-            className="classic-btn-green"
+            className="classic-btn-green px-5 py-2 text-[15px]"
           >
             {currentPage < totalPages ? labels.nextPage : labels.finishAttempt}
           </button>
         </div>
       </section>
 
-      <aside className="space-y-3.5 lg:sticky lg:top-4">
+      <aside className="space-y-4 lg:sticky lg:top-5">
         <TimerCard
           remainingSeconds={activeAttempt.remainingSeconds}
           hidden={timerHidden}

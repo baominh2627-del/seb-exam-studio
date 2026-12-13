@@ -94,10 +94,12 @@ export function SebTaskbar() {
   };
 
   return (
-    <footer className="h-[36px] bg-gradient-to-b from-[#f0f2f4] to-[#e3e7ec] border-t border-[#bfc5cc] px-3.5 flex items-center justify-between shrink-0 select-none">
-      <div className="flex items-center gap-2">
-        <SebLogoIcon size={18} />
-        <span className="text-[13px] font-normal text-[#212529]">Safe Exam Browser</span>
+    <footer className="h-[38px] bg-gradient-to-b from-[#f0f2f4] to-[#e1e5ea] border-t border-[#bfc5cc] px-3 flex items-center justify-between shrink-0 select-none">
+      <div
+        className="flex items-center gap-2 px-1 py-0.5 rounded-[2px] hover:bg-black/5"
+        title="Safe Exam Browser"
+      >
+        <SebLogoIcon size={26} />
       </div>
 
       <div className="flex items-center gap-3 text-[#343a40]">

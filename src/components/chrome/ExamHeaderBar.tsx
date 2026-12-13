@@ -19,23 +19,24 @@ export function ExamHeaderBar({ subtitle }: ExamHeaderBarProps) {
   const isInActiveExam = (view === 'exam' || view === 'summary') && Boolean(activeAttempt);
 
   return (
-    <header className="h-[52px] bg-white border-b border-[#c8cdd3] px-5 flex items-center justify-between shrink-0">
+    <header className="h-[50px] bg-white border-b border-[#c8cdd3] px-5 flex items-center justify-between shrink-0">
       <div className="flex items-center gap-3.5 min-w-0">
-        <button
-          type="button"
-          disabled={isInActiveExam}
-          onClick={() => !isInActiveExam && goDashboard()}
-          className={`text-[18.5px] font-bold text-[#212529] truncate ${
-            isInActiveExam ? 'cursor-default' : 'hover:text-[#0f6cbf]'
-          }`}
-        >
-          {systemTitle || 'Hệ thống thi trực tuyến'}
-        </button>
-
-        {subtitle && (
+        {!isInActiveExam && (
           <>
-            <span className="h-4 w-[1px] bg-[#d0d5db] shrink-0" aria-hidden="true" />
-            <span className="text-[14px] text-[#596068] truncate">{subtitle}</span>
+            <button
+              type="button"
+              onClick={goDashboard}
+              className="text-[18.5px] font-bold text-[#212529] truncate hover:text-[#0f6cbf]"
+            >
+              {systemTitle || 'Hệ thống thi trực tuyến'}
+            </button>
+
+            {subtitle && (
+              <>
+                <span className="h-4 w-[1px] bg-[#d0d5db] shrink-0" aria-hidden="true" />
+                <span className="text-[14px] text-[#596068] truncate">{subtitle}</span>
+              </>
+            )}
           </>
         )}
       </div>

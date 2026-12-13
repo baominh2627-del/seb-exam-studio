@@ -82,7 +82,7 @@ export function ExamReviewPage() {
   };
 
   return (
-    <div className="max-w-[1340px] mx-auto w-full px-5 py-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_268px] gap-4 items-start">
+    <div className="max-w-[1540px] mx-auto w-full px-6 py-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_286px] gap-5 items-start">
       <div className="space-y-4">
         <section className="classic-panel overflow-hidden">
           <div className="classic-panel-header flex flex-wrap items-center justify-between gap-2">

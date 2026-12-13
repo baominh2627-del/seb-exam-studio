@@ -226,8 +226,8 @@ textarea,
 .moodle-radio {
   appearance: none;
   -webkit-appearance: none;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border: 1px solid #6c757d;
   border-radius: 9999px;
   background: #ffffff;
@@ -243,8 +243,8 @@ textarea,
 
 .moodle-radio::before {
   content: '';
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 9999px;
   transform: scale(0);
   background-color: #212529;

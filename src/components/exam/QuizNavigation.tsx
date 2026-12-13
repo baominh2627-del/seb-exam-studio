@@ -66,7 +66,7 @@ export function QuizNavigation({
                       ? ' (Đã xem qua - Chưa trả lời)'
                       : ' (Chưa trả lời)'
                 }`}
-                className={`relative h-[38px] rounded-[2px] overflow-hidden flex flex-col ${
+                className={`relative h-[41px] rounded-[2px] overflow-hidden flex flex-col ${
                   item.active
                     ? 'border-[2px] border-[#222222]'
                     : 'border border-[#8c939a] hover:border-[#222222]'
@@ -81,13 +81,13 @@ export function QuizNavigation({
                 )}
 
                 <span
-                  className={`flex-1 w-full flex items-center justify-center text-[12.5px] leading-none ${
+                  className={`flex-1 w-full flex items-center justify-center text-[13px] leading-none ${
                     item.flagged ? 'pt-[3px]' : ''
                   } ${topAreaClass}`}
                 >
                   {item.number}
                 </span>
-                <span className={`w-full h-[12px] shrink-0 ${bottomStripClass}`} />
+                <span className={`w-full h-[13px] shrink-0 ${bottomStripClass}`} />
               </button>
             );
           })}

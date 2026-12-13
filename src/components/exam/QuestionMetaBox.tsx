@@ -41,8 +41,8 @@ export function QuestionMetaBox({
   }
 
   return (
-    <aside className="w-[138px] shrink-0 bg-[#f5f5f5] border border-[#d6d8db] rounded-[2px] p-3 text-[12px] leading-[1.45] text-[#343a40] space-y-2">
-      <div className="text-[13.5px] font-bold text-[#b51f1f] pb-1 border-b border-[#e2e5e9]">
+    <aside className="w-[154px] shrink-0 bg-[#f5f5f5] border border-[#d6d8db] rounded-[2px] p-3.5 text-[13px] leading-[1.5] text-[#343a40] space-y-2.5">
+      <div className="text-[15px] font-bold text-[#b51f1f] pb-1.5 border-b border-[#e2e5e9]">
         {labels.questionTitle(questionNumber)}
       </div>
 
@@ -58,7 +58,7 @@ export function QuestionMetaBox({
         <button
           type="button"
           onClick={onToggleFlag}
-          className={`inline-flex items-center gap-1.5 text-[12px] pt-1 ${
+          className={`inline-flex items-center gap-1.5 text-[13px] pt-1 ${
             flagged
               ? 'text-[#cc2222] font-bold'
               : 'text-[#343a40] hover:text-[#0f6cbf] hover:underline'

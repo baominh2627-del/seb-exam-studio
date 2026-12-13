@@ -18,13 +18,13 @@ export function TimerCard({
   const isWarning = remainingSeconds <= 300;
 
   return (
-    <div className="bg-[#fdf0ee] border border-[#d36a5c] rounded-[3px] px-3.5 py-2.5 flex items-center justify-between gap-2">
-      <div className="flex items-baseline gap-2 min-w-0">
-        <span className="text-[13.5px] text-[#343a40] whitespace-nowrap">
+    <div className="bg-[#fdf0ee] border border-[#d36a5c] rounded-[3px] px-4 py-3 flex items-center justify-between gap-2">
+      <div className="flex items-baseline gap-2.5 min-w-0">
+        <span className="text-[14px] text-[#343a40] whitespace-nowrap">
           {labels.timeLeft}
         </span>
         <span
-          className={`text-[19px] font-bold tabular-nums leading-none ${
+          className={`text-[21px] font-bold tabular-nums leading-none ${
             hidden
               ? 'text-[#8c939a]'
               : isCritical
