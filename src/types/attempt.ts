@@ -37,6 +37,7 @@ export interface Attempt {
   questionOrder: string[];
   choiceOrders: Record<string, string[]>;
   answers: Record<string, AttemptAnswer>;
+  visitedQuestionIds?: string[];
   currentPage: number;
   violations: ViolationEvent[];
   totalEarnedPoints?: number;

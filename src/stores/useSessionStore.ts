@@ -80,6 +80,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
       questionOrder,
       choiceOrders,
       answers: {},
+      visitedQuestionIds: [],
       currentPage: 1,
       violations: [],
     };
@@ -245,9 +246,38 @@ export const useSessionStore = create<SessionState>((set, get) => ({
   },
 
   setPage: (page) => {
-    const { activeAttempt } = get();
+    const { activeExam, activeAttempt } = get();
     if (!activeAttempt) return;
-    const updated: Attempt = { ...activeAttempt, currentPage: Math.max(1, page) };
+    const nextPage = Math.max(1, page);
+    const visited = new Set<string>(activeAttempt.visitedQuestionIds ?? []);
+
+    if (activeExam && nextPage !== activeAttempt.currentPage) {
+      const perPage = Math.max(1, activeExam.settings.questionsPerPage || 1);
+      const prevStart = (Math.max(1, activeAttempt.currentPage) - 1) * perPage;
+      const ordered =
+        activeAttempt.questionOrder.length > 0
+          ? activeAttempt.questionOrder
+          : activeExam.questions.map((q) => q.id);
+
+      // Mark questions on the page we are leaving as visited
+      for (const qId of ordered.slice(prevStart, prevStart + perPage)) {
+        visited.add(qId);
+      }
+
+      // If advancing forward, also mark any questions before the target page as visited
+      if (nextPage > activeAttempt.currentPage) {
+        const nextStart = (nextPage - 1) * perPage;
+        for (const qId of ordered.slice(0, nextStart)) {
+          visited.add(qId);
+        }
+      }
+    }
+
+    const updated: Attempt = {
+      ...activeAttempt,
+      currentPage: nextPage,
+      visitedQuestionIds: Array.from(visited),
+    };
     set({ activeAttempt: updated });
     persistAttemptAsync(updated);
   },

@@ -73,10 +73,13 @@ export function ExamSummaryPage() {
   const answeredCount = rows.filter((r) => r.answered).length;
   const unansweredCount = rows.length - answeredCount;
 
+  const visitedSet = new Set(activeAttempt.visitedQuestionIds ?? []);
+
   const navItems: NavTileItem[] = rows.map((r) => ({
     questionId: r.question.id,
     number: r.number,
     answered: r.answered,
+    visited: visitedSet.has(r.question.id),
     flagged: r.flagged,
     active: false,
   }));

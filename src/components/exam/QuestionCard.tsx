@@ -56,7 +56,7 @@ export function QuestionCard({
           <RichContent
             text={question.prompt}
             imageAsset={question.imageAsset}
-            className="text-[15.5px] leading-[1.6] text-[#1f2937] font-normal"
+            className="text-[15.5px] leading-[1.75] text-[#1f2937] font-normal"
           />
 
           {question.type === 'multiple' && !readOnly && (

@@ -149,7 +149,7 @@ function renderInlineFormatting(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <code
           key={k}
-          className="px-1.5 py-[1px] rounded bg-white/85 border border-[#cbd5e1]/80 font-mono text-[0.91em] text-[#0f172a]"
+          className="px-1.5 py-0 rounded bg-white/90 border border-[#cbd5e1]/80 font-mono text-[0.9em] text-[#0f172a]"
         >
           {tok.slice(1, -1)}
         </code>

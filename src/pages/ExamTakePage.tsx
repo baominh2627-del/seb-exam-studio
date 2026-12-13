@@ -71,6 +71,8 @@ export function ExamTakePage() {
     return sorted.length === q.choices.length ? sorted : q.choices;
   };
 
+  const visitedSet = new Set(activeAttempt.visitedQuestionIds ?? []);
+
   const navItems: NavTileItem[] = orderedQuestions.map((q, idx) => {
     const ans = activeAttempt.answers[q.id];
     const isOnCurrentPage = idx >= startIdx && idx < startIdx + perPage;
@@ -78,6 +80,7 @@ export function ExamTakePage() {
       questionId: q.id,
       number: idx + 1,
       answered: isQuestionAnswered(q, ans),
+      visited: visitedSet.has(q.id) || idx < startIdx,
       flagged: Boolean(ans?.flagged),
       active: isOnCurrentPage,
     };
