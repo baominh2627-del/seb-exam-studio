@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { AlertTriangle, Award, RotateCcw, ArrowLeft } from 'lucide-react';
 import { useAppStore } from '../stores/useAppStore';
 import { getExamLabels } from '../utils/i18nExam';
 import { formatDateTimeVN, formatDurationVerbose } from '../utils/format';
@@ -37,12 +36,8 @@ export function ExamReviewPage() {
   if (!attempt) {
     return (
       <div className="p-10 text-center">
-        <p className="text-[#6b7280] mb-4">Không tìm thấy kết quả lượt thi này.</p>
-        <button
-          type="button"
-          onClick={goDashboard}
-          className="px-4 py-2 rounded-lg bg-[#1b8a5a] text-white font-medium"
-        >
+        <p className="text-[#596068] mb-3">Không tìm thấy kết quả lượt thi này.</p>
+        <button type="button" onClick={goDashboard} className="classic-btn-green">
           Về kho đề thi
         </button>
       </div>
@@ -87,114 +82,92 @@ export function ExamReviewPage() {
   };
 
   return (
-    <div className="max-w-[1380px] mx-auto w-full px-6 py-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_276px] gap-5 items-start">
-      <div className="space-y-5">
-        {/* Moodle Review Summary Table */}
-        <section className="bg-white border border-[#e5e7eb] rounded-[10px] p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#e5e7eb]">
-            <div className="flex items-center gap-3">
-              <div
-                className={`w-11 h-11 rounded-full flex items-center justify-center ${
-                  passed
-                    ? 'bg-[#dcfce7] text-[#15803d]'
-                    : 'bg-[#fee2e2] text-[#b91c1c]'
-                }`}
-              >
-                <Award className="w-6 h-6" />
-              </div>
-              <div>
-                <h1 className="text-[19px] font-bold text-[#1f2937]">
-                  Kết quả bài thi: {attempt.examTitleSnapshot}
-                </h1>
-                <p className="text-[13.5px] text-[#6b7280]">
-                  Thí sinh: <strong className="text-[#1f2937]">{attempt.studentName}</strong> • Chế độ:{' '}
-                  {attempt.sebModeUsed === 'kiosk' ? 'SEB Kiosk' : 'SEB Cửa sổ'}
-                </p>
-              </div>
+    <div className="max-w-[1340px] mx-auto w-full px-5 py-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_268px] gap-4 items-start">
+      <div className="space-y-4">
+        <section className="classic-panel overflow-hidden">
+          <div className="classic-panel-header flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span>Kết quả bài thi: {attempt.examTitleSnapshot}</span>
+              <span className="ml-2.5 text-[12.5px] font-normal text-[#596068]">
+                — Thí sinh: <strong>{attempt.studentName}</strong>
+              </span>
             </div>
-
             <div className="flex items-center gap-2">
               {exam && (
                 <button
                   type="button"
                   onClick={() => openLobby(exam.id)}
-                  className="px-3.5 py-2 rounded-lg border border-[#d1d5db] bg-white hover:bg-[#f3f4f6] text-[13.5px] font-medium text-[#374151] inline-flex items-center gap-1.5"
+                  className="classic-btn"
                 >
-                  <RotateCcw className="w-4 h-4" />
                   Thi lại
                 </button>
               )}
-              <button
-                type="button"
-                onClick={goDashboard}
-                className="px-4 py-2 rounded-lg bg-[#1b8a5a] hover:bg-[#157347] text-white text-[13.5px] font-semibold inline-flex items-center gap-1.5"
-              >
-                <ArrowLeft className="w-4 h-4" />
+              <button type="button" onClick={goDashboard} className="classic-btn-green">
                 {labels.finishReview}
               </button>
             </div>
           </div>
 
-          <div className="mt-4 overflow-hidden rounded-lg border border-[#e5e7eb]">
-            <table className="w-full text-[13.5px] border-collapse">
-              <tbody className="divide-y divide-[#e5e7eb]">
+          <div className="p-4">
+            <table className="w-full text-[13px] border-collapse border border-[#cfd4da]">
+              <tbody className="divide-y divide-[#dee2e6]">
                 <tr>
-                  <th className="w-48 bg-[#f8f9fa] px-4 py-2.5 text-right font-semibold text-[#374151]">
+                  <th className="w-44 bg-[#f5f6f8] px-3 py-2 text-right font-bold text-[#343a40] border-r border-[#dee2e6]">
                     {labels.startedOn}
                   </th>
-                  <td className="px-4 py-2.5 text-[#1f2937]">
+                  <td className="px-3 py-2 text-[#212529]">
                     {formatDateTimeVN(attempt.startedAt)}
                   </td>
                 </tr>
                 <tr>
-                  <th className="bg-[#f8f9fa] px-4 py-2.5 text-right font-semibold text-[#374151]">
+                  <th className="bg-[#f5f6f8] px-3 py-2 text-right font-bold text-[#343a40] border-r border-[#dee2e6]">
                     {labels.stateLabel}
                   </th>
-                  <td className="px-4 py-2.5 text-[#15803d] font-medium">
+                  <td className="px-3 py-2 text-[#146c43] font-bold">
                     {labels.stateFinished}
                   </td>
                 </tr>
                 <tr>
-                  <th className="bg-[#f8f9fa] px-4 py-2.5 text-right font-semibold text-[#374151]">
+                  <th className="bg-[#f5f6f8] px-3 py-2 text-right font-bold text-[#343a40] border-r border-[#dee2e6]">
                     {labels.completedOn}
                   </th>
-                  <td className="px-4 py-2.5 text-[#1f2937]">
+                  <td className="px-3 py-2 text-[#212529]">
                     {formatDateTimeVN(attempt.submittedAt)}
                   </td>
                 </tr>
                 <tr>
-                  <th className="bg-[#f8f9fa] px-4 py-2.5 text-right font-semibold text-[#374151]">
+                  <th className="bg-[#f5f6f8] px-3 py-2 text-right font-bold text-[#343a40] border-r border-[#dee2e6]">
                     {labels.timeTaken}
                   </th>
-                  <td className="px-4 py-2.5 text-[#1f2937]">
+                  <td className="px-3 py-2 text-[#212529]">
                     {formatDurationVerbose(timeUsedSeconds)}
                   </td>
                 </tr>
                 <tr>
-                  <th className="bg-[#f8f9fa] px-4 py-2.5 text-right font-semibold text-[#374151]">
+                  <th className="bg-[#f5f6f8] px-3 py-2 text-right font-bold text-[#343a40] border-r border-[#dee2e6]">
                     {labels.marksLabel}
                   </th>
-                  <td className="px-4 py-2.5 font-medium text-[#1f2937]">
+                  <td className="px-3 py-2 text-[#212529]">
                     {earned.toFixed(2)} / {maxPts.toFixed(2)}
                   </td>
                 </tr>
                 <tr>
-                  <th className="bg-[#f8f9fa] px-4 py-2.5 text-right font-semibold text-[#374151]">
+                  <th className="bg-[#f5f6f8] px-3 py-2 text-right font-bold text-[#343a40] border-r border-[#dee2e6]">
                     {labels.gradeLabel}
                   </th>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-2">
                     <span
-                      className={`text-[15px] font-bold ${
-                        passed ? 'text-[#15803d]' : 'text-[#b91c1c]'
+                      className={`text-[14.5px] font-bold ${
+                        passed ? 'text-[#146c43]' : 'text-[#b51f1f]'
                       }`}
                     >
                       {gradeScaled.toFixed(2)} / {scale.toFixed(2)} ({percent}%)
                     </span>
                     <span
-                      className={`ml-2.5 inline-block px-2 py-0.5 rounded-full text-[12px] font-semibold ${
+                      className={`ml-2 inline-block px-1.5 py-0.5 rounded-[2px] border text-[11.5px] font-bold ${
                         passed
-                          ? 'bg-[#dcfce7] text-[#15803d]'
-                          : 'bg-[#fee2e2] text-[#b91c1c]'
+                          ? 'bg-[#d4edda] text-[#146c43] border-[#a3cfbb]'
+                          : 'bg-[#f8d7da] text-[#b51f1f] border-[#f1aeb5]'
                       }`}
                     >
                       {passed ? 'Đạt' : 'Chưa đạt'}
@@ -203,14 +176,11 @@ export function ExamReviewPage() {
                 </tr>
                 {attempt.violations.length > 0 && (
                   <tr>
-                    <th className="bg-[#fef3c7] px-4 py-2.5 text-right font-semibold text-[#92400e]">
-                      Cảnh báo SEB
+                    <th className="bg-[#fff3cd] px-3 py-2 text-right font-bold text-[#856404] border-r border-[#dee2e6]">
+                      Nhật ký SEB
                     </th>
-                    <td className="px-4 py-2.5 text-[#92400e]">
-                      <div className="flex items-center gap-1.5 font-medium">
-                        <AlertTriangle className="w-4 h-4 shrink-0" />
-                        <span>Ghi nhận {attempt.violations.length} sự kiện bảo mật trong giờ thi</span>
-                      </div>
+                    <td className="px-3 py-2 text-[#856404]">
+                      Ghi nhận {attempt.violations.length} sự kiện rời cửa sổ/phím tắt trong phiên thi.
                     </td>
                   </tr>
                 )}
@@ -219,14 +189,13 @@ export function ExamReviewPage() {
           </div>
         </section>
 
-        {/* Detailed Question Review */}
         {allowReview && exam ? (
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {orderedQuestions.map((q, idx) => (
               <section
                 key={q.id}
                 id={`review-q-${idx + 1}`}
-                className="bg-white border border-[#e5e7eb] rounded-[10px] p-5 shadow-sm scroll-mt-4"
+                className="classic-panel p-4 scroll-mt-4"
               >
                 <QuestionCard
                   question={q}
@@ -242,14 +211,13 @@ export function ExamReviewPage() {
             ))}
           </div>
         ) : (
-          <div className="bg-white border border-[#e5e7eb] rounded-[10px] p-6 text-center text-[#6b7280]">
+          <div className="classic-panel p-5 text-center text-[#596068]">
             Bài thi này đã tắt chế độ xem đáp án chi tiết sau khi nộp.
           </div>
         )}
       </div>
 
-      {/* Right Sidebar Navigation */}
-      <aside className="space-y-4 lg:sticky lg:top-5">
+      <aside className="space-y-3.5 lg:sticky lg:top-4">
         {allowReview && exam && (
           <QuizNavigation
             items={navItems}

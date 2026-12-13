@@ -74,14 +74,14 @@ export function App() {
   }
 
   return (
-    <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#f4f6f8] text-[#1f2937]">
+    <div className="h-screen w-screen flex flex-col overflow-hidden bg-[#f2f3f5] text-[#212529]">
       <WindowTitleBar />
       <ExamHeaderBar subtitle={headerSubtitle} />
 
       <main className="flex-1 min-h-0 overflow-y-auto">
         {loading ? (
-          <div className="h-full flex items-center justify-center text-[#6b7280] text-[15px]">
-            Đang tải dữ liệu SEB Exam Studio...
+          <div className="h-full flex items-center justify-center text-[#596068] text-[14px]">
+            Đang tải dữ liệu...
           </div>
         ) : (
           <>
@@ -98,22 +98,20 @@ export function App() {
 
       <SebTaskbar />
 
-      {/* Global Modals */}
       <QuitPasswordModal />
       <AppSettingsModal />
 
-      {/* Floating Toast Notification */}
       {toast && (
         <div
           key={toast.id}
-          className={`fixed bottom-12 right-5 z-50 max-w-sm rounded-lg px-4 py-3 shadow-lg border text-[13.5px] font-medium ${
+          className={`fixed bottom-11 right-4 z-50 max-w-sm rounded-[2px] px-3.5 py-2 border text-[13px] ${
             toast.type === 'success'
-              ? 'bg-[#ecfdf5] border-[#86efac] text-[#15803d]'
+              ? 'bg-[#d4edda] border-[#a3cfbb] text-[#146c43]'
               : toast.type === 'warning'
-                ? 'bg-[#fffbeb] border-[#fcd34d] text-[#92400e]'
+                ? 'bg-[#fcf6dc] border-[#e6d18a] text-[#6b5308]'
                 : toast.type === 'error'
-                  ? 'bg-[#fef2f2] border-[#fca5a5] text-[#b91c1c]'
-                  : 'bg-[#1f2937] border-[#374151] text-white'
+                  ? 'bg-[#f8d7da] border-[#f1aeb5] text-[#b51f1f]'
+                  : 'bg-[#343a40] border-[#212529] text-white'
           }`}
         >
           {toast.message}

@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent, type ClipboardEvent } from 'react';
-import { Eye, EyeOff, ImagePlus, Plus, Trash2 } from 'lucide-react';
+import { ImagePlus, Plus, Trash2 } from 'lucide-react';
 import type { Choice, Question, QuestionType } from '../../types/exam';
 import { generateId, letterFromIndex } from '../../utils/format';
 import { getSebClient } from '../../utils/sebClient';
@@ -23,8 +23,8 @@ const QUICK_SYMBOLS = [
   { label: '≥', insert: ' ≥ ' },
   { label: 'Δ', insert: 'Δ' },
   { label: '°C', insert: '°C' },
+  { label: '<u>PK</u>', insert: '<u>MaSV</u>' },
   { label: '$...$', insert: '$x$' },
-  { label: '$$...$$', insert: '\n$$\\frac{a}{b}$$\n' },
 ];
 
 export function QuestionEditor({
@@ -85,7 +85,6 @@ export function QuestionEditor({
     }
 
     if (nextType === 'single') {
-      // Ensure at most one choice is marked correct
       let seen = false;
       nextChoices = nextChoices.map((c) => {
         if (c.isCorrect && !seen) {
@@ -99,11 +98,7 @@ export function QuestionEditor({
       }
     }
 
-    onChange({
-      ...question,
-      type: nextType,
-      choices: nextChoices,
-    });
+    onChange({ ...question, type: nextType, choices: nextChoices });
   };
 
   const handleChoiceText = (choiceId: string, text: string) => {
@@ -130,23 +125,13 @@ export function QuestionEditor({
   };
 
   const handleAddChoice = () => {
-    const newChoice: Choice = {
-      id: generateId('c'),
-      text: '',
-      isCorrect: false,
-    };
-    onChange({
-      ...question,
-      choices: [...question.choices, newChoice],
-    });
+    const newChoice: Choice = { id: generateId('c'), text: '', isCorrect: false };
+    onChange({ ...question, choices: [...question.choices, newChoice] });
   };
 
   const handleRemoveChoice = (choiceId: string) => {
     if (question.choices.length <= 2) return;
-    onChange({
-      ...question,
-      choices: question.choices.filter((c) => c.id !== choiceId),
-    });
+    onChange({ ...question, choices: question.choices.filter((c) => c.id !== choiceId) });
   };
 
   const saveImageFile = async (file: File) => {
@@ -163,9 +148,7 @@ export function QuestionEditor({
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      void saveImageFile(file);
-    }
+    if (file) void saveImageFile(file);
     e.target.value = '';
   };
 
@@ -185,16 +168,15 @@ export function QuestionEditor({
   };
 
   return (
-    <div className="space-y-5">
-      {/* Row 1: Type, Points, Preview Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#e5e7eb]">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#dee2e6]">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[16px] font-bold text-[#b91c1c]">Câu {questionNumber}</span>
+          <span className="text-[15px] font-bold text-[#b51f1f]">Câu {questionNumber}</span>
 
           <select
             value={question.type}
             onChange={(e) => handleTypeChange(e.target.value as QuestionType)}
-            className="rounded-lg border border-[#d1d5db] bg-white px-3 py-1.5 text-[13.5px] font-medium text-[#1f2937] focus:outline-none focus:ring-2 focus:ring-[#1b8a5a]"
+            className="classic-input py-1"
           >
             <option value="single">Trắc nghiệm 1 đáp án</option>
             <option value="multiple">Trắc nghiệm nhiều đáp án</option>
@@ -202,7 +184,7 @@ export function QuestionEditor({
             <option value="short_answer">Điền đáp án ngắn</option>
           </select>
 
-          <label className="inline-flex items-center gap-1.5 text-[13.5px] text-[#374151]">
+          <label className="inline-flex items-center gap-1.5 text-[13px] text-[#343a40]">
             <span>Điểm:</span>
             <input
               type="number"
@@ -212,7 +194,7 @@ export function QuestionEditor({
               onChange={(e) =>
                 onChange({ ...question, points: Math.max(0.25, Number(e.target.value) || 1) })
               }
-              className="w-20 rounded-lg border border-[#d1d5db] px-2.5 py-1.5 text-[13.5px] focus:outline-none focus:ring-2 focus:ring-[#1b8a5a]"
+              className="classic-input w-20 py-1"
             />
           </label>
         </div>
@@ -220,20 +202,18 @@ export function QuestionEditor({
         <button
           type="button"
           onClick={() => setShowPreview((p) => !p)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#d1d5db] bg-white hover:bg-[#f3f4f6] text-[13px] font-medium text-[#374151]"
+          className="classic-btn text-[12.5px] py-1 px-2.5"
         >
-          {showPreview ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-          {showPreview ? 'Ẩn xem trước' : 'Xem trước giao diện thi'}
+          {showPreview ? 'Ẩn xem trước' : 'Hiện xem trước'}
         </button>
       </div>
 
-      {/* Prompt & Quick Symbol Toolbar */}
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-          <label className="text-[13.5px] font-semibold text-[#374151]">
-            Nội dung câu hỏi (hỗ trợ KaTeX <code className="text-[12px] bg-[#f3f4f6] px-1 rounded">$...$</code> và dán ảnh <code className="text-[12px] bg-[#f3f4f6] px-1 rounded">Ctrl+V</code>)
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+          <label className="text-[13px] font-bold text-[#343a40]">
+            Nội dung câu hỏi (hỗ trợ KaTeX $...$, bảng Markdown và dán ảnh Ctrl+V):
           </label>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <input
               ref={fileInputRef}
               type="file"
@@ -244,7 +224,7 @@ export function QuestionEditor({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#d1d5db] bg-white hover:bg-[#f3f4f6] text-[12px] font-medium text-[#374151]"
+              className="classic-btn text-[12px] py-1 px-2"
             >
               <ImagePlus className="w-3.5 h-3.5" />
               Chèn ảnh
@@ -253,7 +233,7 @@ export function QuestionEditor({
               <button
                 type="button"
                 onClick={() => onChange({ ...question, imageAsset: undefined })}
-                className="px-2 py-1 rounded text-[12px] text-[#dc2626] hover:bg-[#fee2e2]"
+                className="text-[12px] text-[#b51f1f] hover:underline"
               >
                 Xóa ảnh
               </button>
@@ -267,8 +247,7 @@ export function QuestionEditor({
               key={sym.label}
               type="button"
               onClick={() => insertAtCursor(sym.insert)}
-              className="px-2 py-0.5 rounded border border-[#e5e7eb] bg-[#f8f9fa] hover:bg-[#e5e7eb] text-[12.5px] font-medium text-[#374151]"
-              title={`Chèn ${sym.label}`}
+              className="px-2 py-0.5 rounded-[2px] border border-[#ced4da] bg-[#f5f6f8] hover:bg-[#e2e6ea] text-[12px] text-[#212529]"
             >
               {sym.label}
             </button>
@@ -282,55 +261,51 @@ export function QuestionEditor({
           onChange={(e) => onChange({ ...question, prompt: e.target.value })}
           onPaste={handlePromptPaste}
           placeholder="Nhập nội dung câu hỏi..."
-          className="w-full rounded-lg border border-[#d1d5db] px-3.5 py-2.5 text-[14.5px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#1b8a5a]"
+          className="classic-input w-full leading-relaxed"
         />
       </div>
 
-      {/* Choices or Short Answer */}
       {question.type === 'short_answer' ? (
         <div>
-          <label className="block text-[13.5px] font-semibold text-[#374151] mb-1.5">
-            Các đáp án được chấp nhận (mỗi đáp án một dòng, không phân biệt hoa/thường)
+          <label className="block text-[13px] font-bold text-[#343a40] mb-1">
+            Các đáp án được chấp nhận (mỗi đáp án một dòng):
           </label>
           <textarea
             rows={3}
             value={(question.acceptedAnswers ?? []).join('\n')}
             onChange={(e) =>
-              onChange({
-                ...question,
-                acceptedAnswers: e.target.value.split('\n'),
-              })
+              onChange({ ...question, acceptedAnswers: e.target.value.split('\n') })
             }
-            placeholder={'300\n300K\n300 K'}
-            className="w-full rounded-lg border border-[#d1d5db] px-3.5 py-2 text-[14px] font-mono focus:outline-none focus:ring-2 focus:ring-[#1b8a5a]"
+            placeholder={'300\n300K'}
+            className="classic-input w-full font-mono"
           />
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="text-[13.5px] font-semibold text-[#374151]">
-              Các phương án trả lời (tích chọn đáp án đúng)
+            <label className="text-[13px] font-bold text-[#343a40]">
+              Các phương án trả lời (tích chọn đáp án đúng):
             </label>
             {question.type !== 'true_false' && (
               <button
                 type="button"
                 onClick={handleAddChoice}
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[#1b8a5a] hover:underline"
+                className="text-[12.5px] text-[#0f6cbf] hover:underline inline-flex items-center gap-1"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-3.5 h-3.5" />
                 Thêm phương án
               </button>
             )}
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {question.choices.map((choice, idx) => (
               <div
                 key={choice.id}
-                className={`flex items-center gap-2.5 p-2 rounded-lg border transition-colors ${
+                className={`flex items-center gap-2 px-2.5 py-1.5 rounded-[2px] border ${
                   choice.isCorrect
-                    ? 'border-[#86efac] bg-[#f0fdf4]'
-                    : 'border-[#e5e7eb] bg-white'
+                    ? 'border-[#8ec5a5] bg-[#ebf7ef]'
+                    : 'border-[#cfd4da] bg-white'
                 }`}
               >
                 <input
@@ -338,27 +313,26 @@ export function QuestionEditor({
                   name={`builder_correct_${question.id}`}
                   checked={choice.isCorrect}
                   onChange={() => handleToggleCorrect(choice.id)}
-                  title="Đánh dấu đáp án đúng"
-                  className="w-4 h-4 accent-[#1b8a5a] cursor-pointer shrink-0 ml-1"
+                  className="w-4 h-4 accent-[#198754] cursor-pointer shrink-0"
                 />
-                <span className="w-6 text-[14px] font-semibold text-[#4b5563] shrink-0">
+                <span className="w-5 text-[13.5px] font-bold text-[#495057] shrink-0">
                   {letterFromIndex(idx)}.
                 </span>
                 <input
                   type="text"
                   value={choice.text}
                   onChange={(e) => handleChoiceText(choice.id, e.target.value)}
-                  placeholder={`Nhập nội dung phương án ${letterFromIndex(idx).toUpperCase()}...`}
-                  className="flex-1 bg-transparent text-[14px] text-[#1f2937] focus:outline-none"
+                  placeholder={`Nội dung phương án ${letterFromIndex(idx).toUpperCase()}...`}
+                  className="flex-1 bg-transparent text-[13.5px] text-[#212529] focus:outline-none"
                 />
                 {question.type !== 'true_false' && question.choices.length > 2 && (
                   <button
                     type="button"
                     onClick={() => handleRemoveChoice(choice.id)}
                     title="Xóa phương án"
-                    className="p-1.5 rounded text-[#9ca3af] hover:text-[#dc2626] hover:bg-[#fee2e2]"
+                    className="p-1 rounded-[2px] text-[#6c757d] hover:text-[#b51f1f] hover:bg-[#f8d7da]"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
@@ -367,27 +341,25 @@ export function QuestionEditor({
         </div>
       )}
 
-      {/* Explanation */}
       <div>
-        <label className="block text-[13.5px] font-semibold text-[#374151] mb-1.5">
-          Giải thích / Lời giải (hiện khi xem lại bài sau khi nộp)
+        <label className="block text-[13px] font-bold text-[#343a40] mb-1">
+          Giải thích / Lời giải (hiện khi xem lại bài):
         </label>
         <textarea
           rows={2}
           value={question.explanation ?? ''}
           onChange={(e) => onChange({ ...question, explanation: e.target.value })}
           placeholder="Nhập lời giải ngắn gọn (tùy chọn)..."
-          className="w-full rounded-lg border border-[#d1d5db] px-3.5 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#1b8a5a]"
+          className="classic-input w-full"
         />
       </div>
 
-      {/* Live Preview matching exact SEB + Moodle view */}
       {showPreview && (
-        <div className="pt-2">
-          <div className="text-[12.5px] font-semibold uppercase tracking-wide text-[#6b7280] mb-2">
-            Xem trước trong phòng thi SEB
+        <div className="pt-2 border-t border-[#dee2e6]">
+          <div className="text-[12px] font-bold text-[#596068] mb-2">
+            Xem trước trong phòng thi:
           </div>
-          <div className="rounded-[10px] border border-[#e5e7eb] bg-white p-4">
+          <div className="border border-[#cfd4da] rounded-[2px] bg-white p-3.5">
             <QuestionCard
               question={question}
               questionNumber={questionNumber}

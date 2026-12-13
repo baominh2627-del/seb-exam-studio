@@ -18,23 +18,19 @@ export function TimerCard({
   const isWarning = remainingSeconds <= 300;
 
   return (
-    <div
-      className={`bg-[#fdf0ee] border-[1.5px] border-[#d97062] rounded-[10px] px-4 py-3.5 flex items-center justify-between gap-2 shadow-sm ${
-        isCritical && !hidden ? 'ring-2 ring-[#dc2626]/35' : ''
-      }`}
-    >
-      <div className="flex items-baseline gap-2.5 min-w-0">
-        <span className="text-[14px] text-[#374151] whitespace-nowrap">
+    <div className="bg-[#fdf0ee] border border-[#d36a5c] rounded-[3px] px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div className="flex items-baseline gap-2 min-w-0">
+        <span className="text-[13.5px] text-[#343a40] whitespace-nowrap">
           {labels.timeLeft}
         </span>
         <span
-          className={`text-[21px] font-bold tracking-tight tabular-nums leading-none ${
+          className={`text-[19px] font-bold tabular-nums leading-none ${
             hidden
-              ? 'text-[#9ca3af]'
+              ? 'text-[#8c939a]'
               : isCritical
-                ? 'text-[#dc2626] animate-pulse'
+                ? 'text-[#cc2222]'
                 : isWarning
-                  ? 'text-[#b91c1c]'
+                  ? 'text-[#b51f1f]'
                   : 'text-[#111827]'
           }`}
         >
@@ -45,7 +41,7 @@ export function TimerCard({
       <button
         type="button"
         onClick={onToggleHidden}
-        className="text-[14px] text-[#2563eb] hover:underline font-medium shrink-0"
+        className="text-[12.5px] text-[#0f6cbf] hover:underline shrink-0 px-1.5 py-0.5 border border-[#d6c2bf] bg-white rounded-[2px]"
       >
         {hidden ? labels.show : labels.hide}
       </button>

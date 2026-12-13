@@ -12,7 +12,6 @@ export function WindowTitleBar() {
 
   const isInActiveExam = (view === 'exam' || view === 'summary') && Boolean(activeAttempt);
 
-  // Authentic full-screen Safe Exam Browser hides the window chrome during active exams
   if (isInActiveExam) {
     return null;
   }
@@ -28,10 +27,10 @@ export function WindowTitleBar() {
   };
 
   return (
-    <div className="h-[32px] bg-white border-b border-[#e5e7eb] flex items-center justify-between select-none shrink-0 app-drag">
-      <div className="flex items-center gap-2 pl-3 min-w-0">
-        <SebLogoIcon size={16} className="shrink-0" />
-        <span className="text-[12.5px] text-[#334155] truncate font-normal">
+    <div className="h-[30px] bg-[#f7f8fa] border-b border-[#cfd4da] flex items-center justify-between select-none shrink-0 app-drag">
+      <div className="flex items-center gap-2 pl-2.5 min-w-0">
+        <SebLogoIcon size={15} className="shrink-0" />
+        <span className="text-[12px] text-[#343a40] truncate">
           Safe Exam Browser - {systemTitle || 'Hệ thống thi trực tuyến'}
         </span>
       </div>
@@ -41,15 +40,15 @@ export function WindowTitleBar() {
           type="button"
           onClick={() => void client.windowToggleFullscreen()}
           title="Bật / Tắt toàn màn hình (F11)"
-          className="h-full w-10 flex items-center justify-center text-[#4b5563] hover:bg-[#e5e7eb]/70 transition-colors"
+          className="h-full w-9 flex items-center justify-center text-[#495057] hover:bg-[#dfe3e8]"
         >
-          <Maximize2 className="w-3.5 h-3.5" />
+          <Maximize2 className="w-3 h-3" />
         </button>
         <button
           type="button"
           onClick={() => void client.windowMinimize()}
           title="Thu nhỏ"
-          className="h-full w-10 flex items-center justify-center text-[#4b5563] hover:bg-[#e5e7eb]/70 transition-colors"
+          className="h-full w-9 flex items-center justify-center text-[#495057] hover:bg-[#dfe3e8]"
         >
           <Minus className="w-3.5 h-3.5" />
         </button>
@@ -57,17 +56,17 @@ export function WindowTitleBar() {
           type="button"
           onClick={() => void client.windowToggleMaximize()}
           title="Chế độ cửa sổ / Phóng to"
-          className="h-full w-10 flex items-center justify-center text-[#4b5563] hover:bg-[#e5e7eb]/70 transition-colors"
+          className="h-full w-9 flex items-center justify-center text-[#495057] hover:bg-[#dfe3e8]"
         >
-          <Square className="w-3 h-3" />
+          <Square className="w-2.5 h-2.5" />
         </button>
         <button
           type="button"
           onClick={handleClose}
           title="Đóng ứng dụng"
-          className="h-full w-11 flex items-center justify-center text-[#4b5563] hover:bg-[#e81123] hover:text-white transition-colors"
+          className="h-full w-10 flex items-center justify-center text-[#495057] hover:bg-[#c82333] hover:text-white"
         >
-          <X className="w-4 h-4" />
+          <X className="w-3.5 h-3.5" />
         </button>
       </div>
     </div>

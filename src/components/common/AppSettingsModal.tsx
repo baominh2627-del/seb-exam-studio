@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Settings, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useAppStore } from '../../stores/useAppStore';
 
 export function AppSettingsModal() {
@@ -33,73 +33,67 @@ export function AppSettingsModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white shadow-2xl border border-[#e5e7eb] overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#e5e7eb] bg-[#f8f9fa]">
-          <div className="flex items-center gap-2">
-            <Settings className="w-4 h-4 text-[#1b8a5a]" />
-            <h3 className="text-[15.5px] font-semibold text-[#1f2937]">Cài đặt chung</h3>
-          </div>
+      <div className="w-full max-w-md rounded-[3px] bg-white border border-[#9aa2aa] shadow-md overflow-hidden">
+        <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#cfd4da] bg-[#f0f2f4]">
+          <h3 className="text-[14.5px] font-bold text-[#212529]">Cài đặt hệ thống</h3>
           <button
             type="button"
             onClick={() => setShowSettingsModal(false)}
-            className="p-1 rounded text-[#6b7280] hover:bg-[#e5e7eb]"
+            className="p-0.5 rounded-[2px] text-[#596068] hover:bg-[#dce0e5]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={(e) => void handleSubmit(e)} className="px-5 py-4 space-y-4">
+        <form onSubmit={(e) => void handleSubmit(e)} className="px-4 py-4 space-y-3.5">
           <div>
-            <label className="block text-[13px] font-medium text-[#374151] mb-1">
-              Tiêu đề hệ thống hiển thị trên Header
+            <label className="block text-[13px] font-bold text-[#343a40] mb-1">
+              Tiêu đề hệ thống hiển thị trên thanh trên:
             </label>
             <input
               type="text"
               value={systemTitle}
               onChange={(e) => setSystemTitle(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5db] px-3 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#1b8a5a]"
+              className="classic-input w-full"
             />
           </div>
 
           <div>
-            <label className="block text-[13px] font-medium text-[#374151] mb-1">
-              Tên thí sinh mặc định
+            <label className="block text-[13px] font-bold text-[#343a40] mb-1">
+              Tên thí sinh mặc định:
             </label>
             <input
               type="text"
               value={studentName}
               onChange={(e) => setStudentName(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5db] px-3 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#1b8a5a]"
+              className="classic-input w-full"
             />
           </div>
 
           <div>
-            <label className="block text-[13px] font-medium text-[#374151] mb-1">
-              Mật khẩu thoát Kiosk mặc định (khi tạo đề mới)
+            <label className="block text-[13px] font-bold text-[#343a40] mb-1">
+              Mật khẩu thoát Kiosk mặc định:
             </label>
             <input
               type="text"
               value={quitPassword}
               onChange={(e) => setQuitPassword(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5db] px-3 py-2 text-[14px] focus:outline-none focus:ring-2 focus:ring-[#1b8a5a]"
+              className="classic-input w-full"
             />
-            <p className="mt-1 text-[12px] text-[#6b7280]">
-              Phím tắt thoát khẩn cấp trong mọi phiên thi SEB: <kbd className="px-1.5 py-0.5 rounded bg-[#f3f4f6] border text-[#111827]">Ctrl + Shift + Q</kbd>
+            <p className="mt-1 text-[12px] text-[#596068]">
+              Phím tắt thoát khẩn cấp: <span className="font-mono font-bold">Ctrl + Shift + Q</span>
             </p>
           </div>
 
-          <div className="flex justify-end gap-2 pt-2">
+          <div className="flex justify-end gap-2 pt-3 border-t border-[#e5e7eb]">
             <button
               type="button"
               onClick={() => setShowSettingsModal(false)}
-              className="px-4 py-2 rounded-lg border border-[#d1d5db] bg-white text-[14px] font-medium text-[#374151] hover:bg-[#f3f4f6]"
+              className="classic-btn"
             >
               Hủy
             </button>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-[#1b8a5a] hover:bg-[#157347] text-[14px] font-semibold text-white"
-            >
+            <button type="submit" className="classic-btn-green">
               Lưu cài đặt
             </button>
           </div>

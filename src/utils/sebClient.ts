@@ -4,9 +4,11 @@ import type { SebApi } from '../types/electron';
 import { createDefaultSeedExams } from './seedExamData';
 
 const LS_EXAMS = 'seb_studio_exams_v1';
+const LS_SEED_VER = 'seb_studio_seed_ver';
 const LS_ATTEMPTS = 'seb_studio_attempts_v1';
 const LS_SETTINGS = 'seb_studio_settings_v1';
 const LS_ASSETS = 'seb_studio_assets_v1';
+const CURRENT_SEED_VER = 2;
 
 function readLS<T>(key: string, fallback: T): T {
   try {
@@ -28,10 +30,24 @@ function writeLS(key: string, val: unknown): void {
 
 function ensureBrowserSeeds(): Exam[] {
   const existing = readLS<Exam[] | null>(LS_EXAMS, null);
-  if (existing && Array.isArray(existing)) return existing;
+  const seedVer = readLS<number>(LS_SEED_VER, 1);
+  if (existing && Array.isArray(existing) && seedVer >= CURRENT_SEED_VER) {
+    return existing;
+  }
   const seeds = createDefaultSeedExams();
-  writeLS(LS_EXAMS, seeds);
-  return seeds;
+  if (!existing || !Array.isArray(existing)) {
+    writeLS(LS_EXAMS, seeds);
+    writeLS(LS_SEED_VER, CURRENT_SEED_VER);
+    return seeds;
+  }
+  const byId = new Map(existing.map((e) => [e.id, e]));
+  for (const s of seeds) {
+    if (!byId.has(s.id)) byId.set(s.id, s);
+  }
+  const merged = Array.from(byId.values());
+  writeLS(LS_EXAMS, merged);
+  writeLS(LS_SEED_VER, CURRENT_SEED_VER);
+  return merged;
 }
 
 const browserFallbackApi: SebApi = {

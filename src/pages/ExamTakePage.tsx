@@ -23,7 +23,6 @@ export function ExamTakePage() {
   const setPage = useSessionStore((s) => s.setPage);
   const tickSecond = useSessionStore((s) => s.tickSecond);
 
-  // 1-second exam countdown ticker
   useEffect(() => {
     if (!activeAttempt || activeAttempt.status !== 'in_progress') return;
     const id = setInterval(() => {
@@ -44,12 +43,8 @@ export function ExamTakePage() {
   if (!activeExam || !activeAttempt) {
     return (
       <div className="p-10 text-center">
-        <p className="text-[#6b7280] mb-4">Không tìm thấy phiên thi đang hoạt động.</p>
-        <button
-          type="button"
-          onClick={goDashboard}
-          className="px-4 py-2 rounded-lg bg-[#1b8a5a] text-white font-medium"
-        >
+        <p className="text-[#596068] mb-3">Không tìm thấy phiên thi đang hoạt động.</p>
+        <button type="button" onClick={goDashboard} className="classic-btn-green">
           Về kho đề thi
         </button>
       </div>
@@ -100,10 +95,9 @@ export function ExamTakePage() {
   };
 
   return (
-    <div className="max-w-[1380px] mx-auto w-full px-6 py-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_276px] gap-5 items-start">
-      {/* Main Left Card matching screenshot */}
-      <section className="bg-white border border-[#e5e7eb] rounded-[10px] p-5 shadow-sm">
-        <div className="space-y-6">
+    <div className="max-w-[1340px] mx-auto w-full px-5 py-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_268px] gap-4 items-start">
+      <section className="classic-panel p-4">
+        <div className="space-y-5">
           {pageQuestions.map((q, offset) => (
             <QuestionCard
               key={q.id}
@@ -120,14 +114,13 @@ export function ExamTakePage() {
           ))}
         </div>
 
-        {/* Bottom Navigation Buttons */}
-        <div className="mt-7 flex items-center justify-between gap-3">
+        <div className="mt-5 pt-4 border-t border-[#e5e7eb] flex items-center justify-between gap-3">
           <div>
             {currentPage > 1 && (
               <button
                 type="button"
                 onClick={() => setPage(currentPage - 1)}
-                className="px-4 py-2.5 rounded-[8px] border border-[#d1d5db] bg-[#f8f9fa] hover:bg-[#e5e7eb] text-[14.5px] font-medium text-[#374151] transition-colors"
+                className="classic-btn"
               >
                 {labels.previousPage}
               </button>
@@ -137,15 +130,14 @@ export function ExamTakePage() {
           <button
             type="button"
             onClick={handleNextOrFinish}
-            className="px-6 py-2.5 rounded-[8px] bg-[#1b8a5a] hover:bg-[#157347] text-white text-[15px] font-semibold shadow-sm transition-colors"
+            className="classic-btn-green"
           >
             {currentPage < totalPages ? labels.nextPage : labels.finishAttempt}
           </button>
         </div>
       </section>
 
-      {/* Right Sidebar: Timer + Quiz Navigation */}
-      <aside className="space-y-4 lg:sticky lg:top-5">
+      <aside className="space-y-3.5 lg:sticky lg:top-4">
         <TimerCard
           remainingSeconds={activeAttempt.remainingSeconds}
           hidden={timerHidden}

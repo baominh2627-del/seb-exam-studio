@@ -1,4 +1,4 @@
-import { CheckCircle2, XCircle, Lightbulb } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import type { Choice, Question } from '../../types/exam';
 import type { AttemptAnswer, QuestionGrade } from '../../types/attempt';
 import type { ExamLabels } from '../../utils/i18nExam';
@@ -40,7 +40,7 @@ export function QuestionCard({
   const selectedIds = new Set(answer?.selectedChoiceIds ?? []);
 
   return (
-    <div className="flex flex-col sm:flex-row gap-5 items-start">
+    <div className="flex flex-col sm:flex-row gap-4 items-start">
       <QuestionMetaBox
         questionNumber={questionNumber}
         points={question.points}
@@ -51,44 +51,44 @@ export function QuestionCard({
         reviewGrade={reviewGrade}
       />
 
-      <div className="flex-1 min-w-0 w-full space-y-3">
-        <div className="bg-[#eef4f9] rounded-[8px] px-6 py-5 min-h-[236px]">
+      <div className="flex-1 min-w-0 w-full space-y-2.5">
+        <div className="bg-[#e7f3f5] border border-[#cfe3e8] rounded-[2px] px-5 py-4 min-h-[215px]">
           <RichContent
             text={question.prompt}
             imageAsset={question.imageAsset}
-            className="text-[15.5px] leading-[1.75] text-[#1f2937] font-normal"
+            className="text-[14.5px] leading-[1.6] text-[#212529]"
           />
 
           {question.type === 'multiple' && !readOnly && (
-            <p className="mt-3 text-[12.5px] font-medium text-[#4b5563]">
+            <p className="mt-2.5 text-[12.5px] text-[#495057] italic">
               {labels.selectMultiple}
             </p>
           )}
 
           {question.type === 'short_answer' ? (
-            <div className="mt-5 pl-1 max-w-lg">
+            <div className="mt-4 max-w-md">
               <input
                 type="text"
                 disabled={readOnly}
                 value={answer?.textAnswer ?? ''}
                 onChange={(e) => onChangeText?.(e.target.value)}
                 placeholder={labels.shortAnswerPlaceholder}
-                className={`w-full rounded-md border px-3.5 py-2.5 text-[15px] bg-white focus:outline-none focus:ring-2 focus:ring-[#1b8a5a] ${
+                className={`classic-input w-full py-1.5 text-[14px] ${
                   readOnly
                     ? reviewGrade?.status === 'correct'
-                      ? 'border-[#16a34a] bg-[#f0fdf4]'
-                      : 'border-[#dc2626] bg-[#fef2f2]'
-                    : 'border-[#cbd5e1]'
+                      ? '!border-[#198754] !bg-[#e8f7ee]'
+                      : '!border-[#cc2222] !bg-[#fdeeee]'
+                    : ''
                 }`}
               />
               {readOnly && question.acceptedAnswers && question.acceptedAnswers.length > 0 && (
-                <p className="mt-2 text-[13.5px] text-[#15803d] font-medium">
+                <p className="mt-2 text-[13px] text-[#146c43] font-bold">
                   Đáp án đúng: {question.acceptedAnswers.join(' / ')}
                 </p>
               )}
             </div>
           ) : (
-            <div className="mt-5 pl-2.5 space-y-2">
+            <div className="mt-4 pl-2 space-y-1.5">
               {orderedChoices.map((choice, idx) => {
                 const checked = selectedIds.has(choice.id);
                 const letter = letterFromIndex(idx);
@@ -97,17 +97,17 @@ export function QuestionCard({
                 let reviewRowStyle = '';
                 if (readOnly && showExplanation) {
                   if (choice.isCorrect) {
-                    reviewRowStyle = 'bg-[#dcfce7]/80 border border-[#86efac]';
+                    reviewRowStyle = 'bg-[#d4edda] border border-[#a3cfbb]';
                   } else if (checked && !choice.isCorrect) {
-                    reviewRowStyle = 'bg-[#fee2e2]/80 border border-[#fca5a5]';
+                    reviewRowStyle = 'bg-[#f8d7da] border border-[#f1aeb5]';
                   }
                 }
 
                 return (
                   <label
                     key={choice.id}
-                    className={`flex items-start gap-2.5 px-2.5 py-1.5 rounded-md transition-colors ${
-                      readOnly ? 'cursor-default' : 'cursor-pointer hover:bg-white/60'
+                    className={`flex items-start gap-2 px-2 py-1 rounded-[2px] ${
+                      readOnly ? 'cursor-default' : 'cursor-pointer hover:bg-[#d9ebf0]/70'
                     } ${reviewRowStyle}`}
                   >
                     {isMulti ? (
@@ -116,7 +116,7 @@ export function QuestionCard({
                         disabled={readOnly}
                         checked={checked}
                         onChange={() => !readOnly && onSelectChoice?.(choice.id, 'multiple')}
-                        className="mt-1 w-4 h-4 rounded border-[#6b7280] accent-[#374151] cursor-pointer shrink-0"
+                        className="mt-[3px] w-[14px] h-[14px] accent-[#212529] cursor-pointer shrink-0"
                       />
                     ) : (
                       <input
@@ -129,27 +129,27 @@ export function QuestionCard({
                       />
                     )}
 
-                    <div className="flex-1 flex items-start gap-1.5 text-[15px] leading-[1.55] text-[#1f2937]">
-                      <span className="shrink-0 font-normal">{letter}.</span>
+                    <div className="flex-1 flex items-start gap-1.5 text-[14px] leading-[1.5] text-[#212529]">
+                      <span className="shrink-0">{letter}.</span>
                       <RichContent text={choice.text} className="flex-1 min-w-0" />
                     </div>
 
                     {readOnly && showExplanation && choice.isCorrect && (
-                      <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0 mt-1" />
+                      <Check className="w-4 h-4 text-[#146c43] stroke-[2.5] shrink-0 mt-0.5" />
                     )}
                     {readOnly && showExplanation && checked && !choice.isCorrect && (
-                      <XCircle className="w-4 h-4 text-[#dc2626] shrink-0 mt-1" />
+                      <X className="w-4 h-4 text-[#cc2222] stroke-[2.5] shrink-0 mt-0.5" />
                     )}
                   </label>
                 );
               })}
 
               {!readOnly && answered && onClearChoice && (
-                <div className="pt-1 pl-2">
+                <div className="pt-1.5 pl-2">
                   <button
                     type="button"
                     onClick={onClearChoice}
-                    className="text-[12.5px] text-[#2563eb] hover:underline"
+                    className="text-[12.5px] text-[#0f6cbf] hover:underline"
                   >
                     {labels.clearChoice}
                   </button>
@@ -159,22 +159,24 @@ export function QuestionCard({
           )}
         </div>
 
-        {/* Review feedback / explanation */}
+        {/* Classic Moodle yellow feedback box */}
         {readOnly && showExplanation && (
-          <div className="rounded-lg border border-[#fde68a] bg-[#fffbeb] px-4 py-3 text-[13.5px] text-[#78350f] space-y-1.5">
+          <div className="rounded-[2px] border border-[#e6d18a] bg-[#fcf6dc] px-4 py-2.5 text-[13px] text-[#5c4807] space-y-1">
             {question.type !== 'short_answer' && (
-              <div className="font-semibold text-[#15803d]">
+              <div className="font-bold text-[#146c43]">
                 Đáp án đúng:{' '}
                 {orderedChoices
-                  .map((c, idx) => (c.isCorrect ? `${letterFromIndex(idx).toUpperCase()}. ${c.text}` : null))
+                  .map((c, idx) =>
+                    c.isCorrect ? `${letterFromIndex(idx).toUpperCase()}. ${c.text}` : null
+                  )
                   .filter(Boolean)
                   .join(' | ') || 'Chưa cấu hình'}
               </div>
             )}
             {question.explanation && (
-              <div className="flex items-start gap-2 pt-0.5">
-                <Lightbulb className="w-4 h-4 text-[#d97706] shrink-0 mt-0.5" />
-                <RichContent text={question.explanation} className="leading-relaxed" />
+              <div className="pt-0.5">
+                <span className="font-bold">Giải thích: </span>
+                <RichContent text={question.explanation} className="inline leading-relaxed" />
               </div>
             )}
           </div>

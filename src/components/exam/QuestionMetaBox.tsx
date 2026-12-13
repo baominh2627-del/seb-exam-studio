@@ -22,27 +22,27 @@ export function QuestionMetaBox({
   reviewGrade,
 }: QuestionMetaBoxProps) {
   let statusText = answered ? labels.answerSaved : labels.notYetAnswered;
-  let statusColor = 'text-[#374151]';
+  let statusColor = 'text-[#343a40]';
 
   if (reviewGrade) {
     if (reviewGrade.status === 'correct') {
       statusText = labels.correctLabel;
-      statusColor = 'text-[#15803d] font-semibold';
+      statusColor = 'text-[#146c43] font-bold';
     } else if (reviewGrade.status === 'partial') {
       statusText = labels.partialLabel;
-      statusColor = 'text-[#b45309] font-semibold';
+      statusColor = 'text-[#996500] font-bold';
     } else if (reviewGrade.status === 'incorrect') {
       statusText = labels.incorrectLabel;
-      statusColor = 'text-[#b91c1c] font-semibold';
+      statusColor = 'text-[#b51f1f] font-bold';
     } else {
       statusText = labels.unansweredLabel;
-      statusColor = 'text-[#6b7280] font-medium';
+      statusColor = 'text-[#596068]';
     }
   }
 
   return (
-    <aside className="w-[146px] shrink-0 bg-[#f8f9fa] border border-[#dee2e6] rounded-[6px] p-3.5 text-[12.5px] leading-[1.45] text-[#374151] space-y-2.5">
-      <div className="text-[14px] font-bold text-[#b91c1c]">
+    <aside className="w-[138px] shrink-0 bg-[#f5f5f5] border border-[#d6d8db] rounded-[2px] p-3 text-[12px] leading-[1.45] text-[#343a40] space-y-2">
+      <div className="text-[13.5px] font-bold text-[#b51f1f] pb-1 border-b border-[#e2e5e9]">
         {labels.questionTitle(questionNumber)}
       </div>
 
@@ -58,15 +58,15 @@ export function QuestionMetaBox({
         <button
           type="button"
           onClick={onToggleFlag}
-          className={`inline-flex items-center gap-1.5 text-[12.5px] transition-colors pt-0.5 ${
+          className={`inline-flex items-center gap-1.5 text-[12px] pt-1 ${
             flagged
-              ? 'text-[#dc2626] font-medium'
-              : 'text-[#4b5563] hover:text-[#111827]'
+              ? 'text-[#cc2222] font-bold'
+              : 'text-[#343a40] hover:text-[#0f6cbf] hover:underline'
           }`}
         >
           <Flag
             className={`w-3.5 h-3.5 shrink-0 ${
-              flagged ? 'fill-[#dc2626] text-[#dc2626]' : 'text-[#6b7280]'
+              flagged ? 'fill-[#cc2222] text-[#cc2222]' : 'text-[#596068]'
             }`}
           />
           <span>{flagged ? labels.removeFlag : labels.flagQuestion}</span>

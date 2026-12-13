@@ -140,23 +140,24 @@ function renderInlineFormatting(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(
         <span
           key={k}
-          className="underline decoration-[#1f2937] decoration-[1.5px] underline-offset-2 font-semibold"
+          className="underline decoration-[#212529] decoration-[1px] underline-offset-[3px]"
         >
           {renderInlineFormatting(inner, `${k}-u`)}
         </span>
       );
     } else if (tok.startsWith('`') && tok.endsWith('`')) {
+      // Classic university exam style: clean inline monospace without artificial bordered pills
       nodes.push(
         <code
           key={k}
-          className="px-1.5 py-0 rounded bg-white/90 border border-[#cbd5e1]/80 font-mono text-[0.9em] text-[#0f172a]"
+          className="font-mono text-[0.94em] text-[#111827]"
         >
           {tok.slice(1, -1)}
         </code>
       );
     } else if (tok.startsWith('**') && tok.endsWith('**')) {
       nodes.push(
-        <strong key={k} className="font-semibold text-[#111827]">
+        <strong key={k} className="font-bold text-[#111827]">
           {renderInlineFormatting(tok.slice(2, -2), `${k}-b`)}
         </strong>
       );
@@ -228,7 +229,7 @@ export function RichContent({
               return (
                 <pre
                   key={`b-${bIdx}`}
-                  className="rounded-md border border-[#cbd5e1] bg-white px-3.5 py-2.5 font-mono text-[13px] leading-relaxed text-[#0f172a] overflow-x-auto"
+                  className="rounded-[2px] border border-[#c5cfd6] bg-[#ffffff] px-3 py-2 font-mono text-[13px] leading-[1.5] text-[#111827] overflow-x-auto"
                 >
                   <code>{blk.content}</code>
                 </pre>
@@ -236,27 +237,27 @@ export function RichContent({
             }
             if (blk.type === 'table') {
               return (
-                <div key={`b-${bIdx}`} className="overflow-x-auto">
-                  <table className="min-w-[260px] border-collapse rounded-md overflow-hidden border border-[#cbd5e1] bg-white text-[13.5px]">
+                <div key={`b-${bIdx}`} className="overflow-x-auto my-1">
+                  <table className="min-w-[240px] border-collapse border border-[#adb5bd] bg-white text-[13px]">
                     <thead>
-                      <tr className="bg-[#f1f5f9] border-b border-[#cbd5e1]">
+                      <tr className="bg-[#e9ecef] border-b border-[#adb5bd]">
                         {blk.headers.map((h, hIdx) => (
                           <th
                             key={hIdx}
-                            className="px-3 py-1.5 text-left font-semibold text-[#1e293b] border-r last:border-r-0 border-[#e2e8f0]"
+                            className="px-2.5 py-1 text-left font-bold text-[#212529] border-r last:border-r-0 border-[#ced4da]"
                           >
                             {renderInlineFormatting(h, `th-${bIdx}-${hIdx}`)}
                           </th>
                         ))}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#e2e8f0]">
+                    <tbody className="divide-y divide-[#ced4da]">
                       {blk.rows.map((row, rIdx) => (
-                        <tr key={rIdx} className="even:bg-[#f8fafc]">
+                        <tr key={rIdx} className="even:bg-[#f8f9fa]">
                           {row.map((cell, cIdx) => (
                             <td
                               key={cIdx}
-                              className="px-3 py-1.5 text-[#1f2937] border-r last:border-r-0 border-[#e2e8f0]"
+                              className="px-2.5 py-1 text-[#212529] border-r last:border-r-0 border-[#ced4da]"
                             >
                               {renderInlineFormatting(cell, `td-${bIdx}-${rIdx}-${cIdx}`)}
                             </td>
