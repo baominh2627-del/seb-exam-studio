@@ -1196,7 +1196,7 @@
     "createdAt": "2026-12-14T01:30:00.000Z",
     "updatedAt": "2026-12-14T01:30:00.000Z",
     "settings": {
-      "durationMinutes": 45,
+      "durationMinutes": 60,
       "questionsPerPage": 1,
       "gradeScale": 10,
       "passScore": 5,

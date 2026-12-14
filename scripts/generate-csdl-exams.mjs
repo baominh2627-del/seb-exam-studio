@@ -248,7 +248,7 @@ const exam45 = buildExamObject({
   title: 'Cơ sở dữ liệu — Đề 45 câu (Tổng ôn 9 chuyên đề)',
   description:
     'Trích xuất từ bộ ngân hàng tổng ôn cuối kỳ CSDL UET (45 câu phủ đủ 9 chuyên đề từ Cơ bản đến 10/10, có giải thích chi tiết từng câu — không trùng với Đề 40 và Đề 50 câu).',
-  durationMinutes: 45,
+  durationMinutes: 60,
   questions: picked45.map((q, i) => toExamQuestion('csdl45', i, q)),
 });
 
