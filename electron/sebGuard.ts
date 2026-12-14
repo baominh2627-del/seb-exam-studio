@@ -1,7 +1,10 @@
 import { BrowserWindow, clipboard } from 'electron';
 import type { SebSecurityConfig } from '../src/types/exam';
 import type { ViolationEvent } from '../src/types/attempt';
-import { TEMPORARY_RELAXED_SEB_MODE } from '../src/config/sebLockProfile';
+import {
+  TEMPORARY_ALLOW_ZALO_NOTIFICATIONS,
+  TEMPORARY_RELAXED_SEB_MODE,
+} from '../src/config/sebLockProfile';
 
 class SebGuardController {
   private isSessionActive = false;
@@ -23,7 +26,12 @@ class SebGuardController {
     if (TEMPORARY_RELAXED_SEB_MODE) {
       win.setAlwaysOnTop(false);
       win.setKiosk(false);
-      win.setFullScreen(true);
+      if (TEMPORARY_ALLOW_ZALO_NOTIFICATIONS) {
+        win.setFullScreen(false);
+        win.maximize();
+      } else {
+        win.setFullScreen(true);
+      }
       win.setMinimizable(true);
       win.setClosable(true);
       return;
@@ -58,7 +66,12 @@ class SebGuardController {
     try {
       win.setAlwaysOnTop(false);
       win.setKiosk(false);
-      win.setFullScreen(true);
+      if (TEMPORARY_ALLOW_ZALO_NOTIFICATIONS) {
+        win.setFullScreen(false);
+        win.maximize();
+      } else {
+        win.setFullScreen(true);
+      }
       win.setMinimizable(true);
       win.setClosable(true);
     } catch {

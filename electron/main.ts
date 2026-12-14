@@ -5,7 +5,10 @@ import type { AppSettings, Exam, SebSecurityConfig } from '../src/types/exam';
 import type { Attempt } from '../src/types/attempt';
 import * as storage from './storage';
 import { sebGuard } from './sebGuard';
-import { TEMPORARY_RELAXED_SEB_MODE } from '../src/config/sebLockProfile';
+import {
+  TEMPORARY_ALLOW_ZALO_NOTIFICATIONS,
+  TEMPORARY_RELAXED_SEB_MODE,
+} from '../src/config/sebLockProfile';
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -26,7 +29,7 @@ function createMainWindow(): BrowserWindow {
     minWidth: 960,
     minHeight: 620,
     frame: false,
-    fullscreen: true,
+    fullscreen: !TEMPORARY_ALLOW_ZALO_NOTIFICATIONS,
     icon: resolveAppIconPath(),
     backgroundColor: '#f4f6f8',
     title: 'Safe Exam Browser - Hệ thống thi trực tuyến',
@@ -44,7 +47,12 @@ function createMainWindow(): BrowserWindow {
   win.setContentProtection(false);
 
   win.once('ready-to-show', () => {
-    win.setFullScreen(true);
+    if (TEMPORARY_ALLOW_ZALO_NOTIFICATIONS) {
+      win.setFullScreen(false);
+      win.maximize();
+    } else {
+      win.setFullScreen(true);
+    }
     win.show();
   });
 
